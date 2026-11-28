@@ -124,6 +124,30 @@ test('direct catalog lookup keeps excluded films and understands familiar plot c
  assert.equal(santa.year,2026);
 });
 
+test('the Podcast Bible gates recommendations and exposes film-specific episode evidence',()=>{
+ const source_url='https://fixture.test/title';
+ const movie={id:'unreviewed',title:'The Holiday Placeholder',release_year:2025,network:'Hallmark Channel',source_url,
+  episode_hook:'A festive town prepares for Christmas.',
+  romantiverse:{status:'eligible',reason:'Holiday and network matched',source:source_url}};
+ const body={...catalog,movies:[...catalog.movies,movie,{...movie,id:'romcom',title:'Holiday Comedy',genres:['Romantic Comedy'],romantiverse:null}]};
+ const feed=selectCatalog(body,{max_results:120,include_broader:true},true);
+ assert.ok(!feed.results.some(row=>row.catalog_id==='unreviewed'||row.catalog_id==='romcom'));
+ assert.ok(feed.review.some(row=>row.title===movie.title));
+ assert.equal(selectCatalog(body,{query:movie.title,title_search:true}).results[0].catalog_id,'unreviewed');
+ for(const [title,studio,hook] of [
+  ['Coupled Up for Christmas','Reel One Entertainment',/original crushes/],
+  ['A Christmas Village Romance','MarVista Entertainment',/blacksmith/],
+ ]){
+  const entry=feed.results.find(row=>row.title===title);
+  assert.ok(entry.production_companies.includes(studio));
+  assert.equal(entry.source_metadata.romantiverse.central_romance,true);
+  assert.match(entry.why[0],hook);
+  const studioFeed=selectCatalog(body,{max_results:120,filters:{studio}},true);
+  assert.ok(studioFeed.results.some(row=>row.tmdb_id===entry.tmdb_id));
+ }
+ assert.ok(feed.results.every(row=>row.source_metadata.romantiverse.policy==='cheese-louise-podcast-bible-v1'));
+});
+
 test('approved external title lookup includes off-theme films and distinct same-title releases',async()=>{
  const halloween=[
   {id:948,title:'Halloween',release_date:'1978-10-25',genre_ids:[27]},
