@@ -77,10 +77,14 @@ export const editorialMovies=[
  {title:'Romance with a Twist',release_year:2024,season:'Winter',network:'Hallmark Channel',
   source_url:hallmark+'romance-with-a-twist/about-romance-with-a-twist',stars:['Jocelyn Hudon','Olivier Renaud'],
   synopsis:'A former dancer becomes an aerialist’s partner for a silks performance at the local arts festival.',
-  episode_hook:'A small-town arts festival puts the leads on aerial silks together. Their need to trust each other is part of both the act and the romance.'}
-].map(movie=>({...movie,romantiverse:{
+  episode_hook:'A small-town arts festival puts the leads on aerial silks together. Their need to trust each other is part of both the act and the romance.'},
+ {title:'A Very Nutty Christmas',release_year:2018,season:'Christmas',network:'Lifetime',
+  source_url:'https://www.mylifetime.com/movies/a-very-nutty-christmas',
+  stars:['Melissa Joan Hart','Barry Watson'],verified_aliases:['Nutty Christmas','A Nutty Christmas'],
+  synopsis:'An overworked bakery owner meets a soldier who may be a nutcracker come to life.'}
+].map(movie=>movie.episode_hook?{...movie,romantiverse:{
  status:'eligible',policy,format:'television_style_romance',central_romance:true,reason:movie.episode_hook,source:movie.source_url
-}}));
+}}:movie);
 
 export function podcastBibleEvidence(evidence){
  return evidence?.policy===policy&&evidence?.status==='eligible'&&evidence.format==='television_style_romance'&&

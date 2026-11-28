@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {selectCatalog,createCatalogHandler} from '../supabase/functions/_shared/romantiverse-catalog.mjs';
+import {editorialMovies} from '../supabase/functions/_shared/romantiverse-editorial.mjs';
 const catalog=JSON.parse(readFileSync(new URL('../supabase/functions/_shared/romantiverse-catalog.json',import.meta.url),'utf8'));
 const titleSearch=globalThis.clMovieTitleSearch;
 const reportedQueries=JSON.parse(readFileSync(new URL('./fixtures/movie-search-queries.json',import.meta.url),'utf8'));
@@ -15,7 +16,7 @@ test('reported queries retain their supplied spelling and resolve against known 
  ];
  for(const [input,expected] of reportedQueries){
   const query=titleSearch.parse(input);
-  const names=[...local,...catalog.movies].filter(movie=>titleSearch.score(movie,query)).map(movie=>movie.title);
+  const names=[...local,...catalog.movies,...editorialMovies].filter(movie=>titleSearch.score(movie,query)).map(movie=>movie.title);
   if(expected)assert.ok(names.includes(expected),input);
   else assert.equal(names.length,0,input);
  }
@@ -122,6 +123,19 @@ test('direct catalog lookup keeps excluded films and understands familiar plot c
  const santa=selectCatalog(catalog,{query:'Return to Snta',title_search:true}).results[0];
  assert.equal(santa.title,'Return to Santa');
  assert.equal(santa.year,2026);
+});
+
+test('typing Nutty Christmas puts the intended Lifetime movie first without expanding to TMDB',async()=>{
+ const {handler,calls}=exactHandler();
+ const response=await handler(new Request('https://fixture/search',{method:'POST',body:JSON.stringify({
+  query:'Nutty Christmas',title_search:true
+ })}));
+ const {results}=await response.json();
+ assert.equal(results[0].title,'A Very Nutty Christmas');
+ assert.equal(results[0].year,2018);
+ assert.equal(results[0].title_search_score,500);
+ assert.equal(results[0].network,'Lifetime');
+ assert.equal(calls.length,1);
 });
 
 test('the Podcast Bible gates recommendations and exposes film-specific episode evidence',()=>{
