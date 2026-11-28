@@ -4,6 +4,10 @@ Mixology Lab 2.0 is deployed with canonical versioned recipes, shared drafting, 
 
 A mobile-first shared podcast workspace and cheesy-movie hunting system for **Cheese Louise**.
 
+## Movie feed editorial policy
+
+The Cheese Louise Podcast Bible guides the movie feed. The [reviewed movie list](supabase/functions/_shared/romantiverse-editorial.mjs) applies its eligibility test to individual films. Record a source for the television-style format, central romance, and episode hook. Use networks, production credits, and seasonal tags to find leads. Keep unresolved candidates available in search while they await review. A source-backed episode hook is a discussion prompt. Confirm Cheese Traits and Bingo marks during the watch.
+
 ## What is live now
 
 ### Shared HQ

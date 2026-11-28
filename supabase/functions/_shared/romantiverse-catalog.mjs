@@ -1,7 +1,7 @@
 import './our-movie-taste.js';
 import './movie-title-search.js';
 import './movie-content-policy.js';
-import {editorialMovies,editorialWeeklyPicks} from './romantiverse-editorial.mjs';
+import {editorialMovies,editorialWeeklyPicks,podcastBibleEvidence} from './romantiverse-editorial.mjs';
 const Taste=globalThis.clOurMovieTasteEngine;
 const TitleSearch=globalThis.clMovieTitleSearch;
 // The Bingo editorial catalog defines discovery membership. TMDB may enrich an exact identity, never add candidates.
@@ -31,7 +31,7 @@ function searchCatalogRows(body,editorial){
 }
 const seasons={fall:'Fall',autumn:'Fall',christmas:'Winter',winter:'Winter',spring:'Spring',summer:'Summer'};
 function classification(m){const title=norm(m.title);if(m.season==='Fall')return {season:'Fall',holiday:null};if(m.season==='Christmas')return {season:'Winter',holiday:'Christmas'};
- if(/\bvalentine/.test(title))return {season:'Winter',holiday:"Valentine's Day"};if(/\bwinter|snow/.test(title))return {season:'Winter',holiday:null};return {season:null,holiday:null};}
+ if(/\bvalentine/.test(title))return {season:'Winter',holiday:"Valentine's Day"};if(/\bwinter|snow/.test(title))return {season:'Winter',holiday:null};return {season:seasons[norm(m.season)]||null,holiday:null};}
 const aliases={autumn:['autumn','fall','harvest','pumpkin','october'],fall:['autumn','fall','harvest','pumpkin','october'],cat:['cat','cats','kitten','catnip'],cats:['cat','cats','kitten','catnip'],coffee:['coffee','cafe','brewing'],cafe:['coffee','cafe','brewing'],bakery:['bakery','baking','baker'],royal:['prince','princess','royal','king'],magic:['wish','magic','magical','nutcracker','spirit','timeless','biltmore']};
 export function selectCatalog(body,input={},recommend=false,editorial=editorialMovies){
  const query=norm(input.query),filters=input.filters||{},seasonQuery=['fall','autumn','christmas','winter','spring','summer'].includes(query)?seasons[query]:null;
@@ -47,7 +47,8 @@ export function selectCatalog(body,input={},recommend=false,editorial=editorialM
   const cls=classification(m),id=hash('bingo:'+norm(m.title)+'|'+(m.release_year||''));
   const titleScore=direct?TitleSearch.score(m,titleQuery):0;
   const exact=!recommend&&input.lookup_exact===true&&query&&norm(m.title)===query;
-  const studios=[m.network,...(m.production_companies||[])].filter(Boolean).join(' ');
+  const companies=m.production_companies||(m.production_company?[m.production_company]:[]);
+  const studios=[m.network,...companies].filter(Boolean).join(' ');
   if(!direct){
    if(!exact&&(excluded.has(norm(m.title))||excludedIds.has(id)))return [];
    if(seasonQuery&&cls.season!==seasonQuery)return [];
@@ -63,14 +64,16 @@ export function selectCatalog(body,input={},recommend=false,editorial=editorialM
   let score=norm(m.title)===query?100:query&&norm(m.title).includes(query)?95:80;
   if(recommend&&likes.some(t=>t.includes('christmas'))&&cls.holiday==='Christmas')score+=4;
   const summary=String(m.synopsis||m.summary||''),reason='From the same editorial movie catalog used by Romantiverse Bingo';
-  const editorial=m.episode_hook?{status:'eligible',reason:m.episode_hook,source:m.source_url}:null;
   const excludedContent=!eligibleCatalog(m)||globalThis.clMovieIsHorror(m);
+  const verdict=globalThis.clRomantiverseEligibility(m);
+  const evidence=verdict.status==='eligible'&&!podcastBibleEvidence(verdict)
+   ?{status:'review_required',reason:'Verify the TV romance format, central relationship and episode hook',source:m.source_url||null}
+   :verdict;
   const source_metadata={catalog_id:m.id,source_type:'bingo_catalog',verification_status:m.verification_status,year:m.release_year,
-   romantiverse:excludedContent?{status:'excluded',reason:'Outside the podcast’s romance policy',source:m.source_url||null}:editorial||globalThis.clRomantiverseEligibility(m),
+   romantiverse:excludedContent?{status:'excluded',reason:'Outside the podcast’s romance policy',source:m.source_url||null}:evidence,
    genres:m.genres||m.genre_ids||[]};
   if(m.premiere?.verified&&String(m.premiere.source_url||'').startsWith('https://'))source_metadata.premiere=m.premiere;
   if(Array.isArray(m.availability))source_metadata.availability=m.availability.filter(entry=>entry?.verified&&entry.provider&&String(entry.source_url||'').startsWith('https://'));
-  const companies=m.production_companies||(m.production_company?[m.production_company]:[]);
   return [{title:m.title,year:m.release_year||null,premiere_date:m.premiere_date||null,tmdb_id:id,tmdb_type:'catalog',catalog_id:m.id,source_type:'bingo_catalog',network:m.network||null,summary,poster_url:m.poster_url||null,source_url:m.source_url||CATALOG_URL,source_metadata,...cls,production_companies:companies,providers:[],search_score:score,match_score:score,recommendation_score:score,search_reasons:[reason],why:[reason],stars:TitleSearch.cast(m),cast:m.cast||[],verified_aliases:m.verified_aliases||[],original_title:m.original_title||null,...(direct?{title_search_score:titleScore||10}:{})}];
  }).sort((a,b)=>direct?TitleSearch.compare(a,b,titleQuery):b.search_score-a.search_score||a.title.localeCompare(b.title));
  const limit=Math.max(1,Math.min(120,Number(input.max_results)||36)),batch=Math.max(0,Math.trunc(Number(input.batch)||0));
@@ -78,12 +81,15 @@ export function selectCatalog(body,input={},recommend=false,editorial=editorialM
  return {results:results.slice(0,limit),count:Math.min(limit,results.length),catalog_count:catalogRows(body).length,source:'romantiverse_bingo_editorial_catalog',expanded_terms:terms,matched_favorites:[],unmatched_favorites:[],partial:false};
 }
 export function recommendationPage(rows,input,meta={}){
- const eligible=rows.filter(movie=>globalThis.clRomantiverseFeedAllows(movie));
+ const eligible=rows.filter(movie=>podcastBibleEvidence(globalThis.clRomantiverseEligibility(movie)));
  const review=meta.review||rows.map(movie=>({title:movie.title,year:movie.year,...globalThis.clRomantiverseEligibility(movie)}))
   .filter(movie=>movie.status==='review_required');
  const profile=Taste.profile(input),ranked=profile.count?Taste.rank(eligible,profile):eligible,close=ranked.filter(m=>m.taste_tier==='close'),pool=profile.count&&!input.include_broader?close:ranked;
  const limit=Math.max(1,Math.min(120,Number(input.max_results)||24));
- return {...meta,review,weekly_editorial:editorialWeeklyPicks,results:pool.slice(0,limit),count:Math.min(limit,pool.length),close_count:close.length,broader_count:ranked.length-close.length,profile_count:profile.count,both_yes_count:profile.both,matched_favorites:profile.likes.map(m=>({title:m.title,year:m.year,signal:m.signal})),unmatched_favorites:[],partial:false,personalized:profile.count>0,include_broader:!!input.include_broader};
+ const results=pool.slice(0,limit).map(movie=>({...movie,why:profile.count&&movie.taste_score>0
+  ?[...movie.why,movie.source_metadata.romantiverse.reason]
+  :[movie.source_metadata.romantiverse.reason]}));
+ return {...meta,review,weekly_editorial:editorialWeeklyPicks,results,count:results.length,close_count:close.length,broader_count:ranked.length-close.length,profile_count:profile.count,both_yes_count:profile.both,matched_favorites:profile.likes.map(m=>({title:m.title,year:m.year,signal:m.signal})),unmatched_favorites:[],partial:false,personalized:profile.count>0,include_broader:!!input.include_broader};
 }
 
 export function createCatalogHandler({fallback,env=()=>'',fetcher=fetch,recommend=false,editorial=editorialMovies}){

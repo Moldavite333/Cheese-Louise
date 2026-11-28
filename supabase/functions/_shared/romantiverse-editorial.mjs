@@ -1,6 +1,7 @@
-// Source-reviewed episode pitches. Titles with sparse catalog metadata stay in review.
+// Film-level reviews following the Podcast Bible's What Movies Qualify chapter.
 const hallmark='https://www.hallmarkchannel.com/';
 const lifetimeSchedule='https://www.mylifetime.com/articles/lifetime-holiday-movie-schedule-2026';
+const policy='cheese-louise-podcast-bible-v1';
 export const editorialMovies=[
  {title:'A Biltmore Christmas',release_year:2023,season:'Christmas',network:'Hallmark Channel',
   source_url:hallmark+'a-biltmore-christmas/about-a-biltmore-christmas',
@@ -57,7 +58,38 @@ export const editorialMovies=[
   stars:['Joely Fisher','Cristián de la Fuente'],premiere_date:'2026-12-12',
   premiere:{verified:true,at:'2026-12-12T20:00:00-05:00',platform:'Lifetime',source_url:lifetimeSchedule},
   synopsis:'A widowed professor travels to Mexico after her son elopes and falls for a CEO with a second life as a Lucha Libre wrestler.',
-  episode_hook:'A surprise elopement, holiday travel, and a romantic lead with a secret wrestling career give the hosts three concrete Bingo themes.'}
-];
+  episode_hook:'A surprise elopement, holiday travel, and a romantic lead with a secret wrestling career give the hosts three concrete Bingo themes.'},
+ {title:'Coupled Up for Christmas',release_year:2023,season:'Christmas',
+  source_url:'https://www.peacocktv.com/watch-online/movies/coupled-up-for-christmas/e9965eb4-a164-3eee-b458-28e14db35f4e',
+  production_companies:['Reel One Entertainment'],stars:['Sara Canning','Marcus Rosner'],
+  synopsis:'Tiffany teams up with a recently heartbroken man to turn the heads of the people they each still want.',
+  episode_hook:'Two people stage a relationship to win over their original crushes. Follow when the plan starts working on the wrong couple.'},
+ {title:'A Christmas Village Romance',release_year:2021,season:'Christmas',network:'Lifetime',
+  source_url:'https://www.mylifetime.com/movies/a-christmas-village-romance',
+  production_companies:['Neshama Entertainment','MarVista Entertainment'],stars:['Jeni Ross','Jake Epstein','Olivier Renaud'],
+  synopsis:'A romance novelist plans a gala to save a pioneer village and grows close to its blacksmith while her longtime crush comes to town.',
+  episode_hook:'A romance author has to choose between a blacksmith and her own cover model while a Christmas gala tries to save an entire village.'},
+ {title:'Christmas 9 to 5',release_year:2019,season:'Christmas',network:'Lifetime',
+  source_url:'https://www.mylifetime.com/movies/christmas-9-to-5-lom',
+  production_companies:['MarVista Entertainment'],stars:['Tiya Sircar'],
+  synopsis:'A crime reporter goes undercover as a department-store clerk for a holiday story and meets someone who changes her plans.',
+  episode_hook:'A crime reporter goes undercover on a holiday sales floor. The hosts can track how her cover job changes both her career plans and her love life.'},
+ {title:'Romance with a Twist',release_year:2024,season:'Winter',network:'Hallmark Channel',
+  source_url:hallmark+'romance-with-a-twist/about-romance-with-a-twist',stars:['Jocelyn Hudon','Olivier Renaud'],
+  synopsis:'A former dancer becomes an aerialist’s partner for a silks performance at the local arts festival.',
+  episode_hook:'A small-town arts festival puts the leads on aerial silks together. Their need to trust each other is part of both the act and the romance.'},
+ {title:'A Very Nutty Christmas',release_year:2018,season:'Christmas',network:'Lifetime',
+  source_url:'https://www.mylifetime.com/movies/a-very-nutty-christmas',
+  stars:['Melissa Joan Hart','Barry Watson'],verified_aliases:['Nutty Christmas','A Nutty Christmas'],
+  synopsis:'An overworked bakery owner meets a soldier who may be a nutcracker come to life.'}
+].map(movie=>movie.episode_hook?{...movie,romantiverse:{
+ status:'eligible',policy,format:'television_style_romance',central_romance:true,reason:movie.episode_hook,source:movie.source_url
+}}:movie);
+
+export function podcastBibleEvidence(evidence){
+ return evidence?.policy===policy&&evidence?.status==='eligible'&&evidence.format==='television_style_romance'&&
+  evidence.central_romance===true&&typeof evidence.reason==='string'&&evidence.reason.trim().length>0&&
+  /^https:\/\//i.test(evidence.source||'');
+}
 
 export const editorialWeeklyPicks={'2026-11-23':{title:'Return to Santa',year:2026}};

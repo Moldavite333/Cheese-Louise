@@ -5,7 +5,8 @@ import {selectCatalog,createCatalogHandler} from '../supabase/functions/_shared/
 const E=globalThis.clOurMovieTasteEngine;
 const pretend={title:'Our pretend-couple pick',summary:'They are pretending to be a couple to win back their exes.',votes:{a:'yes',b:'yes'}};
 const inherited={title:'Our inherited-inn pick',summary:'She inherited half of the inn and returns home to save the business.',votes:{a:'yes',b:'yes'}};
-const romantiverse={status:'eligible',reason:'Reviewed episode hook',source:'https://fixture.test/movie'};
+const romantiverse={status:'eligible',policy:'cheese-louise-podcast-bible-v1',format:'television_style_romance',central_romance:true,
+ reason:'Reviewed episode hook',source:'https://fixture.test/movie'};
 test('Our Movies weights both Yes above one Yes, Saved and Maybe; rejection is not a positive',()=>{
  const values=[E.signals(pretend).weight,E.signals({votes:{a:'yes'}}).weight,E.signals({bookmarks:{a:true}}).weight,E.signals({votes:{a:'maybe'}}).weight];
  assert.ok(values.every((v,i)=>i===0||v<values[i-1]));

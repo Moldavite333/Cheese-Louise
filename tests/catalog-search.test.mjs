@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {selectCatalog,createCatalogHandler} from '../supabase/functions/_shared/romantiverse-catalog.mjs';
+import {editorialMovies} from '../supabase/functions/_shared/romantiverse-editorial.mjs';
 const catalog=JSON.parse(readFileSync(new URL('../supabase/functions/_shared/romantiverse-catalog.json',import.meta.url),'utf8'));
 const titleSearch=globalThis.clMovieTitleSearch;
 const reportedQueries=JSON.parse(readFileSync(new URL('./fixtures/movie-search-queries.json',import.meta.url),'utf8'));
@@ -15,7 +16,7 @@ test('reported queries retain their supplied spelling and resolve against known 
  ];
  for(const [input,expected] of reportedQueries){
   const query=titleSearch.parse(input);
-  const names=[...local,...catalog.movies].filter(movie=>titleSearch.score(movie,query)).map(movie=>movie.title);
+  const names=[...local,...catalog.movies,...editorialMovies].filter(movie=>titleSearch.score(movie,query)).map(movie=>movie.title);
   if(expected)assert.ok(names.includes(expected),input);
   else assert.equal(names.length,0,input);
  }
@@ -122,6 +123,43 @@ test('direct catalog lookup keeps excluded films and understands familiar plot c
  const santa=selectCatalog(catalog,{query:'Return to Snta',title_search:true}).results[0];
  assert.equal(santa.title,'Return to Santa');
  assert.equal(santa.year,2026);
+});
+
+test('typing Nutty Christmas puts the intended Lifetime movie first without expanding to TMDB',async()=>{
+ const {handler,calls}=exactHandler();
+ const response=await handler(new Request('https://fixture/search',{method:'POST',body:JSON.stringify({
+  query:'Nutty Christmas',title_search:true
+ })}));
+ const {results}=await response.json();
+ assert.equal(results[0].title,'A Very Nutty Christmas');
+ assert.equal(results[0].year,2018);
+ assert.equal(results[0].title_search_score,500);
+ assert.equal(results[0].network,'Lifetime');
+ assert.equal(calls.length,1);
+});
+
+test('the Podcast Bible gates recommendations and exposes film-specific episode evidence',()=>{
+ const source_url='https://fixture.test/title';
+ const movie={id:'unreviewed',title:'The Holiday Placeholder',release_year:2025,network:'Hallmark Channel',source_url,
+  episode_hook:'A festive town prepares for Christmas.',
+  romantiverse:{status:'eligible',reason:'Holiday and network matched',source:source_url}};
+ const body={...catalog,movies:[...catalog.movies,movie,{...movie,id:'romcom',title:'Holiday Comedy',genres:['Romantic Comedy'],romantiverse:null}]};
+ const feed=selectCatalog(body,{max_results:120,include_broader:true},true);
+ assert.ok(!feed.results.some(row=>row.catalog_id==='unreviewed'||row.catalog_id==='romcom'));
+ assert.ok(feed.review.some(row=>row.title===movie.title));
+ assert.equal(selectCatalog(body,{query:movie.title,title_search:true}).results[0].catalog_id,'unreviewed');
+ for(const [title,studio,hook] of [
+  ['Coupled Up for Christmas','Reel One Entertainment',/original crushes/],
+  ['A Christmas Village Romance','MarVista Entertainment',/blacksmith/],
+ ]){
+  const entry=feed.results.find(row=>row.title===title);
+  assert.ok(entry.production_companies.includes(studio));
+  assert.equal(entry.source_metadata.romantiverse.central_romance,true);
+  assert.match(entry.why[0],hook);
+  const studioFeed=selectCatalog(body,{max_results:120,filters:{studio}},true);
+  assert.ok(studioFeed.results.some(row=>row.tmdb_id===entry.tmdb_id));
+ }
+ assert.ok(feed.results.every(row=>row.source_metadata.romantiverse.policy==='cheese-louise-podcast-bible-v1'));
 });
 
 test('approved external title lookup includes off-theme films and distinct same-title releases',async()=>{
