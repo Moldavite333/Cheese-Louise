@@ -85,14 +85,19 @@ try{
   const spotlight=page.locator('#radarDiscoveryResults .cl-feed-card--spotlight');
   await spotlight.getByText('Don’t miss',{exact:true}).waitFor();
   const comingSoon=page.getByRole('region',{name:'Coming Soon'});
-  const shelf=comingSoon.locator('.cl-shelf-track');
-  assert.ok(await shelf.evaluate(el=>el.scrollWidth>el.clientWidth),'Coming Soon uses a scrollable poster shelf at '+width);
+  await page.waitForFunction(()=>{
+   const track=document.getElementById('coming-soon');
+   return track?.clientWidth>0&&track.scrollWidth>track.clientWidth;
+  });
   await comingSoon.getByRole('button',{name:'Next Coming Soon movies'}).click();
   await page.waitForFunction(()=>document.getElementById('coming-soon').scrollLeft>0);
   await comingSoon.getByRole('button',{name:'Previous Coming Soon movies'}).click();
   await page.waitForFunction(()=>document.getElementById('coming-soon').scrollLeft===0);
   const tools=page.getByRole('region',{name:'Movie tools'});
-  assert.ok(await tools.evaluate(element=>!!(document.querySelector('#radarBrowseResults').compareDocumentPosition(element)&Node.DOCUMENT_POSITION_FOLLOWING)));
+  await page.waitForFunction(()=>{
+   const browse=document.getElementById('radarBrowseResults'),tools=document.querySelector('.hq-radar-tools');
+   return browse&&tools&&!!(browse.compareDocumentPosition(tools)&Node.DOCUMENT_POSITION_FOLLOWING);
+  });
   const filters=tools.locator('#radarFiltersButton');
   await filters.click();
   assert.equal(await filters.getAttribute('aria-expanded'),'true');
