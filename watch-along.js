@@ -390,7 +390,7 @@
 
         <div class="watch-quick-capture">
           <input id="watchQuickNote" class="search" placeholder="Quick thought — type it, hit Enter, keep watching…" onkeydown="watchAlongQuickKey(event)">
-          <button class="primary" type="button" onclick="watchAlongQuickAdd()">+ Add note</button>
+          <button class="primary" type="button" onclick="watchAlongQuickAdd()">+ Add to my notes</button>
         </div>
       </section>
 
@@ -535,15 +535,12 @@
     const text = input?.value.trim();
     if (!text) return;
     const movie = watchMovie();
-    const draft = getDraft(movie);
-    if (!draft) return;
-    draft.notes = `${draft.notes ? `${draft.notes.trimEnd()}\n` : ''}• ${text}`;
-    putDraft(draft);
-    const notes = document.querySelector('.watch-notes');
-    if (notes) notes.value = draft.notes;
+    if (!movie || !window.clRecordingDesk?.watchAddQuickNote(movie.id,text)) {
+      alert('Could not save to your recording notes. Your note is still in the input.');
+      return;
+    }
     input.value = '';
     input.focus();
-    watchAlongGenerateRundown();
   };
 
   window.watchAlongQuickKey = function(event) {
