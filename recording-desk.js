@@ -83,6 +83,19 @@
    return `<section class="card card-pad"><div class="watch-panel-head"><h2>${label(h)}’s recording notes</h2><label>Host<select aria-label="Watch Along notes host" onchange="clRecordingDesk.watchHost(this.value)"><option value="nick" ${h==='nick'?'selected':''}>Nick</option><option value="jenny" ${h==='jenny'?'selected':''}>Jenny</option></select></label></div><textarea class="watch-textarea" aria-label="${label(h)}’s recording notes" oninput="${args('watchEditNotebook',movie.id).replace(/\)$/,',this.value)')}">${esc(notebookText(draft,h))}</textarea></section>`;
   },
   watchHost(value){if(!['nick','jenny'].includes(value))return;try{localStorage.setItem(hostKey(),value);render();}catch{alert('Host selection could not be saved on this device.');}},
+  watchAddQuickNote(movieId,text){
+   const name=typeof profile!=='undefined'?String(profile?.display_name||'').trim().toLowerCase():'';
+   if(name!=='nick'&&name!=='jenny')return false;
+   const draft=window.clWatchDrafts?.get(movieId);
+   if(!draft)return false;
+   const previous=notebookText(draft,name).trimEnd();
+   const next=previous?previous+'\n'+text:text;
+   updateNotebook(draft,name,next);
+   try{window.clWatchDrafts.save(draft);}catch{return false;}
+   const field=document.querySelector('textarea[aria-label="'+label(name)+'’s recording notes"]');
+   if(field)field.value=next;
+   return true;
+  },
   watchEditNotebook(movieId,text){
    const draft=window.clWatchDrafts.get(movieId);
    if(!draft)return;
