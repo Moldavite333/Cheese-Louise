@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildBrief,repeatedLines,sourceLinks} from '../supabase/functions/grit-lyrics/engine.mjs';
+import {buildBrief,buildStoryPacket,buildChatGPTBrief,repeatedLines,sourceLinks} from '../supabase/functions/grit-lyrics/engine.mjs';
 import {createHandler} from '../supabase/functions/grit-lyrics/handler.mjs';
 const movie={title:'Christmas at the Catnip Cafe',year:2025,summary:'A woman opens a cat cafe and works with a local veterinarian to find homes for rescued cats before Christmas.'};
 const song={status:'ready',title:'A Table for the Strays',angle:'The cats witness a rescue',story_details:['cat cafe','veterinarian','rescue cats','Christmas adoptions'],lyrics:'[Verse 1]\n'+Array.from({length:20},(_,i)=>'The rescued cat studies the veterinarian and the cafe window '+i).join('\n'),question:''};
@@ -32,25 +32,19 @@ test('generation checks real user and workspace membership before spending API c
  const h=setup({member:false});assert.equal((await h.call({})).status,403);assert.ok(!h.calls.some(x=>x.url.includes('openai')));
  assert.equal((await h.handler(new Request('https://fixture/grit',{method:'POST',body:'{}'}))).status,401);
 });
-test('missing songwriting connection returns an actionable error instead of fabricated stock lyrics',async()=>{
- const h=setup({key:false});const r=await h.call({});assert.equal(r.status,503);assert.match((await r.json()).error,/Copy songwriting brief/);
- const health=await h.handler(new Request('https://fixture/grit'));const text=await health.text();assert.ok(!text.includes('secret'));assert.equal(JSON.parse(text).ready,false);
+test('generation disabled even with a key; research never spends AI credit',async()=>{
+ for(const key of [true,false]){
+  const h=setup({key});const r=await h.call({});assert.equal(r.status,410);assert.match((await r.json()).error,/ChatGPT/);
+  const health=await (await h.handler(new Request('https://fixture/grit'))).json();assert.equal(health.ai_enabled,false);assert.equal(health.version,3);
+  assert.equal((await h.call({action:'research',web_research:true})).status,200);assert.ok(!h.calls.some(x=>x.url.includes('openai')));
+ }
 });
-test('a repeated line triggers a fresh rewrite and only the successful new song is returned',async()=>{
- const repeated={...song,lyrics:song.lyrics+'\nReality packed up and romance took the wheel'};
- const h=setup({responses:[repeated,song]});const r=await h.call({});assert.equal(r.status,200);assert.equal((await r.json()).song.title,song.title);
- const requests=h.calls.filter(x=>x.url.includes('openai'));assert.equal(requests.length,2);assert.ok(JSON.parse(requests[1].options.body).instructions.includes('previous attempt recycled'));
- assert.equal(JSON.parse(requests[0].options.body).store,false);
+test('local story packet and songwriting handoff',()=>{
+ const input={movie:{...movie,notes:'Missing form',watch_notes:'Cats steal the wreath',characters:[{name:'Ada',actor:'Actor'}],traits:['Meet Cute']},details:'Final adoption',history:[{lyrics:'Prior hook'}]};
+ const packet=buildStoryPacket(input),brief=buildChatGPTBrief(input);
+ for(const value of ['Catnip Cafe','Missing form','steal the wreath','Ada','Meet Cute','Final adoption'])assert.ok(packet.includes(value));
+ assert.ok(!packet.includes('Prior hook'));assert.ok(brief.includes('Prior hook'));assert.ok(brief.includes('slide guitar'));
 });
-test('persistent repetition, thin material, and provider failures never return a generic fallback',async()=>{
- const h=setup({responses:[{...song,lyrics:song.lyrics+'\nReality packed up and romance took the wheel'}]});assert.equal((await h.call({})).status,422);
- const thin=setup();assert.equal((await thin.call({movie:{title:'Unknown movie'}})).status,422);assert.ok(!thin.calls.some(x=>x.url.includes('openai')));
- const fail=setup({providerStatus:429});const r=await fail.call({});assert.equal(r.status,502);assert.ok(!(await r.text()).includes('private provider error'));
-});
-test('a request for more facts from the songwriter is shown instead of storing empty lyrics',async()=>{
- const h=setup({responses:[{...song,status:'needs_details',lyrics:'',question:'What goes wrong at the cat adoption?'}]});const r=await h.call({});assert.equal(r.status,422);assert.match((await r.json()).error,/cat adoption/);
-});
-
 test('research verifies title and year before attaching public reviews or character details',async()=>{
  for(const wrongMovie of [false,true]){
   const handler=createHandler({env:name=>({TMDB_READ_ACCESS_TOKEN:'movie-token',SUPABASE_URL:'https://fixture.supabase.co',SUPABASE_ANON_KEY:'anon'}[name]),fetcher:async url=>{

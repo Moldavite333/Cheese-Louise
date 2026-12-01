@@ -341,7 +341,7 @@
         </div>
         <pre class="watch-grit-lyrics" data-watch-grit-key="${key}" data-watch-grit-display>${esc(lyrics || 'No lyrics have been written for this movie yet.')}</pre>
         <p class="subtle" role="status" data-watch-grit-key="${key}" data-watch-grit-status>${esc(song.status || (lyrics ? 'Lyrics saved on this device.' : ''))}</p>
-        <button class="primary" type="button" data-watch-grit-key="${key}" data-watch-grit-action onclick="watchAlongOpenGritLyrics()">${lyrics ? 'Edit or rewrite lyrics' : 'Write lyrics for this movie'}</button>
+        <button class="primary" type="button" data-watch-grit-key="${key}" data-watch-grit-action onclick="watchAlongOpenGritLyrics()">${lyrics ? 'Edit lyrics / songwriting brief' : 'Prepare songwriting brief'}</button>
         <details id="watchGritTools"><summary>Songwriting tools</summary><div id="clGritLyricsPanel" data-grit-key="${key}"></div></details>
       </section>
     `;

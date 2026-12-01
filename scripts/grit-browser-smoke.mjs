@@ -18,29 +18,28 @@ window.fetch=async()=>({ok:true,json:async()=>({ready:connected})});window.copie
 const server=createServer(async(req,res)=>{try{const pathname=new URL(req.url,'http://fixture').pathname;if(pathname==='/')return res.writeHead(200,{'Content-Type':'text/html'}).end(html);const path=resolve(root,'.'+pathname);if(!path.startsWith(root+sep))throw Error();res.writeHead(200,{'Content-Type':['.js','.mjs'].includes(extname(path))?'text/javascript':'text/plain'}).end(await readFile(path))}catch{res.writeHead(404).end()}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;const browser=await chromium.launch();await mkdir('artifacts',{recursive:true});
 try{for(const width of [360,768,1440]){
- const page=await browser.newPage({viewport:{width,height:960}}),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
+ const page=await browser.newPage({viewport:{width,height:960}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(origin);await page.getByRole('button',{name:'Grit Lyrics'}).click();
- await page.waitForFunction(()=>document.querySelector('.cl-grit-lyrics')?.value.includes('take 1'));
- assert.ok(await page.evaluate(()=>captured.movie.notes.includes('feeding the kittens')),'Movie comments feed songwriting');
+ assert.equal(await page.getByRole('textbox',{name:'Editable Grit song lyrics'}).inputValue(),'');
+ assert.equal(await page.evaluate(()=>typeof captured),'undefined');
  await page.getByRole('textbox',{name:'More story details or a new angle'}).fill('The kitten steals a Christmas wreath.');
- await page.getByRole('button',{name:'Copy songwriting brief'}).click();await page.waitForFunction(()=>window.copied.includes('kitten steals'));
+ await page.getByRole('button',{name:'Copy story material'}).click();await page.waitForFunction(()=>window.copied.includes('kitten steals'));
+ assert.ok(await page.evaluate(()=>window.copied.includes('feeding the kittens')));
+ await page.getByRole('button',{name:'Copy ChatGPT songwriting brief'}).click();await page.waitForFunction(()=>window.copied.includes('slide guitar'));
+ assert.equal(await page.evaluate(()=>typeof captured),'undefined');
  await page.getByRole('textbox',{name:'Editable Grit song lyrics'}).fill('My edited original verse <script>safe text</script>');
- await page.evaluate(()=>{document.getElementById('modal').innerHTML=clSavedMovieDetailModal()});
- assert.equal(await page.getByRole('textbox',{name:'Editable Grit song lyrics'}).inputValue(),'My edited original verse <script>safe text</script>');
- await page.evaluate(()=>{fail=true});await page.getByRole('button',{name:'Write a new take'}).click();await page.getByRole('status').filter({hasText:'Provider unavailable'}).waitFor();
- assert.ok((await page.getByRole('textbox',{name:'Editable Grit song lyrics'}).inputValue()).includes('My edited'));
- await page.evaluate(()=>{fail=false});await page.getByRole('button',{name:'Research movie',exact:true}).click();await page.getByRole('status').filter({hasText:'Research ready'}).waitFor();
+ await page.getByRole('button',{name:'Fetch TMDB movie details (no AI)'}).click();await page.getByRole('status').filter({hasText:'Movie details ready'}).waitFor();
+ assert.ok(await page.evaluate(()=>captured.action==='research'&&captured.web_research===false&&!captured.movie.notes));
  await page.getByText('Movie research and sources',{exact:true}).click();assert.equal(await page.locator('.cl-grit-research a').count(),1);
- await page.getByRole('button',{name:'Write a new take'}).click();await page.waitForFunction(()=>document.querySelector('.cl-grit-lyrics')?.value.includes('take 2'));
- assert.ok(await page.evaluate(()=>captured.history.some(x=>x.lyrics.includes('My edited'))),'Previous edited lyrics are retained for avoidance');
+ assert.ok((await page.getByRole('textbox',{name:'Editable Grit song lyrics'}).inputValue()).includes('My edited'));
+ await page.getByRole('button',{name:'Copy lyrics',exact:true}).click();await page.waitForFunction(()=>window.copied.includes('My edited'));
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Song panel fits '+width);
  await page.screenshot({path:'artifacts/grit-lyrics-'+width+'.png',fullPage:true});
- await page.reload();await page.getByRole('button',{name:'Grit Lyrics'}).click();assert.ok((await page.getByRole('textbox',{name:'Editable Grit song lyrics'}).inputValue()).includes('take 2'),'Draft survives reload');
- await page.evaluate(async()=>{connected=false;await clOpenGritLyrics('discovery',8)});
+ await page.reload();await page.getByRole('button',{name:'Grit Lyrics'}).click();assert.ok((await page.getByRole('textbox',{name:'Editable Grit song lyrics'}).inputValue()).includes('My edited'));
+ await page.evaluate(()=>clOpenGritLyrics('discovery',8));
  assert.equal(await page.getByRole('textbox',{name:'Editable Grit song lyrics'}).inputValue(),'');
- assert.ok(await page.getByText('Automatic songwriting needs its server connection.',{exact:false}).isVisible(),'Missing API connection explains the working brief handoff');
- await page.getByRole('button',{name:'Copy songwriting brief'}).click();await page.waitForFunction(()=>window.copied.includes('Forgotten Holiday'));
+ await page.getByRole('button',{name:'Copy story material'}).click();await page.waitForFunction(()=>window.copied.includes('Forgotten Holiday'));
  assert.deepEqual(errors,[]);await page.close();
-}console.log('Grit browser fixtures passed: original takes, details, comments, history, error preservation, source links, copy brief and reload at phone/tablet/desktop widths.');}
+}console.log('Grit browser fixtures passed: local material, manual lyrics, optional non-AI research and responsive layout.');}
 finally{await browser.close();await new Promise(r=>server.close(r))}
 
