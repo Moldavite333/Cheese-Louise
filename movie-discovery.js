@@ -1,1 +1,301 @@
-Ly8gQ2hlZXNlIExvdWlzZSDigJQgSGFsbG1hcmstZmlyc3QgTmV3IEZpbmRzIGludGFrZS4KLy8gS2VlcHMgdGhlIG9yaWdpbmFsIE1vdmllIFJhZGFyIFVYLCBmaWx0ZXJzLCBjbGlja2FibGUgY2FyZHMsIHZvdGVzIGFuZCBkZXRhaWwgbW9kYWxzLgovLyBPbmx5IHRoZSBkaXNjb3Zlcnkgc291cmNlIGNoYW5nZWQ6IG9mZmljaWFsIEhhbGxtYXJrIGNhdGFsb2cgaW5zdGVhZCBvZiBUTURCLgoKc3RhdGUuZGlzY292ZXJ5UmVzdWx0cyA9IHN0YXRlLmRpc2NvdmVyeVJlc3VsdHMgfHwgW107CmxldCBkaXNjb3ZlcnlMb2FkaW5nID0gZmFsc2U7CmxldCBkaXNjb3ZlcnlMb2FkZWQgPSBmYWxzZTsKbGV0IGRpc2NvdmVyeUVycm9yID0gJyc7CmxldCBkaXNjb3ZlcnlFeHBhbmRlZCA9IGZhbHNlOwpsZXQgZGlzY292ZXJ5SGlkZGVuID0gbmV3IFNldCgpOwpsZXQgZGlzY292ZXJ5QXJ0TG9hZGluZyA9IGZhbHNlOwoKZnVuY3Rpb24gZGlzY292ZXJ5TnVtZXJpY0lkKHZhbHVlKXsKICBjb25zdCBzPVN0cmluZyh2YWx1ZXx8JycpOyBsZXQgaD0yMTY2MTM2MjYxOwogIGZvcihsZXQgaT0wO2k8cy5sZW5ndGg7aSsrKXtoXj1zLmNoYXJDb2RlQXQoaSk7aD1NYXRoLmltdWwoaCwxNjc3NzYxOSl9CiAgcmV0dXJuIChoPj4+MCkgfHwgMTsKfQoKZnVuY3Rpb24gZGlzY292ZXJ5TW92aWVLZXkobW92aWUpewogIGNvbnN0IHNvdXJjZT1tb3ZpZS5zb3VyY2VfdHlwZXx8bW92aWUuc291cmNlX21ldGFkYXRhPy5zb3VyY2VfdHlwZTsKICBjb25zdCB0eXBlPXNvdXJjZT09PSdiaW5nb19jYXRhbG9nJz8nY2F0YWxvZyc6c291cmNlPT09J2hhbGxtYXJrX29mZmljaWFsJz8naGFsbG1hcmsnOm1vdmllLnRtZGJfdHlwZXx8J21vdmllJzsKICByZXR1cm4gYCR7dHlwZX06JHtOdW1iZXIobW92aWUudG1kYl9pZCl9YDsKfQoKZnVuY3Rpb24gZGlzY292ZXJ5RXhpc3RpbmdJZHMoKXsKICByZXR1cm4gbmV3IFNldCgoc3RhdGUubW92aWVzfHxbXSkuZmlsdGVyKG09Pm0udG1kYl9pZCkubWFwKGRpc2NvdmVyeU1vdmllS2V5KSk7Cn0KCmZ1bmN0aW9uIGRpc2NvdmVyeVRyYWl0U3VnZ2VzdGlvbnMoY2FuZGlkYXRlKXsKICBjb25zdCB0ZXh0ID0gYCR7Y2FuZGlkYXRlLnRpdGxlfHwnJ30gJHtjYW5kaWRhdGUuc3VtbWFyeXx8Jyd9ICR7KGNhbmRpZGF0ZS53aHl8fFtdKS5qb2luKCcgJyl9YC50b0xvd2VyQ2FzZSgpOwogIGNvbnN0IGFsaWFzZXMgPSB0eXBlb2Ygc3VnZ2VzdGlvbkFsaWFzZXMgPT09ICdmdW5jdGlvbicgPyBzdWdnZXN0aW9uQWxpYXNlcygpIDoge307CiAgcmV0dXJuIChzdGF0ZS50cmFpdHN8fFtdKS5maWx0ZXIodD0+ewogICAgaWYoIXQuaXNfYWN0aXZlKSByZXR1cm4gZmFsc2U7CiAgICBjb25zdCBkaXJlY3Q9dC5uYW1lICYmIHQubmFtZS5sZW5ndGg+NCAmJiB0ZXh0LmluY2x1ZGVzKHQubmFtZS50b0xvd2VyQ2FzZSgpKTsKICAgIGNvbnN0IGFsaWFzPShhbGlhc2VzW3QubmFtZV18fFtdKS5zb21lKGs9PnRleHQuaW5jbHVkZXMoU3RyaW5nKGspLnRvTG93ZXJDYXNlKCkpKTsKICAgIHJldHVybiBkaXJlY3QgfHwgYWxpYXM7CiAgfSk7Cn0KCmZ1bmN0aW9uIGRpc2NvdmVyeUVzdGltYXRlKGNhbmRpZGF0ZSl7CiAgY29uc3QgdHJhaXRzPWRpc2NvdmVyeVRyYWl0U3VnZ2VzdGlvbnMoY2FuZGlkYXRlKTsKICByZXR1cm4ge3RyYWl0cyxzY29yZTpNYXRoLm1pbigxMDAsdHJhaXRzLnJlZHVjZSgoc3VtLHQpPT5zdW0rTnVtYmVyKHQucG9pbnRzfHwwKSwwKSl9Owp9CgpmdW5jdGlvbiBkaXNjb3ZlcnlTYXZlZE1vdmllKGNhbmRpZGF0ZSl7CiAgaWYoIWNhbmRpZGF0ZSkgcmV0dXJuIG51bGw7CiAgcmV0dXJuIChzdGF0ZS5tb3ZpZXN8fFtdKS5maW5kKG09PmRpc2NvdmVyeU1vdmllS2V5KG0pPT09ZGlzY292ZXJ5TW92aWVLZXkoY2FuZGlkYXRlKSkgfHwgbnVsbDsKfQoKZnVuY3Rpb24gZGlzY292ZXJ5Vm90ZUxhYmVsKHZhbHVlKXsKICByZXR1cm4gdmFsdWU9PT0neWVzJz8n4p2k77iPIFllcyc6dmFsdWU9PT0nbWF5YmUnPyfwn6SUIE1heWJlJzp2YWx1ZT09PSdubyc/J+KdjCBObyc6J05vdCB2b3RlZCc7Cn0KCmZ1bmN0aW9uIGRpc2NvdmVyeVNoYXJlZFZvdGVTdW1tYXJ5KG1vdmllKXsKICBpZighbW92aWUpIHJldHVybiAnPGRpdiBjbGFzcz0ic3VidGxlIGRpc2NvdmVyeS12b3RlLW5vdGUiPlZvdGluZyBzYXZlcyB0aGlzIG1vdmllIHRvIHRoZSBzaGFyZWQgUmFkYXIgc28gYm90aCBvZiB5b3UgY2FuIHdlaWdoIGluLjwvZGl2Pic7CiAgY29uc3Qgcm93cz0obWVtYmVyc3x8W10pLm1hcChtZW1iZXI9PnsKICAgIGNvbnN0IG5hbWU9bWVtYmVyTmFtZShtZW1iZXIudXNlcl9pZCk7CiAgICBjb25zdCB2YWx1ZT1tb3ZpZS52b3Rlcz8uW21lbWJlci51c2VyX2lkXTsKICAgIHJldHVybiBgPHNwYW4gY2xhc3M9InBpbGwiPiR7ZXNjKG5hbWUpfTogPHN0cm9uZz4ke2VzYyhkaXNjb3ZlcnlWb3RlTGFiZWwodmFsdWUpKX08L3N0cm9uZz48L3NwYW4+YDsKICB9KS5qb2luKCcnKTsKICByZXR1cm4gYDxkaXYgY2xhc3M9InBpbGxzIGRpc2NvdmVyeS1zaGFyZWQtdm90ZXMiPiR7cm93c308L2Rpdj48ZGl2IGNsYXNzPSJzdWJ0bGUgZGlzY292ZXJ5LXZvdGUtY29uc2Vuc3VzIj4ke2VzYyhjb25zZW5zdXMobW92aWUpKX08L2Rpdj5gOwp9CgpmdW5jdGlvbiBkaXNjb3ZlcnlWb3RlQ29udHJvbHMoY2FuZGlkYXRlLGNvbXBhY3Q9ZmFsc2UpewogIGNvbnN0IHNhdmVkPWRpc2NvdmVyeVNhdmVkTW92aWUoY2FuZGlkYXRlKTsKICBjb25zdCBjdXJyZW50PXNhdmVkPy52b3Rlcz8uW21lKCldOwogIGNvbnN0IGFjdGlvbj0odmFsdWUpPT5zYXZlZAogICAgPyBgdm90ZSgnJHtzYXZlZC5pZH0nLCcke3ZhbHVlfScpYAogICAgOiBgdm90ZURpc2NvdmVyZWRNb3ZpZSgke051bWJlcihjYW5kaWRhdGUudG1kYl9pZCl9LCcke3ZhbHVlfScpYDsKICByZXR1cm4gYDxkaXYgY2xhc3M9ImRpc2NvdmVyeS13YXRjaC1jaG9pY2UgJHtjb21wYWN0Pydjb21wYWN0JzonJ30iPgogICAgPGRpdiBjbGFzcz0ia2lja2VyIj5Xb3VsZCB5b3Ugd2F0Y2ggaXQ/PC9kaXY+CiAgICA8ZGl2IGNsYXNzPSJ2b3RlLXJvdyBkaXNjb3Zlcnktdm90ZS1yb3ciPgogICAgICA8YnV0dG9uIGNsYXNzPSJ2b3RlLWJ0biAke2N1cnJlbnQ9PT0neWVzJz8nYWN0aXZlLXllcyc6Jyd9IiBvbmNsaWNrPSIke2FjdGlvbigneWVzJyl9Ij7inaTvuI8gWWVzPC9idXR0b24+CiAgICAgIDxidXR0b24gY2xhc3M9InZvdGUtYnRuICR7Y3VycmVudD09PSdtYXliZSc/J2FjdGl2ZS1tYXliZSc6Jyd9IiBvbmNsaWNrPSIke2FjdGlvbignbWF5YmUnKX0iPvCfpJQgTWF5YmU8L2J1dHRvbj4KICAgICAgPGJ1dHRvbiBjbGFzcz0idm90ZS1idG4gJHtjdXJyZW50PT09J25vJz8nYWN0aXZlLW5vJzonJ30iIG9uY2xpY2s9IiR7YWN0aW9uKCdubycpfSI+4p2MIE5vPC9idXR0b24+CiAgICA8L2Rpdj4KICAgICR7ZGlzY292ZXJ5U2hhcmVkVm90ZVN1bW1hcnkoc2F2ZWQpfQogIDwvZGl2PmA7Cn0KCmFzeW5jIGZ1bmN0aW9uIHZvdGVEaXNjb3ZlcmVkTW92aWUoaWQsdmFsdWUpewogIGNvbnN0IGNhbmRpZGF0ZT0oc3RhdGUuZGlzY292ZXJ5UmVzdWx0c3x8W10pLmZpbmQoeD0+TnVtYmVyKHgudG1kYl9pZCk9PT1OdW1iZXIoaWQpKTsKICBpZighY2FuZGlkYXRlfHwhd29ya3NwYWNlKSByZXR1cm47CiAgbGV0IHNhdmVkPWRpc2NvdmVyeVNhdmVkTW92aWUoY2FuZGlkYXRlKTsKICBpZighc2F2ZWQpewogICAgY29uc3QgZXN0aW1hdGU9dHlwZW9mIGRpc2NvdmVyeUVzdGltYXRlPT09J2Z1bmN0aW9uJz9kaXNjb3ZlcnlFc3RpbWF0ZShjYW5kaWRhdGUpOntzY29yZTowfTsKICAgIGF3YWl0IGFkZERpc2NvdmVyZWRNb3ZpZShOdW1iZXIoaWQpLGZhbHNlKTsKICAgIHNhdmVkPWRpc2NvdmVyeVNhdmVkTW92aWUoY2FuZGlkYXRlKTsKICAgIGlmKCFzYXZlZCkgcmV0dXJuOwogICAgaWYoTnVtYmVyKGVzdGltYXRlPy5zY29yZXx8MCk+MCAmJiBOdW1iZXIoc2F2ZWQuY2hlZXNlX3Njb3JlfHwwKT09PTApewogICAgICBhd2FpdCBkYi5mcm9tKCdtb3ZpZXMnKS51cGRhdGUoe2NoZWVzZV9zY29yZTpNYXRoLm1heCgwLE1hdGgubWluKDEwMCxOdW1iZXIoZXN0aW1hdGUuc2NvcmV8fDApKSksdXBkYXRlZF9hdDpuZXcgRGF0ZSgpLnRvSVNPU3RyaW5nKCl9KS5lcSgnaWQnLHNhdmVkLmlkKTsKICAgIH0KICB9CiAgaWYodHlwZW9mIGNsRGlzY292ZXJ5TW92aWVEZXRhaWxJZCE9PSd1bmRlZmluZWQnKSBjbERpc2NvdmVyeU1vdmllRGV0YWlsSWQ9bnVsbDsKICBzZWxlY3RlZE1vdmllPXNhdmVkLmlkOwogIGF3YWl0IHZvdGUoc2F2ZWQuaWQsdmFsdWUpOwp9CndpbmRvdy52b3RlRGlzY292ZXJlZE1vdmllPXZvdGVEaXNjb3ZlcmVkTW92aWU7CndpbmRvdy5kaXNjb3ZlcnlWb3RlQ29udHJvbHM9ZGlzY292ZXJ5Vm90ZUNvbnRyb2xzOwoKZnVuY3Rpb24gZGlzY292ZXJ5TWF0Y2hlc0N1cnJlbnRWaWV3KGMpewogIGlmKHR5cGVvZiBjbE1vdmllSXNIb3Jyb3IhPT0nZnVuY3Rpb24nfHxjbE1vdmllSXNIb3Jyb3IoYykpcmV0dXJuIGZhbHNlOwogIGNvbnN0IHE9KHNlYXJjaFRleHR8fCcnKS50cmltKCkudG9Mb3dlckNhc2UoKTsKICBpZihxKXsKICAgIGNvbnN0IGhheT1bYy50aXRsZSxjLnN1bW1hcnksYy5uZXR3b3JrLGMuaG9saWRheSxjLnNlYXNvbixjLmRpcmVjdG9yLC4uLihjLnByb3ZpZGVyc3x8W10pLC4uLihjLndoeXx8W10pLC4uLihjLnN0YXJzfHxbXSldLmZpbHRlcihCb29sZWFuKS5qb2luKCcgJykudG9Mb3dlckNhc2UoKTsKICAgIGlmKCFoYXkuaW5jbHVkZXMocSkpIHJldHVybiBmYWxzZTsKICB9CiAgaWYoIWNsTWF0Y2hlc1NlYXNvbkhvbGlkYXkoYykpIHJldHVybiBmYWxzZTsKICBpZihtb3ZpZUZpbHRlcnM/Lm1vZGU9PT0nc2F2ZWQnIHx8IG1vdmllRmlsdGVycz8ubW9kZT09PSdtdXR1YWwnKSByZXR1cm4gZmFsc2U7CiAgY29uc3QgZXN0aW1hdGU9ZGlzY292ZXJ5RXN0aW1hdGUoYyk7CiAgaWYoTnVtYmVyKG1vdmllRmlsdGVycz8ubWluU2NvcmV8fDApID4gZXN0aW1hdGUuc2NvcmUpIHJldHVybiBmYWxzZTsKICBpZigobW92aWVGaWx0ZXJzPy50cmFpdElkc3x8W10pLmxlbmd0aCl7CiAgICBjb25zdCBpZHM9bmV3IFNldChlc3RpbWF0ZS50cmFpdHMubWFwKHQ9PnQuaWQpKTsKICAgIGlmKCFtb3ZpZUZpbHRlcnMudHJhaXRJZHMuZXZlcnkoaWQ9Pmlkcy5oYXMoaWQpKSkgcmV0dXJuIGZhbHNlOwogIH0KICByZXR1cm4gdHJ1ZTsKfQoKZnVuY3Rpb24gZGlzY292ZXJ5Q2FyZChjKXsKICBjb25zdCBlc3Q9ZGlzY292ZXJ5RXN0aW1hdGUoYyk7CiAgY29uc3QgcHJvdmlkZXJUZXh0PShjLnByb3ZpZGVyc3x8W10pLnNsaWNlKDAsMykuam9pbignIMK3ICcpIHx8IGMubmV0d29yayB8fCAnSGFsbG1hcmsnOwogIGNvbnN0IGRhdGU9Yy5wcmVtaWVyZV9kYXRlfHxTdHJpbmcoYy55ZWFyfHwnRGF0ZSBUQkEnKTsKICBjb25zdCBtZXRhPVtjLmhvbGlkYXksYy5zZWFzb25dLmZpbHRlcihCb29sZWFuKS5qb2luKCcgwrcgJyk7CiAgY29uc3Qgd2h5PShjLndoeXx8W10pLnNsaWNlKDAsNik7CiAgcmV0dXJuIGA8YXJ0aWNsZSBjbGFzcz0ibmV3LWZpbmQtY2FyZCBjYXJkIj4KICAgIDxkaXYgY2xhc3M9Im5ldy1maW5kLXBvc3RlciI+JHtjLnBvc3Rlcl91cmw/YDxpbWcgc3JjPSIke2VzYyhjLnBvc3Rlcl91cmwpfSIgYWx0PSIke2VzYyhjLnRpdGxlKX0gcG9zdGVyIiBsb2FkaW5nPSJsYXp5Ij5gOmA8ZGl2IGNsYXNzPSJuZXctZmluZC1wb3N0ZXItZmFsbGJhY2siPkNMPC9kaXY+YH08L2Rpdj4KICAgIDxkaXYgY2xhc3M9Im5ldy1maW5kLWJvZHkiPgogICAgICA8ZGl2IGNsYXNzPSJuZXctZmluZC10b3BsaW5lIj48c3BhbiBjbGFzcz0ia2lja2VyIj4ke2VzYyhjLm5ldHdvcmt8fCdIYWxsbWFyaycpfTwvc3Bhbj48c3BhbiBjbGFzcz0icmFkYXItbWF0Y2giPvCfjq8gJHtOdW1iZXIoYy5tYXRjaF9zY29yZXx8MTAwKX0gbWF0Y2g8L3NwYW4+PC9kaXY+CiAgICAgIDxoMz4ke2VzYyhjLnRpdGxlKX08L2gzPgogICAgICA8ZGl2IGNsYXNzPSJzdWJ0bGUiPiR7ZXNjKGRhdGUpfSR7bWV0YT9gIMK3ICR7ZXNjKG1ldGEpfWA6Jyd9PC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9InN1YnRsZSBwcm92aWRlci1saW5lIj4ke2VzYyhwcm92aWRlclRleHQpfTwvZGl2PgogICAgICAkeyhjLnN0YXJzfHxbXSkubGVuZ3RoP2A8ZGl2IGNsYXNzPSJzdWJ0bGUiPjxzdHJvbmc+U3RhcnJpbmc6PC9zdHJvbmc+ICR7ZXNjKGMuc3RhcnMuam9pbignIMK3ICcpKX08L2Rpdj5gOicnfQogICAgICA8cD4ke2VzYyhjLnN1bW1hcnl8fCdObyBzeW5vcHNpcyB5ZXQuJyl9PC9wPgogICAgICA8ZGl2IGNsYXNzPSJuZXctZmluZC1zY29yZSI+PHN0cm9uZz5Fc3RpbWF0ZWQgQ2hlZXNlIFJhdGluZzwvc3Ryb25nPjxzcGFuIGNsYXNzPSJjaGVlc2Utc2NvcmUiPvCfp4AgJHtlc3Quc2NvcmV9PC9zcGFuPjwvZGl2PgogICAgICAke2VzdC50cmFpdHMubGVuZ3RoP2A8ZGl2IGNsYXNzPSJwaWxscyI+JHtlc3QudHJhaXRzLnNsaWNlKDAsNSkubWFwKHQ9PmA8c3BhbiBjbGFzcz0icGlsbCB0cmFpdC1waWxsIj4ke2VzYyh0Lm5hbWUpfSA8Yj4rJHt0LnBvaW50c308L2I+PC9zcGFuPmApLmpvaW4oJycpfSR7ZXN0LnRyYWl0cy5sZW5ndGg+NT9gPHNwYW4gY2xhc3M9InBpbGwiPiske2VzdC50cmFpdHMubGVuZ3RoLTV9IG1vcmU8L3NwYW4+YDonJ308L2Rpdj5gOic8ZGl2IGNsYXNzPSJzdWJ0bGUiPk5vIGV4YWN0IENoZWVzZSBUcmFpdHMgY29uZmlkZW50bHkgbWF0Y2hlZCB5ZXQuPC9kaXY+J30KICAgICAgJHt3aHkubGVuZ3RoP2A8ZGV0YWlscyBjbGFzcz0ibmV3LWZpbmQtd2h5Ij48c3VtbWFyeT5XaHkgaXMgdGhpcyBvbiBteSByYWRhcj88L3N1bW1hcnk+PGRpdiBjbGFzcz0icGlsbHMiPiR7d2h5Lm1hcCh4PT5gPHNwYW4gY2xhc3M9InBpbGwiPiR7ZXNjKHgpfTwvc3Bhbj5gKS5qb2luKCcnKX08L2Rpdj48L2RldGFpbHM+YDonJ30KICAgICAgJHtkaXNjb3ZlcnlWb3RlQ29udHJvbHMoYyx0cnVlKX0KICAgICAgPGRpdiBjbGFzcz0ibmV3LWZpbmQtYWN0aW9ucyI+CiAgICAgICAgPGJ1dHRvbiBjbGFzcz0icHJpbWFyeSIgb25jbGljaz0iYWRkRGlzY292ZXJlZE1vdmllKCR7TnVtYmVyKGMudG1kYl9pZCl9LHRydWUpIj4ke2VzdC50cmFpdHMubGVuZ3RoP2BBZGQgKyBjb25maXJtICR7ZXN0LnRyYWl0cy5sZW5ndGh9IHRyYWl0c2A6J0FkZCB0byBSYWRhcid9PC9idXR0b24+CiAgICAgICAgJHtlc3QudHJhaXRzLmxlbmd0aD9gPGJ1dHRvbiBjbGFzcz0ic2Vjb25kYXJ5IiBvbmNsaWNrPSJhZGREaXNjb3ZlcmVkTW92aWUoJHtOdW1iZXIoYy50bWRiX2lkKX0sZmFsc2UpIj5BZGQgb25seTwvYnV0dG9uPmA6Jyd9CiAgICAgICAgPGJ1dHRvbiBjbGFzcz0ic2Vjb25kYXJ5IiBvbmNsaWNrPSJoaWRlRGlzY292ZXJlZE1vdmllKCR7TnVtYmVyKGMudG1kYl9pZCl9KSI+SGlkZSBmb3Igbm93PC9idXR0b24+CiAgICAgICAgPGEgY2xhc3M9ImJ1dHRvbi1saW5rIiBocmVmPSIke2VzYyhjLnNvdXJjZV91cmx8fCcjJyl9IiB0YXJnZXQ9Il9ibGFuayIgcmVsPSJub29wZW5lciI+JHtjLnRtZGJfdHlwZT09PSdoYWxsbWFyayc/J0hhbGxtYXJrJzonU291cmNlJ30g4oaXPC9hPgogICAgICA8L2Rpdj4KICAgIDwvZGl2PgogIDwvYXJ0aWNsZT5gOwp9CgpmdW5jdGlvbiBkaXNjb3ZlcnlQYW5lbCgpewogIGNvbnN0IGV4aXN0aW5nPWRpc2NvdmVyeUV4aXN0aW5nSWRzKCk7CiAgY29uc3QgY2FuZGlkYXRlcz0oc3RhdGUuZGlzY292ZXJ5UmVzdWx0c3x8W10pLmZpbHRlcihjPT4hZXhpc3RpbmcuaGFzKGRpc2NvdmVyeU1vdmllS2V5KGMpKSAmJiAhZGlzY292ZXJ5SGlkZGVuLmhhcyhOdW1iZXIoYy50bWRiX2lkKSkgJiYgZGlzY292ZXJ5TWF0Y2hlc0N1cnJlbnRWaWV3KGMpKTsKICBjb25zdCBzaG93bj1kaXNjb3ZlcnlFeHBhbmRlZD9jYW5kaWRhdGVzOmNhbmRpZGF0ZXMuc2xpY2UoMCw4KTsKICBjb25zdCBoZWFkZXI9YDxkaXYgY2xhc3M9Im5ldy1maW5kLWhlYWRlciI+PGRpdj48ZGl2IGNsYXNzPSJwYWdlLXRpdGxlIHNtYWxsLXRpdGxlIj5OZXcgRmluZHM8L2Rpdj48ZGl2IGNsYXNzPSJzdWJ0bGUiPkNoZWVzZSBMb3Vpc2UgcmVhZHMgSGFsbG1hcmsncyBvZmZpY2lhbCBjYXRhbG9nIGRpcmVjdGx5LiBTYW1lIE1vdmllIFJhZGFyIOKAlCBiZXR0ZXIgc291cmNlLjwvZGl2PjwvZGl2PjxidXR0b24gY2xhc3M9InNlY29uZGFyeSIgb25jbGljaz0iZGlzY292ZXJDaGVlc2VNb3ZpZXModHJ1ZSkiPuKGuyBSZWZyZXNoPC9idXR0b24+PC9kaXY+YDsKICBpZihkaXNjb3ZlcnlMb2FkaW5nKSByZXR1cm4gYDxkaXYgY2xhc3M9Im5ldy1maW5kLXBhbmVsIGNhcmQgY2FyZC1wYWQiPiR7aGVhZGVyfTxkaXYgY2xhc3M9ImRpc2NvdmVyeS1sb2FkaW5nIj48c3BhbiBjbGFzcz0iZGlzY292ZXJ5LXNwaW5uZXIiPvCfp4A8L3NwYW4+IFJlYWRpbmcgSGFsbG1hcmsncyBjYXRhbG9n4oCmPC9kaXY+PC9kaXY+YDsKICBpZihkaXNjb3ZlcnlFcnJvcikgcmV0dXJuIGA8ZGl2IGNsYXNzPSJuZXctZmluZC1wYW5lbCBjYXJkIGNhcmQtcGFkIj4ke2hlYWRlcn08ZGl2IGNsYXNzPSJlbXB0eSI+PHN0cm9uZz5IYWxsbWFyayBzY2FuIGhpdCBhIHNuYWcuPC9zdHJvbmc+PGRpdiBjbGFzcz0ic3VidGxlIj4ke2VzYyhkaXNjb3ZlcnlFcnJvcil9PC9kaXY+PGJ1dHRvbiBjbGFzcz0icHJpbWFyeSIgc3R5bGU9Im1hcmdpbi10b3A6MTBweCIgb25jbGljaz0iZGlzY292ZXJDaGVlc2VNb3ZpZXModHJ1ZSkiPlRyeSBhZ2FpbjwvYnV0dG9uPjwvZGl2PjwvZGl2PmA7CiAgaWYoIWRpc2NvdmVyeUxvYWRlZCkgcmV0dXJuIGA8ZGl2IGNsYXNzPSJuZXctZmluZC1wYW5lbCBjYXJkIGNhcmQtcGFkIj4ke2hlYWRlcn08YnV0dG9uIGNsYXNzPSJwcmltYXJ5IiBvbmNsaWNrPSJkaXNjb3ZlckNoZWVzZU1vdmllcyh0cnVlKSI+8J+UjiBGaW5kIEhhbGxtYXJrIG1vdmllczwvYnV0dG9uPjwvZGl2PmA7CiAgcmV0dXJuIGA8ZGl2IGNsYXNzPSJuZXctZmluZC1wYW5lbCI+CiAgICAke2hlYWRlcn0KICAgIDxkaXYgY2xhc3M9Im5ldy1maW5kLXN0YXRzIj48c3BhbiBjbGFzcz0icGlsbCI+JHtjYW5kaWRhdGVzLmxlbmd0aH0gbmV3IGNhbmRpZGF0ZSR7Y2FuZGlkYXRlcy5sZW5ndGg9PT0xPycnOidzJ308L3NwYW4+PHNwYW4gY2xhc3M9InN1YnRsZSI+TW92aWUgY2F0YWxvZzogSGFsbG1hcmsgb2ZmaWNpYWwke2Rpc2NvdmVyeUFydExvYWRpbmc/JyDCtyBmZXRjaGluZyB2ZXJpZmllZCBwb3N0ZXJz4oCmJzonJ308L3NwYW4+PC9kaXY+CiAgICA8ZGl2IGNsYXNzPSJuZXctZmluZC1ncmlkIj4ke3Nob3duLm1hcChkaXNjb3ZlcnlDYXJkKS5qb2luKCcnKXx8JzxkaXYgY2xhc3M9ImVtcHR5IGNhcmQgY2FyZC1wYWQiPk5vdGhpbmcgbmV3IG1hdGNoZXMgdGhlc2UgZmlsdGVycyByaWdodCBub3cuPC9kaXY+J308L2Rpdj4KICAgICR7Y2FuZGlkYXRlcy5sZW5ndGg+OD9gPGJ1dHRvbiBjbGFzcz0ic2Vjb25kYXJ5IGRpc2NvdmVyeS1tb3JlIiBvbmNsaWNrPSJ0b2dnbGVEaXNjb3ZlcnlFeHBhbmRlZCgpIj4ke2Rpc2NvdmVyeUV4cGFuZGVkPydTaG93IGZld2VyJzpgU2hvdyAke2NhbmRpZGF0ZXMubGVuZ3RoLTh9IG1vcmVgfTwvYnV0dG9uPmA6Jyd9CiAgPC9kaXY+YDsKfQoKZnVuY3Rpb24gZGlzY292ZXJ5TWFwSGFsbG1hcmsocm93KXsKICBjb25zdCBrZXk9U3RyaW5nKHJvdy5jYXRhbG9nX2lkfHxgJHtyb3cueWVhcnx8Jyd9fCR7cm93LnRpdGxlfHwnJ31gKTsKICByZXR1cm4gewogICAgLi4ucm93LAogICAgdG1kYl9pZDpkaXNjb3ZlcnlOdW1lcmljSWQoa2V5KSwgLy8gbGVnYWN5IGludGVybmFsIGtleSBvbmx5OyBubyBUTURCIGxvb2t1cCBpcyBwZXJmb3JtZWQKICAgIHRtZGJfdHlwZTonaGFsbG1hcmsnLAogICAgc291cmNlX3R5cGU6J2hhbGxtYXJrX29mZmljaWFsJywKICAgIG5ldHdvcms6cm93Lm5ldHdvcmt8fCdIYWxsbWFyayBDaGFubmVsJywKICAgIHByb3ZpZGVyczpyb3cucHJvdmlkZXJzfHxbXSwKICAgIHNvdXJjZV91cmw6cm93Lm9mZmljaWFsX3NvdXJjZV91cmx8fHJvdy5zb3VyY2VfdXJsfHxudWxsLAogICAgcG9zdGVyX3VybDpudWxsLAogICAgbWF0Y2hfc2NvcmU6MTAwLAogICAgd2h5Oltyb3cuY29sbGVjdGlvbj9gT2ZmaWNpYWwgSGFsbG1hcms6ICR7cm93LmNvbGxlY3Rpb259YDonT2ZmaWNpYWwgSGFsbG1hcmsgY2F0YWxvZycscm93LmhvbGlkYXkscm93LnNlYXNvbl0uZmlsdGVyKEJvb2xlYW4pCiAgfTsKfQoKYXN5bmMgZnVuY3Rpb24gZGlzY292ZXJ5SHlkcmF0ZVBvc3RlcnMoZm9yY2U9ZmFsc2UpewogIGlmKGRpc2NvdmVyeUFydExvYWRpbmcgfHwgIShzdGF0ZS5kaXNjb3ZlcnlSZXN1bHRzfHxbXSkubGVuZ3RoKSByZXR1cm47CiAgZGlzY292ZXJ5QXJ0TG9hZGluZz10cnVlOyByZW5kZXIoKTsKICB0cnl7CiAgICBjb25zdCBtb3ZpZXM9KHN0YXRlLmRpc2NvdmVyeVJlc3VsdHN8fFtdKS5tYXAoYz0+KHtjYXRhbG9nX2lkOmMuY2F0YWxvZ19pZCx0aXRsZTpjLnRpdGxlLHllYXI6TnVtYmVyKGMueWVhcil8fG51bGwsc3RhcnM6QXJyYXkuaXNBcnJheShjLnN0YXJzKT9jLnN0YXJzOltdLG9mZmljaWFsX3NvdXJjZV91cmw6Yy5vZmZpY2lhbF9zb3VyY2VfdXJsfHxjLnNvdXJjZV91cmx9KSk7CiAgICBjb25zdCB7ZGF0YSxlcnJvcn09YXdhaXQgZGIuZnVuY3Rpb25zLmludm9rZSgnaGFsbG1hcmstYXJ0Jyx7Ym9keTp7bW92aWVzLHBvc3RlcnNfb25seTp0cnVlLGZvcmNlOiEhZm9yY2V9fSk7CiAgICBpZihlcnJvcikgdGhyb3cgZXJyb3I7CiAgICBjb25zdCBieUlkPW5ldyBNYXAoKEFycmF5LmlzQXJyYXkoZGF0YT8ucmVzdWx0cyk/ZGF0YS5yZXN1bHRzOltdKS5tYXAoeD0+W1N0cmluZyh4LmNhdGFsb2dfaWQpLHhdKSk7CiAgICBzdGF0ZS5kaXNjb3ZlcnlSZXN1bHRzPShzdGF0ZS5kaXNjb3ZlcnlSZXN1bHRzfHxbXSkubWFwKGM9PnsKICAgICAgY29uc3QgYXJ0PWJ5SWQuZ2V0KFN0cmluZyhjLmNhdGFsb2dfaWQpKTsgaWYoIWFydCkgcmV0dXJuIGM7CiAgICAgIHJldHVybiB7Li4uYyxwb3N0ZXJfdXJsOmFydC5wb3N0ZXJfdXJsfHxudWxsLGRpcmVjdG9yOmFydC5kaXJlY3Rvcnx8bnVsbCxoYWxsbWFya19wbHVzX3VybDphcnQuaGFsbG1hcmtfcGx1c191cmx8fG51bGwsc291cmNlX3VybDphcnQuZGV0YWlsX3VybHx8Yy5zb3VyY2VfdXJsLGlkZW50aXR5X3ZlcmlmaWVkOiEhYXJ0LmlkZW50aXR5X3ZlcmlmaWVkLGFydF92ZXJpZmllZDohIWFydC5hcnRfdmVyaWZpZWR9OwogICAgfSk7CiAgfWNhdGNoKGVycil7Y29uc29sZS53YXJuKCdIYWxsbWFyayBwb3N0ZXIgbG9va3VwIGZhaWxlZCcsZXJyKX0KICBmaW5hbGx5e2Rpc2NvdmVyeUFydExvYWRpbmc9ZmFsc2U7cmVuZGVyKCk7fQp9Cgphc3luYyBmdW5jdGlvbiBkaXNjb3ZlckNoZWVzZU1vdmllcyhmb3JjZT1mYWxzZSl7CiAgaWYoZGlzY292ZXJ5TG9hZGluZykgcmV0dXJuOwogIGlmKGRpc2NvdmVyeUxvYWRlZCAmJiAhZm9yY2UpIHJldHVybjsKICBkaXNjb3ZlcnlMb2FkaW5nPXRydWU7IGRpc2NvdmVyeUVycm9yPScnOyByZW5kZXIoKTsKICB0cnl7CiAgICBjb25zdCB7ZGF0YSxlcnJvcn09YXdhaXQgZGIuZnVuY3Rpb25zLmludm9rZSgnZGlzY292ZXItaGFsbG1hcmstbW92aWVzJyx7Ym9keTp7fX0pOwogICAgaWYoZXJyb3IpIHRocm93IGVycm9yOwogICAgaWYoZGF0YT8uZXJyb3IpIHRocm93IG5ldyBFcnJvcihkYXRhLmVycm9yKTsKICAgIHN0YXRlLmRpc2NvdmVyeVJlc3VsdHM9KEFycmF5LmlzQXJyYXkoZGF0YT8ucmVzdWx0cyk/ZGF0YS5yZXN1bHRzOltdKS5tYXAoZGlzY292ZXJ5TWFwSGFsbG1hcmspOwogICAgZGlzY292ZXJ5TG9hZGVkPXRydWU7CiAgfWNhdGNoKGVycil7CiAgICBkaXNjb3ZlcnlFcnJvcj1lcnI/Lm1lc3NhZ2V8fFN0cmluZyhlcnIpOwogIH1maW5hbGx5ewogICAgZGlzY292ZXJ5TG9hZGluZz1mYWxzZTsgcmVuZGVyKCk7CiAgfQogIGlmKGRpc2NvdmVyeUxvYWRlZCkgc2V0VGltZW91dCgoKT0+ZGlzY292ZXJ5SHlkcmF0ZVBvc3RlcnMoZm9yY2UpLDApOwp9Cgpjb25zdCBkaXNjb3ZlcnlQZW5kaW5nQWRkcz1uZXcgTWFwKCk7CmZ1bmN0aW9uIGFkZERpc2NvdmVyZWRNb3ZpZShpZCxhcHBseVRyYWl0cyl7CiAgcmV0dXJuIHBlcnNpc3REaXNjb3ZlcmVkTW92aWUoaWQsYXBwbHlUcmFpdHMpOwp9CmZ1bmN0aW9uIHBlcnNpc3REaXNjb3ZlcmVkTW92aWUoaWQsYXBwbHlUcmFpdHMsY2FuZGlkYXRlKXsKICBjb25zdCBjPWNhbmRpZGF0ZXx8KHN0YXRlLmRpc2NvdmVyeVJlc3VsdHN8fFtdKS5maW5kKHg9Pk51bWJlcih4LnRtZGJfaWQpPT09TnVtYmVyKGlkKSk7CiAgaWYoIWN8fCF3b3Jrc3BhY2UpcmV0dXJuOwogIGNvbnN0IGtleT13b3Jrc3BhY2UuaWQrJzonKyhjLnRtZGJfdHlwZXx8J21vdmllJykrJzonK051bWJlcihpZCk7CiAgaWYoZGlzY292ZXJ5UGVuZGluZ0FkZHMuaGFzKGtleSkpcmV0dXJuIGRpc2NvdmVyeVBlbmRpbmdBZGRzLmdldChrZXkpOwogIGNvbnN0IHBlbmRpbmc9c2F2ZURpc2NvdmVyZWRNb3ZpZShpZCxhcHBseVRyYWl0cyxjKS5maW5hbGx5KCgpPT5kaXNjb3ZlcnlQZW5kaW5nQWRkcy5kZWxldGUoa2V5KSk7CiAgZGlzY292ZXJ5UGVuZGluZ0FkZHMuc2V0KGtleSxwZW5kaW5nKTsKICByZXR1cm4gcGVuZGluZzsKfQoKYXN5bmMgZnVuY3Rpb24gc2F2ZURpc2NvdmVyZWRNb3ZpZShpZCxhcHBseVRyYWl0cyxjKXsKICBpZighY3x8IXdvcmtzcGFjZSkgcmV0dXJuOwogIGNvbnN0IHdvcmtzcGFjZUlkPXdvcmtzcGFjZS5pZDsKICBjb25zdCBleGlzdGluZz1kaXNjb3ZlcnlTYXZlZE1vdmllKGMpOwogIGlmKGV4aXN0aW5nKXsgc2VsZWN0ZWRNb3ZpZT1leGlzdGluZy5pZDsgcmVuZGVyKCk7IHJldHVybiBleGlzdGluZy5pZDsgfQoKICBjb25zdCBpc0hhbGxtYXJrPWMudG1kYl90eXBlPT09J2hhbGxtYXJrJ3x8Yy5zb3VyY2VfdHlwZT09PSdoYWxsbWFya19vZmZpY2lhbCc7CiAgY29uc3QgaXNDYXRhbG9nPWMuc291cmNlX3R5cGU9PT0nYmluZ29fY2F0YWxvZyd8fGMudG1kYl90eXBlPT09J2NhdGFsb2cnOwogIGNvbnN0IG9yaWdpbkxhYmVsPWlzQ2F0YWxvZz8nUm9tYW50aXZlcnNlIEJpbmdvIGVkaXRvcmlhbCBjYXRhbG9nJzppc0hhbGxtYXJrPydIYWxsbWFyayBvZmZpY2lhbCBjYXRhbG9nJzonVE1EQiBtb3ZpZSBzZWFyY2gnOwogIGxldCBvcmlnaW5hbE1ldGE9Yy5zb3VyY2VfbWV0YWRhdGF8fHt9O2lmKHR5cGVvZiBvcmlnaW5hbE1ldGE9PT0nc3RyaW5nJyl7dHJ5e29yaWdpbmFsTWV0YT1KU09OLnBhcnNlKG9yaWdpbmFsTWV0YSl8fHt9fWNhdGNoe29yaWdpbmFsTWV0YT17fX19CiAgY29uc3Qgc291cmNlTWV0YWRhdGE9ewogICAgLi4ub3JpZ2luYWxNZXRhLHNvdXJjZV90eXBlOmlzQ2F0YWxvZz8nYmluZ29fY2F0YWxvZyc6aXNIYWxsbWFyaz8naGFsbG1hcmtfb2ZmaWNpYWwnOid0bWRiX3NlYXJjaCcsY2F0YWxvZ19pZDpjLmNhdGFsb2dfaWR8fG9yaWdpbmFsTWV0YS5jYXRhbG9nX2lkfHxudWxsLGNvbGxlY3Rpb246Yy5jb2xsZWN0aW9ufHxudWxsLAogICAgb2ZmaWNpYWxfaGFsbG1hcmtfdXJsOmlzSGFsbG1hcms/KGMuc291cmNlX3VybHx8Yy5vZmZpY2lhbF9zb3VyY2VfdXJsfHxudWxsKTpudWxsLGhhbGxtYXJrX3BsdXNfdXJsOmMuaGFsbG1hcmtfcGx1c191cmx8fG51bGwsCiAgICBwcm9kdWN0aW9uX2NvbXBhbmllczooYy5wcm9kdWN0aW9uX2NvbXBhbmllcz8ubGVuZ3RoP2MucHJvZHVjdGlvbl9jb21wYW5pZXM6Yy5wcm9kdWN0aW9uX2NvbXBhbnkpfHxvcmlnaW5hbE1ldGEucHJvZHVjdGlvbl9jb21wYW5pZXN8fG9yaWdpbmFsTWV0YS5wcm9kdWN0aW9uX2NvbXBhbnl8fFtdLAogICAgc3RhcnM6Yy5zdGFycz8ubGVuZ3RoP2Muc3RhcnM6b3JpZ2luYWxNZXRhLnN0YXJzfHxbXSxjYXN0OmMuY2FzdD8ubGVuZ3RoP2MuY2FzdDpjLnN0YXJzPy5sZW5ndGg/Yy5zdGFyczpvcmlnaW5hbE1ldGEuY2FzdHx8W10sZGlyZWN0b3I6Yy5kaXJlY3Rvcnx8b3JpZ2luYWxNZXRhLmRpcmVjdG9yfHxudWxsLAogICAgb3JpZ2luYWxfdGl0bGU6Yy5vcmlnaW5hbF90aXRsZXx8b3JpZ2luYWxNZXRhLm9yaWdpbmFsX3RpdGxlfHxudWxsLAogICAgdmVyaWZpZWRfYWxpYXNlczpjLnZlcmlmaWVkX2FsaWFzZXM/Lmxlbmd0aD9jLnZlcmlmaWVkX2FsaWFzZXM6b3JpZ2luYWxNZXRhLnZlcmlmaWVkX2FsaWFzZXN8fFtdLAogICAgZ2VucmVzOmMuZ2VucmVzPy5sZW5ndGg/Yy5nZW5yZXM6b3JpZ2luYWxNZXRhLmdlbnJlc3x8W10sa2V5d29yZHM6Yy5rZXl3b3Jkcz8ubGVuZ3RoP2Mua2V5d29yZHM6b3JpZ2luYWxNZXRhLmtleXdvcmRzfHxbXSxleHRlcm5hbF9pZHM6Yy5leHRlcm5hbF9pZHN8fG9yaWdpbmFsTWV0YS5leHRlcm5hbF9pZHN8fHt9LAogICAgeWVhcjpOdW1iZXIoYy55ZWFyKXx8TnVtYmVyKFN0cmluZyhjLnByZW1pZXJlX2RhdGV8fCcnKS5zbGljZSgwLDQpKXx8bnVsbCxzZWFzb246Yy5zZWFzb258fG51bGwsaG9saWRheTpjLmhvbGlkYXl8fG51bGwsCiAgICBpZGVudGl0eV92ZXJpZmllZDohIShjLmlkZW50aXR5X3ZlcmlmaWVkfHxvcmlnaW5hbE1ldGEuaWRlbnRpdHlfdmVyaWZpZWQpLGFydF92ZXJpZmllZDohIShjLmFydF92ZXJpZmllZHx8b3JpZ2luYWxNZXRhLmFydF92ZXJpZmllZCksCiAgICBkYXRhX3NvdXJjZXM6aXNDYXRhbG9nP1snUm9tYW50aXZlcnNlIEJpbmdvIGVkaXRvcmlhbCBjYXRhbG9nJ106aXNIYWxsbWFyaz9bJ0hhbGxtYXJrIENoYW5uZWwgb2ZmaWNpYWwgY2F0YWxvZycsJ0hhbGxtYXJrIHRpdGxlIG1ldGFkYXRhJ106WydUTURCIG1vdmllIHNlYXJjaCddCiAgfTsKICBjb25zdCBwYXlsb2FkPXsKICAgIHdvcmtzcGFjZV9pZDp3b3Jrc3BhY2UuaWQsdGl0bGU6Yy50aXRsZSxuZXR3b3JrOmMubmV0d29ya3x8KGlzSGFsbG1hcms/J0hhbGxtYXJrIENoYW5uZWwnOm51bGwpLGNoZWVzZV9zY29yZTowLHN0YXR1czonbmVlZHNfcmV2aWV3JyxzdW1tYXJ5OmMuc3VtbWFyeXx8bnVsbCwKICAgIHRhZ3M6W29yaWdpbkxhYmVsLC4uLihjLndoeXx8W10pLnNsaWNlKDAsNildLHNvdXJjZV91cmw6Yy5zb3VyY2VfdXJsfHxudWxsLHBvc3Rlcl91cmw6Yy5wb3N0ZXJfdXJsfHxudWxsLAogICAgaG9saWRheTpjLmhvbGlkYXl8fG51bGwsc2Vhc29uOmMuc2Vhc29ufHxudWxsLHByb3ZpZGVyczpjLnByb3ZpZGVyc3x8W10sCiAgICB0bWRiX2lkOk51bWJlcihjLnRtZGJfaWQpLHRtZGJfdHlwZTpjLnRtZGJfdHlwZT09PSd0dic/J3R2JzonbW92aWUnLHNvdXJjZV9tZXRhZGF0YTpzb3VyY2VNZXRhZGF0YSxjcmVhdGVkX2J5Om1lKCkKICB9OwogIGlmKC9eXGR7NH0tXGR7Mn0tXGR7Mn0kLy50ZXN0KGMucHJlbWllcmVfZGF0ZXx8JycpKSBwYXlsb2FkLnByZW1pZXJlX2RhdGU9Yy5wcmVtaWVyZV9kYXRlOwoKICBjb25zdCB7ZGF0YSxlcnJvcn09YXdhaXQgZGIuZnJvbSgnbW92aWVzJykuaW5zZXJ0KHBheWxvYWQpLnNlbGVjdCgpLnNpbmdsZSgpOwogIGlmKGVycm9yPy5jb2RlPT09JzIzNTA1JyYmd29ya3NwYWNlPy5pZD09PXdvcmtzcGFjZUlkKXsKICAgIGF3YWl0IGxvYWRBbGwoKTsKICAgIGNvbnN0IGV4aXN0aW5nPWRpc2NvdmVyeVNhdmVkTW92aWUoYyk7CiAgICBpZihleGlzdGluZyYmd29ya3NwYWNlPy5pZD09PXdvcmtzcGFjZUlkKXtvcGVuTW92aWUoZXhpc3RpbmcuaWQpO3JldHVybiBleGlzdGluZy5pZDt9CiAgfQogIGlmKGVycm9yKSByZXR1cm4gYWxlcnQoZXJyb3IubWVzc2FnZSk7CiAgaWYod29ya3NwYWNlPy5pZCE9PXdvcmtzcGFjZUlkKXJldHVybjsKCiAgY29uc3Qgc3VnZ2VzdGlvbnM9YXBwbHlUcmFpdHM/ZGlzY292ZXJ5VHJhaXRTdWdnZXN0aW9ucyhjKTpbXTsKICBpZihzdWdnZXN0aW9ucy5sZW5ndGgpewogICAgY29uc3Qgcm93cz1zdWdnZXN0aW9ucy5tYXAodD0+KHt3b3Jrc3BhY2VfaWQ6d29ya3NwYWNlLmlkLG1vdmllX2lkOmRhdGEuaWQsdHJhaXRfaWQ6dC5pZCxzZWxlY3RlZF9ieTptZSgpfSkpOwogICAgY29uc3Qge2Vycm9yOnRyYWl0RXJyb3J9PWF3YWl0IGRiLmZyb20oJ21vdmllX3RyYWl0cycpLmluc2VydChyb3dzKTsKICAgIGlmKHRyYWl0RXJyb3IpIGFsZXJ0KGBNb3ZpZSBhZGRlZCwgYnV0IHRoZSBzdWdnZXN0ZWQgdHJhaXRzIGhpdCBhbiBlcnJvcjogJHt0cmFpdEVycm9yLm1lc3NhZ2V9YCk7CiAgfQoKICBkaXNjb3ZlcnlIaWRkZW4uYWRkKE51bWJlcihpZCkpOwogIGF3YWl0IGxvZ0FjdGl2aXR5KGBmb3VuZCBhbmQgYWRkZWQgJHtjLnRpdGxlfSBmcm9tICR7b3JpZ2luTGFiZWx9JHtzdWdnZXN0aW9ucy5sZW5ndGg/YCB3aXRoICR7c3VnZ2VzdGlvbnMubGVuZ3RofSBjb25maXJtZWQgQ2hlZXNlIFRyYWl0c2A6Jyd9LmAsJ21vdmllJyxkYXRhLmlkKTsKICBhd2FpdCBsb2FkQWxsKCk7CiAgaWYod29ya3NwYWNlPy5pZCE9PXdvcmtzcGFjZUlkKXJldHVybjsKICBzZWxlY3RlZE1vdmllPWRhdGEuaWQ7IHRyYWl0U2VhcmNoPScnOyB0cmFpdFNlbGVjdGVkT25seT1mYWxzZTsgcmVuZGVyKCk7CiAgcmV0dXJuIGRhdGEuaWQ7Cn0KCmZ1bmN0aW9uIGhpZGVEaXNjb3ZlcmVkTW92aWUoaWQpeyBkaXNjb3ZlcnlIaWRkZW4uYWRkKE51bWJlcihpZCkpOyByZW5kZXIoKTsgfQpmdW5jdGlvbiB0b2dnbGVEaXNjb3ZlcnlFeHBhbmRlZCgpeyBkaXNjb3ZlcnlFeHBhbmRlZD0hZGlzY292ZXJ5RXhwYW5kZWQ7IHJlbmRlcigpOyB9Cgpjb25zdCBkaXNjb3ZlcnlPcmlnaW5hbE1vdmllcz1tb3ZpZXM7Cm1vdmllcz1mdW5jdGlvbigpewogIGxldCBodG1sPWRpc2NvdmVyeU9yaWdpbmFsTW92aWVzKCk7CiAgY29uc3QgcGFuZWw9YDxzZWN0aW9uIGNsYXNzPSJzZWN0aW9uIGRpc2NvdmVyeS1zZWN0aW9uIj4ke2Rpc2NvdmVyeVBhbmVsKCl9PC9zZWN0aW9uPmA7CiAgY29uc3QgZmlyc3RFbmQ9aHRtbC5pbmRleE9mKCc8L3NlY3Rpb24+Jyk7CiAgaWYoZmlyc3RFbmQ+PTApIGh0bWw9aHRtbC5zbGljZSgwLGZpcnN0RW5kKzEwKStwYW5lbCtodG1sLnNsaWNlKGZpcnN0RW5kKzEwKTsKICBlbHNlIGh0bWw9cGFuZWwraHRtbDsKICBpZihzZXNzaW9uICYmIHdvcmtzcGFjZSAmJiAhZGlzY292ZXJ5TG9hZGVkICYmICFkaXNjb3ZlcnlMb2FkaW5nICYmICFkaXNjb3ZlcnlFcnJvcil7IHNldFRpbWVvdXQoKCk9PmRpc2NvdmVyQ2hlZXNlTW92aWVzKGZhbHNlKSwwKTsgfQogIHJldHVybiBodG1sOwp9OwoKd2luZG93LmRpc2NvdmVyQ2hlZXNlTW92aWVzPWRpc2NvdmVyQ2hlZXNlTW92aWVzOwp3aW5kb3cuZGlzY292ZXJ5SHlkcmF0ZVBvc3RlcnM9ZGlzY292ZXJ5SHlkcmF0ZVBvc3RlcnM7CndpbmRvdy5hZGREaXNjb3ZlcmVkTW92aWU9YWRkRGlzY292ZXJlZE1vdmllOwp3aW5kb3cuaGlkZURpc2NvdmVyZWRNb3ZpZT1oaWRlRGlzY292ZXJlZE1vdmllOwp3aW5kb3cudG9nZ2xlRGlzY292ZXJ5RXhwYW5kZWQ9dG9nZ2xlRGlzY292ZXJ5RXhwYW5kZWQ7Cgo=
+// Cheese Louise — Hallmark-first New Finds intake.
+// Keeps the original Movie Radar UX, filters, clickable cards, votes and detail modals.
+// Only the discovery source changed: official Hallmark catalog instead of TMDB.
+
+state.discoveryResults = state.discoveryResults || [];
+let discoveryLoading = false;
+let discoveryLoaded = false;
+let discoveryError = '';
+let discoveryExpanded = false;
+let discoveryHidden = new Set();
+let discoveryArtLoading = false;
+
+function discoveryNumericId(value){
+  const s=String(value||''); let h=2166136261;
+  for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}
+  return (h>>>0) || 1;
+}
+
+function discoveryMovieKey(movie){
+  const source=movie.source_type||movie.source_metadata?.source_type;
+  const type=source==='bingo_catalog'?'catalog':source==='hallmark_official'?'hallmark':movie.tmdb_type||'movie';
+  return `${type}:${Number(movie.tmdb_id)}`;
+}
+
+function discoveryExistingIds(){
+  return new Set((state.movies||[]).filter(m=>m.tmdb_id).map(discoveryMovieKey));
+}
+
+function discoveryTraitSuggestions(candidate){
+  const text = `${candidate.title||''} ${candidate.summary||''} ${(candidate.why||[]).join(' ')}`.toLowerCase();
+  const aliases = typeof suggestionAliases === 'function' ? suggestionAliases() : {};
+  return (state.traits||[]).filter(t=>{
+    if(!t.is_active) return false;
+    const direct=t.name && t.name.length>4 && text.includes(t.name.toLowerCase());
+    const alias=(aliases[t.name]||[]).some(k=>text.includes(String(k).toLowerCase()));
+    return direct || alias;
+  });
+}
+
+function discoveryEstimate(candidate){
+  const traits=discoveryTraitSuggestions(candidate);
+  return {traits,score:Math.min(100,traits.reduce((sum,t)=>sum+Number(t.points||0),0))};
+}
+
+function discoverySavedMovie(candidate){
+  if(!candidate) return null;
+  return (state.movies||[]).find(m=>discoveryMovieKey(m)===discoveryMovieKey(candidate)) || null;
+}
+
+function discoveryVoteLabel(value){
+  return value==='yes'?'❤️ Yes':value==='maybe'?'🤔 Maybe':value==='no'?'❌ No':'Not voted';
+}
+
+function discoverySharedVoteSummary(movie){
+  if(!movie) return '<div class="subtle discovery-vote-note">Voting saves this movie to the shared Radar so both of you can weigh in.</div>';
+  const rows=(members||[]).map(member=>{
+    const name=memberName(member.user_id);
+    const value=movie.votes?.[member.user_id];
+    return `<span class="pill">${esc(name)}: <strong>${esc(discoveryVoteLabel(value))}</strong></span>`;
+  }).join('');
+  return `<div class="pills discovery-shared-votes">${rows}</div><div class="subtle discovery-vote-consensus">${esc(consensus(movie))}</div>`;
+}
+
+function discoveryVoteControls(candidate,compact=false){
+  const saved=discoverySavedMovie(candidate);
+  const current=saved?.votes?.[me()];
+  const action=(value)=>saved
+    ? `vote('${saved.id}','${value}')`
+    : `voteDiscoveredMovie(${Number(candidate.tmdb_id)},'${value}')`;
+  return `<div class="discovery-watch-choice ${compact?'compact':''}">
+    <div class="kicker">Would you watch it?</div>
+    <div class="vote-row discovery-vote-row">
+      <button class="vote-btn ${current==='yes'?'active-yes':''}" onclick="${action('yes')}">❤️ Yes</button>
+      <button class="vote-btn ${current==='maybe'?'active-maybe':''}" onclick="${action('maybe')}">🤔 Maybe</button>
+      <button class="vote-btn ${current==='no'?'active-no':''}" onclick="${action('no')}">❌ No</button>
+    </div>
+    ${discoverySharedVoteSummary(saved)}
+  </div>`;
+}
+
+async function voteDiscoveredMovie(id,value){
+  const candidate=(state.discoveryResults||[]).find(x=>Number(x.tmdb_id)===Number(id));
+  if(!candidate||!workspace) return;
+  let saved=discoverySavedMovie(candidate);
+  if(!saved){
+    const estimate=typeof discoveryEstimate==='function'?discoveryEstimate(candidate):{score:0};
+    await addDiscoveredMovie(Number(id),false);
+    saved=discoverySavedMovie(candidate);
+    if(!saved) return;
+    if(Number(estimate?.score||0)>0 && Number(saved.cheese_score||0)===0){
+      await db.from('movies').update({cheese_score:Math.max(0,Math.min(100,Number(estimate.score||0))),updated_at:new Date().toISOString()}).eq('id',saved.id);
+    }
+  }
+  if(typeof clDiscoveryMovieDetailId!=='undefined') clDiscoveryMovieDetailId=null;
+  selectedMovie=saved.id;
+  await vote(saved.id,value);
+}
+window.voteDiscoveredMovie=voteDiscoveredMovie;
+window.discoveryVoteControls=discoveryVoteControls;
+
+function discoveryMatchesCurrentView(c){
+  if(typeof clMovieIsHorror!=='function'||clMovieIsHorror(c))return false;
+  const q=(searchText||'').trim().toLowerCase();
+  if(q){
+    const hay=[c.title,c.summary,c.network,c.holiday,c.season,c.director,...(c.providers||[]),...(c.why||[]),...(c.stars||[])].filter(Boolean).join(' ').toLowerCase();
+    if(!hay.includes(q)) return false;
+  }
+  if(!clMatchesSeasonHoliday(c)) return false;
+  if(movieFilters?.mode==='saved' || movieFilters?.mode==='mutual') return false;
+  const estimate=discoveryEstimate(c);
+  if(Number(movieFilters?.minScore||0) > estimate.score) return false;
+  if((movieFilters?.traitIds||[]).length){
+    const ids=new Set(estimate.traits.map(t=>t.id));
+    if(!movieFilters.traitIds.every(id=>ids.has(id))) return false;
+  }
+  return true;
+}
+
+function discoveryCard(c){
+  const est=discoveryEstimate(c);
+  const providerText=(c.providers||[]).slice(0,3).join(' · ') || c.network || 'Hallmark';
+  const date=c.premiere_date||String(c.year||'Date TBA');
+  const meta=[c.holiday,c.season].filter(Boolean).join(' · ');
+  const why=(c.why||[]).slice(0,6);
+  return `<article class="new-find-card card">
+    <div class="new-find-poster">${c.poster_url?`<img src="${esc(c.poster_url)}" alt="${esc(c.title)} poster" loading="lazy">`:`<div class="new-find-poster-fallback">CL</div>`}</div>
+    <div class="new-find-body">
+      <div class="new-find-topline"><span class="kicker">${esc(c.network||'Hallmark')}</span><span class="radar-match">🎯 ${Number(c.match_score||100)} match</span></div>
+      <h3>${esc(c.title)}</h3>
+      <div class="subtle">${esc(date)}${meta?` · ${esc(meta)}`:''}</div>
+      <div class="subtle provider-line">${esc(providerText)}</div>
+      ${(c.stars||[]).length?`<div class="subtle"><strong>Starring:</strong> ${esc(c.stars.join(' · '))}</div>`:''}
+      <p>${esc(c.summary||'No synopsis yet.')}</p>
+      <div class="new-find-score"><strong>Estimated Cheese Rating</strong><span class="cheese-score">🧀 ${est.score}</span></div>
+      ${est.traits.length?`<div class="pills">${est.traits.slice(0,5).map(t=>`<span class="pill trait-pill">${esc(t.name)} <b>+${t.points}</b></span>`).join('')}${est.traits.length>5?`<span class="pill">+${est.traits.length-5} more</span>`:''}</div>`:'<div class="subtle">No exact Cheese Traits confidently matched yet.</div>'}
+      ${why.length?`<details class="new-find-why"><summary>Why is this on my radar?</summary><div class="pills">${why.map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div></details>`:''}
+      ${discoveryVoteControls(c,true)}
+      <div class="new-find-actions">
+        <button class="primary" onclick="addDiscoveredMovie(${Number(c.tmdb_id)},true)">${est.traits.length?`Add + confirm ${est.traits.length} traits`:'Add to Radar'}</button>
+        ${est.traits.length?`<button class="secondary" onclick="addDiscoveredMovie(${Number(c.tmdb_id)},false)">Add only</button>`:''}
+        <button class="secondary" onclick="hideDiscoveredMovie(${Number(c.tmdb_id)})">Hide for now</button>
+        <a class="button-link" href="${esc(c.source_url||'#')}" target="_blank" rel="noopener">${c.tmdb_type==='hallmark'?'Hallmark':'Source'} ↗</a>
+      </div>
+    </div>
+  </article>`;
+}
+
+function discoveryPanel(){
+  const existing=discoveryExistingIds();
+  const candidates=(state.discoveryResults||[]).filter(c=>!existing.has(discoveryMovieKey(c)) && !discoveryHidden.has(Number(c.tmdb_id)) && discoveryMatchesCurrentView(c));
+  const shown=discoveryExpanded?candidates:candidates.slice(0,8);
+  const header=`<div class="new-find-header"><div><div class="page-title small-title">New Finds</div><div class="subtle">Cheese Louise reads Hallmark's official catalog directly. Same Movie Radar — better source.</div></div><button class="secondary" onclick="discoverCheeseMovies(true)">↻ Refresh</button></div>`;
+  if(discoveryLoading) return `<div class="new-find-panel card card-pad">${header}<div class="discovery-loading"><span class="discovery-spinner">🧀</span> Reading Hallmark's catalog…</div></div>`;
+  if(discoveryError) return `<div class="new-find-panel card card-pad">${header}<div class="empty"><strong>Hallmark scan hit a snag.</strong><div class="subtle">${esc(discoveryError)}</div><button class="primary" style="margin-top:10px" onclick="discoverCheeseMovies(true)">Try again</button></div></div>`;
+  if(!discoveryLoaded) return `<div class="new-find-panel card card-pad">${header}<button class="primary" onclick="discoverCheeseMovies(true)">🔎 Find Hallmark movies</button></div>`;
+  return `<div class="new-find-panel">
+    ${header}
+    <div class="new-find-stats"><span class="pill">${candidates.length} new candidate${candidates.length===1?'':'s'}</span><span class="subtle">Movie catalog: Hallmark official${discoveryArtLoading?' · fetching verified posters…':''}</span></div>
+    <div class="new-find-grid">${shown.map(discoveryCard).join('')||'<div class="empty card card-pad">Nothing new matches these filters right now.</div>'}</div>
+    ${candidates.length>8?`<button class="secondary discovery-more" onclick="toggleDiscoveryExpanded()">${discoveryExpanded?'Show fewer':`Show ${candidates.length-8} more`}</button>`:''}
+  </div>`;
+}
+
+function discoveryMapHallmark(row){
+  const key=String(row.catalog_id||`${row.year||''}|${row.title||''}`);
+  return {
+    ...row,
+    tmdb_id:discoveryNumericId(key), // legacy internal key only; no TMDB lookup is performed
+    tmdb_type:'hallmark',
+    source_type:'hallmark_official',
+    network:row.network||'Hallmark Channel',
+    providers:row.providers||[],
+    source_url:row.official_source_url||row.source_url||null,
+    poster_url:null,
+    match_score:100,
+    why:[row.collection?`Official Hallmark: ${row.collection}`:'Official Hallmark catalog',row.holiday,row.season].filter(Boolean)
+  };
+}
+
+async function discoveryHydratePosters(force=false){
+  if(discoveryArtLoading || !(state.discoveryResults||[]).length) return;
+  discoveryArtLoading=true; render();
+  try{
+    const movies=(state.discoveryResults||[]).map(c=>({catalog_id:c.catalog_id,title:c.title,year:Number(c.year)||null,stars:Array.isArray(c.stars)?c.stars:[],official_source_url:c.official_source_url||c.source_url}));
+    const {data,error}=await db.functions.invoke('hallmark-art',{body:{movies,posters_only:true,force:!!force}});
+    if(error) throw error;
+    const byId=new Map((Array.isArray(data?.results)?data.results:[]).map(x=>[String(x.catalog_id),x]));
+    state.discoveryResults=(state.discoveryResults||[]).map(c=>{
+      const art=byId.get(String(c.catalog_id)); if(!art) return c;
+      return {...c,poster_url:art.poster_url||null,director:art.director||null,hallmark_plus_url:art.hallmark_plus_url||null,source_url:art.detail_url||c.source_url,identity_verified:!!art.identity_verified,art_verified:!!art.art_verified};
+    });
+  }catch(err){console.warn('Hallmark poster lookup failed',err)}
+  finally{discoveryArtLoading=false;render();}
+}
+
+async function discoverCheeseMovies(force=false){
+  if(discoveryLoading) return;
+  if(discoveryLoaded && !force) return;
+  discoveryLoading=true; discoveryError=''; render();
+  try{
+    const {data,error}=await db.functions.invoke('discover-hallmark-movies',{body:{}});
+    if(error) throw error;
+    if(data?.error) throw new Error(data.error);
+    state.discoveryResults=(Array.isArray(data?.results)?data.results:[]).map(discoveryMapHallmark);
+    discoveryLoaded=true;
+  }catch(err){
+    discoveryError=err?.message||String(err);
+  }finally{
+    discoveryLoading=false; render();
+  }
+  if(discoveryLoaded) setTimeout(()=>discoveryHydratePosters(force),0);
+}
+
+const discoveryPendingAdds=new Map();
+function addDiscoveredMovie(id,applyTraits){
+  return persistDiscoveredMovie(id,applyTraits);
+}
+function persistDiscoveredMovie(id,applyTraits,candidate){
+  const c=candidate||(state.discoveryResults||[]).find(x=>Number(x.tmdb_id)===Number(id));
+  if(!c||!workspace)return;
+  const key=workspace.id+':'+(c.tmdb_type||'movie')+':'+Number(id);
+  if(discoveryPendingAdds.has(key))return discoveryPendingAdds.get(key);
+  const pending=saveDiscoveredMovie(id,applyTraits,c).finally(()=>discoveryPendingAdds.delete(key));
+  discoveryPendingAdds.set(key,pending);
+  return pending;
+}
+
+async function saveDiscoveredMovie(id,applyTraits,c){
+  if(!c||!workspace) return;
+  const workspaceId=workspace.id;
+  const existing=discoverySavedMovie(c);
+  if(existing){ selectedMovie=existing.id; render(); return existing.id; }
+
+  const isHallmark=c.tmdb_type==='hallmark'||c.source_type==='hallmark_official';
+  const isCatalog=c.source_type==='bingo_catalog'||c.tmdb_type==='catalog';
+  const originLabel=isCatalog?'Romantiverse Bingo editorial catalog':isHallmark?'Hallmark official catalog':'TMDB movie search';
+  let originalMeta=c.source_metadata||{};if(typeof originalMeta==='string'){try{originalMeta=JSON.parse(originalMeta)||{}}catch{originalMeta={}}}
+  const sourceMetadata={
+    ...originalMeta,source_type:isCatalog?'bingo_catalog':isHallmark?'hallmark_official':'tmdb_search',catalog_id:c.catalog_id||originalMeta.catalog_id||null,collection:c.collection||null,
+    official_hallmark_url:isHallmark?(c.source_url||c.official_source_url||null):null,hallmark_plus_url:c.hallmark_plus_url||null,
+    production_companies:(c.production_companies?.length?c.production_companies:c.production_company)||originalMeta.production_companies||originalMeta.production_company||[],
+    stars:c.stars?.length?c.stars:originalMeta.stars||[],cast:c.cast?.length?c.cast:c.stars?.length?c.stars:originalMeta.cast||[],director:c.director||originalMeta.director||null,
+    original_title:c.original_title||originalMeta.original_title||null,
+    verified_aliases:c.verified_aliases?.length?c.verified_aliases:originalMeta.verified_aliases||[],
+    genres:c.genres?.length?c.genres:originalMeta.genres||[],keywords:c.keywords?.length?c.keywords:originalMeta.keywords||[],external_ids:c.external_ids||originalMeta.external_ids||{},
+    year:Number(c.year)||Number(String(c.premiere_date||'').slice(0,4))||null,season:c.season||null,holiday:c.holiday||null,
+    identity_verified:!!(c.identity_verified||originalMeta.identity_verified),art_verified:!!(c.art_verified||originalMeta.art_verified),
+    data_sources:isCatalog?['Romantiverse Bingo editorial catalog']:isHallmark?['Hallmark Channel official catalog','Hallmark title metadata']:['TMDB movie search']
+  };
+  const payload={
+    workspace_id:workspace.id,title:c.title,network:c.network||(isHallmark?'Hallmark Channel':null),cheese_score:0,status:'needs_review',summary:c.summary||null,
+    tags:[originLabel,...(c.why||[]).slice(0,6)],source_url:c.source_url||null,poster_url:c.poster_url||null,
+    holiday:c.holiday||null,season:c.season||null,providers:c.providers||[],
+    tmdb_id:Number(c.tmdb_id),tmdb_type:c.tmdb_type==='tv'?'tv':'movie',source_metadata:sourceMetadata,created_by:me()
+  };
+  if(/^\d{4}-\d{2}-\d{2}$/.test(c.premiere_date||'')) payload.premiere_date=c.premiere_date;
+
+  const {data,error}=await db.from('movies').insert(payload).select().single();
+  if(error?.code==='23505'&&workspace?.id===workspaceId){
+    await loadAll();
+    const existing=discoverySavedMovie(c);
+    if(existing&&workspace?.id===workspaceId){openMovie(existing.id);return existing.id;}
+  }
+  if(error) return alert(error.message);
+  if(workspace?.id!==workspaceId)return;
+
+  const suggestions=applyTraits?discoveryTraitSuggestions(c):[];
+  if(suggestions.length){
+    const rows=suggestions.map(t=>({workspace_id:workspace.id,movie_id:data.id,trait_id:t.id,selected_by:me()}));
+    const {error:traitError}=await db.from('movie_traits').insert(rows);
+    if(traitError) alert(`Movie added, but the suggested traits hit an error: ${traitError.message}`);
+  }
+
+  discoveryHidden.add(Number(id));
+  await logActivity(`found and added ${c.title} from ${originLabel}${suggestions.length?` with ${suggestions.length} confirmed Cheese Traits`:''}.`,'movie',data.id);
+  await loadAll();
+  if(workspace?.id!==workspaceId)return;
+  selectedMovie=data.id; traitSearch=''; traitSelectedOnly=false; render();
+  return data.id;
+}
+
+function hideDiscoveredMovie(id){ discoveryHidden.add(Number(id)); render(); }
+function toggleDiscoveryExpanded(){ discoveryExpanded=!discoveryExpanded; render(); }
+
+const discoveryOriginalMovies=movies;
+movies=function(){
+  let html=discoveryOriginalMovies();
+  const panel=`<section class="section discovery-section">${discoveryPanel()}</section>`;
+  const firstEnd=html.indexOf('</section>');
+  if(firstEnd>=0) html=html.slice(0,firstEnd+10)+panel+html.slice(firstEnd+10);
+  else html=panel+html;
+  if(session && workspace && !discoveryLoaded && !discoveryLoading && !discoveryError){ setTimeout(()=>discoverCheeseMovies(false),0); }
+  return html;
+};
+
+window.discoverCheeseMovies=discoverCheeseMovies;
+window.discoveryHydratePosters=discoveryHydratePosters;
+window.addDiscoveredMovie=addDiscoveredMovie;
+window.hideDiscoveredMovie=hideDiscoveredMovie;
+window.toggleDiscoveryExpanded=toggleDiscoveryExpanded;
+
