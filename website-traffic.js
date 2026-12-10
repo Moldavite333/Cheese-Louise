@@ -4,7 +4,7 @@
   const metrics = [['visitors','Visitors'],['previousVisitors','Visitors in prior period'],['sessions','Sessions'],['views','Pageviews'],['cards','Bingo cards started'],['clicks','Episode link clicks']];
 
   function panel() {
-    setTimeout(refresh, 0);
+    setTimeout(() => { refresh(); campaign(); }, 0);
     return `<section class="section card card-pad" id="website-traffic" aria-labelledby="website-traffic-title">
       <h2 id="website-traffic-title">Website Traffic</h2>
       <label for="website-traffic-range">Date range</label>
@@ -12,7 +12,35 @@
         <option value="7" ${days===7?'selected':''}>Last 7 days</option>
         <option value="30" ${days===30?'selected':''}>Last 30 days</option>
       </select>
-      <p class="subtle">Includes today in Mountain Time. Visitors are estimates by browser.</p>
+      <p class="subtle">Includes today in Mountain Time. Visitors are estimates by browser. Historical totals may include host visits and tests. Internal mode excludes new activity only.</p>
+      <details open>
+        <summary><strong>Host and testing traffic</strong></summary>
+        <p>Nick and Jenny: enable internal mode on every phone, computer, and browser you use for production or testing. It excludes new pageviews, card starts, and episode clicks, without affecting game play or submissions.</p>
+        <p><a class="secondary" href="https://cheeselouisepod.com/?cl_tracking=internal" target="_blank" rel="noopener noreferrer">Exclude this browser — Website</a> <a class="secondary" href="https://bingo.cheeselouisepod.com/?cl_tracking=internal" target="_blank" rel="noopener noreferrer">Exclude this browser — Bingo</a></p>
+        <p class="subtle">Open both links and confirm the internal-mode message. Normally the setting is shared across both sites. Repeat on other devices and after clearing browser data. To test public analytics again, use both restore links.</p>
+        <p><a href="https://cheeselouisepod.com/?cl_tracking=public" target="_blank" rel="noopener noreferrer">Restore website tracking</a> · <a href="https://bingo.cheeselouisepod.com/?cl_tracking=public" target="_blank" rel="noopener noreferrer">Restore Bingo tracking</a></p>
+        <p class="subtle">Raw historical events are retained. Future host traffic is not recorded; obvious crawler user agents are also excluded. These filters are not a guarantee that all remaining visitors are strangers.</p>
+      </details>
+      <details>
+        <summary><strong>Build a trackable social link</strong></summary>
+        <p class="subtle">Use a unique campaign name for each post, so HQ can distinguish the links you share.</p>
+        <label for="traffic-destination">Destination</label>
+        <select id="traffic-destination" onchange="clWebsiteTraffic.campaign()">
+          <option value="https://cheeselouisepod.com/">Cheese Louise website</option>
+          <option value="https://bingo.cheeselouisepod.com/">Romantiverse Bingo</option>
+          <option value="https://cheeselouisepod.com/grit-whimsy.html">Grit Whimsy</option>
+        </select>
+        <label for="traffic-source">Platform</label>
+        <select id="traffic-source" onchange="clWebsiteTraffic.campaign()">
+          <option>instagram</option><option>facebook</option><option>reddit</option><option>youtube</option><option>email</option><option>other</option>
+        </select>
+        <label for="traffic-campaign">Campaign / post name</label>
+        <input id="traffic-campaign" type="text" maxlength="100" placeholder="hot_frosty_bingo" oninput="clWebsiteTraffic.campaign()">
+        <label for="traffic-campaign-url">Share this link</label>
+        <input id="traffic-campaign-url" type="url" readonly value="">
+        <button class="secondary" type="button" onclick="clWebsiteTraffic.copyCampaign()">Copy link</button>
+        <p id="traffic-campaign-status" role="status" class="subtle"></p>
+      </details>
       <p data-traffic-status role="status">Loading website traffic…</p>
       <div data-traffic-report></div>
     </section>`;
@@ -63,5 +91,26 @@
       report.append(retry);
     }
   }
-  window.clWebsiteTraffic = {panel,range(value) {days = Number(value);refresh();}};
+  function campaign() {
+    const destination = document.getElementById('traffic-destination');
+    const source = document.getElementById('traffic-source');
+    const name = document.getElementById('traffic-campaign');
+    const output = document.getElementById('traffic-campaign-url');
+    if (!destination || !source || !name || !output) return;
+    const normalized = name.value.trim().toLowerCase().replace(/[^a-z0-9_.-]+/g, '_').slice(0, 100);
+    const url = new URL(destination.value);
+    url.searchParams.set('utm_source', source.value);
+    if (normalized) url.searchParams.set('utm_campaign', normalized);
+    output.value = url.toString();
+    document.getElementById('traffic-campaign-status').textContent = '';
+  }
+  async function copyCampaign() {
+    campaign();
+    const output = document.getElementById('traffic-campaign-url');
+    const status = document.getElementById('traffic-campaign-status');
+    if (!output || !status) return;
+    try { await navigator.clipboard.writeText(output.value); status.textContent = 'Link copied.'; }
+    catch { output.focus(); output.select(); status.textContent = 'Link selected. Copy it using your browser.'; }
+  }
+  window.clWebsiteTraffic = {panel,campaign,copyCampaign,range(value) {days = Number(value);refresh();}};
 })();
