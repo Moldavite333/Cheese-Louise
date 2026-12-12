@@ -90,18 +90,22 @@
       g.font=font;g.fillStyle=color;g.textAlign='left';g.textBaseline='middle';g.fillText(v,x,y);
     }
     function fit(v,maxW,maxH,maxSize,fontFor,leading) {
-      for(let size=maxSize;size>=18;size--){
-        g.font=fontFor(size);const lines=[];let line='';
-        for(const word of String(v||'').trim().split(/\s+/u).filter(Boolean)){
+      const words=String(v||'').trim().split(/\s+/u).filter(Boolean);
+      for(let size=maxSize;size>=1;size--){
+        const font=fontFor(size);g.font=font;
+        // Fit whole words first, including the longest word in the input.
+        if(words.some(word=>g.measureText(word).width>maxW))continue;
+        const lines=[];let line='';
+        for(const word of words){
           const candidate=line?line+' '+word:word;
-          if(g.measureText(candidate).width<=maxW){line=candidate;continue;}
-          if(line)lines.push(line);line='';
-          for(const ch of word){if(line&&g.measureText(line+ch).width>maxW){lines.push(line);line='';}line+=ch;}
+          if(line&&g.measureText(candidate).width>maxW){lines.push(line);line=word;}
+          else line=candidate;
         }
         if(line)lines.push(line);
         const lh=size*leading;
-        if(lines.length*lh<=maxH || size===18)return {lines,lh,height:lines.length*lh,font:fontFor(size)};
+        if(lines.length*lh<=maxH)return {lines,lh,height:lines.length*lh,font};
       }
+      return {lines:[],lh:0,height:0,font:fontFor(1)};
     }
     function write(block,y,color){block.lines.forEach((line,i)=>label(line,100,y+(i+.5)*block.lh,block.font,color));}
     const main=fit(d.title,880,460,112,n=>'bold '+n+'px Georgia, serif',1.13);
