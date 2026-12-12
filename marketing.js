@@ -218,9 +218,9 @@
       '<button class="primary" type="button" style="min-height:48px" onclick="clMarketing.shareMeme()">Share Meme / Save Image</button>'+
       '<button class="secondary" type="button" style="min-height:44px" onclick="clMarketing.copyMemeCaption()">Copy Post Caption</button>'+
       '<details><summary>Customize wording (optional)</summary><div style="display:grid;gap:8px;margin-top:10px">'+
-      '<label for="hq-meme-number">Rule number</label><input id="hq-meme-number" inputmode="numeric" maxlength="3" value="'+esc(d.number)+'" oninput="clMarketing.memeEdit(\'number\',this.value)">'+
-      '<label for="hq-meme-title-text">Headline</label><textarea id="hq-meme-title-text" maxlength="95" rows="2" oninput="clMarketing.memeEdit(\'title\',this.value)">'+esc(d.title)+'</textarea>'+
-      '<label for="hq-meme-line">Punchline</label><textarea id="hq-meme-line" maxlength="145" rows="3" oninput="clMarketing.memeEdit(\'line\',this.value)">'+esc(d.line)+'</textarea>'+
+      '<label for="hq-meme-number">Rule number</label><input id="hq-meme-number" inputmode="numeric" maxlength="3" value="'+esc(d.number)+'">'+
+      '<label for="hq-meme-title-text">Headline</label><textarea id="hq-meme-title-text" maxlength="95" rows="2">'+esc(d.title)+'</textarea>'+
+      '<label for="hq-meme-line">Punchline</label><textarea id="hq-meme-line" maxlength="145" rows="3">'+esc(d.line)+'</textarea>'+
       '</div></details><p id="hq-meme-status" class="subtle" role="status">Ready to share. Optional edits stay in this browser.</p></div></div></section>';
   }
   function drawMeme() {
@@ -257,8 +257,7 @@
     rect(100,100,64,7,gold);
     label('THE RULES OF THE',100,158,'bold 29px Arial, sans-serif',gold);
     label('ROMANTIVERSE',100,200,'bold 29px Arial, sans-serif',gold);
-    if(film)label('A ROMANTIVERSE RULE',100,307,'bold 29px Arial, sans-serif',gold);
-    else label(d.number?'RULE '+String(d.number).padStart(2,'0'):'A NEW RULE',100,307,'bold 39px Arial, sans-serif',gold);
+    label(d.number?'RULE '+String(d.number).padStart(2,'0'):(film?'A ROMANTIVERSE RULE':'A NEW RULE'),100,307,d.number?'bold 39px Arial, sans-serif':'bold 29px Arial, sans-serif',gold);
     const gap=punch.lines.length?62:0;
     const total=main.height+gap+punch.height;
     const top=360+Math.max(0,((film?650:775)-total)/2);
@@ -272,6 +271,26 @@
     label('CHEESE LOUISE',100,1230,'bold 31px Arial, sans-serif',ink);
     label('cheeselouisepod.com',100,1280,'27px Arial, sans-serif',muted);
   }
+  const memeFieldIds = {'hq-meme-number':'number','hq-meme-title-text':'title','hq-meme-line':'line'};
+  function syncMemeFields() {
+    const d=memeData();
+    for(const [id,key] of Object.entries(memeFieldIds)){
+      const field=document.getElementById(id);if(!field)continue;
+      const value=key==='number'?String(field.value).replace(/\D/g,'').slice(0,3):String(field.value);
+      if(field.value!==value)field.value=value;
+      d[key]=value;
+    }
+    return d;
+  }
+  // Delegated events survive HQ page re-renders and support typing, paste and mobile input.
+  function onMemeField(event){
+    const target=event.target;
+    if(!Object.hasOwn(memeFieldIds,target?.id))return;
+    syncMemeFields();drawMeme();persistMeme();
+  }
+  document.addEventListener('input',onMemeField,true);
+  document.addEventListener('change',onMemeField,true);
+  document.addEventListener('compositionend',onMemeField,true);
   function memeStatus(message){const el=document.getElementById('hq-meme-status');if(el)el.textContent=message;}
   function persistMeme(){try{localStorage.setItem(memeKey(),JSON.stringify(memeData()));memeStatus('Draft saved in this browser.');}catch{memeStatus('Draft is available for this session only.');}}
   function memeCaption(){const d=memeData();return (d.number?'Rule '+d.number+': ':'')+d.title+'\n\n'+d.line+(d.movieId&&movieForMeme(d.movieId)?'\n\nInspired by '+movieForMeme(d.movieId).title:'')+'\n\nWhat rules would you add to the Romantiverse?\nhttps://cheeselouisepod.com\n#CheeseLouise #Romantiverse';}
@@ -353,6 +372,7 @@
     },
     async shareMeme() {
       try{
+        syncMemeFields();persistMeme();
         if(!memeData().title.trim()){memeStatus('Add a headline first.');return;}
         const file=memeImage();
         if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});memeStatus('Image shared.');return;}catch(e){if(e.name==='AbortError')return;}}
@@ -360,7 +380,7 @@
       }catch{memeStatus('Could not share the image. Please try again.');}
     },
     async copyMemeCaption() {
-      try{await navigator.clipboard.writeText(memeCaption());memeStatus('Caption copied. Paste it into your social post.');}
+      try{syncMemeFields();drawMeme();persistMeme();await navigator.clipboard.writeText(memeCaption());memeStatus('Caption copied. Paste it into your social post.');}
       catch{memeStatus('Clipboard unavailable on this device.');}
     },
     select(id) {
