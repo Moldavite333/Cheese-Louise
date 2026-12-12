@@ -67,58 +67,58 @@
     const d=memeData();
     requestAnimationFrame(drawMeme);
     return '<section class="section card card-pad" id="hq-meme-maker" aria-labelledby="hq-meme-title">'+
-      '<h2 id="hq-meme-title">Create a Meme</h2><p>Pick a rule, make it yours, then share your finished post. No separate app needed.</p>'+
-      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;align-items:start"><div style="display:grid;gap:8px">'+
-      '<label for="hq-meme-preset">Start with an idea</label><select id="hq-meme-preset" onchange="clMarketing.memePreset(this.value)">'+
+      '<h2 id="hq-meme-title">Create a Meme</h2><p>Choose a ready-to-post rule. No editing required.</p>'+
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;align-items:start">'+
+      '<div><canvas id="hq-meme-canvas" width="1080" height="1350" aria-label="Live text meme preview" style="display:block;width:100%;height:auto;max-width:420px;margin:auto;border-radius:8px"></canvas></div>'+
+      '<div style="display:grid;gap:10px">'+
+      '<label for="hq-meme-preset">Choose a post</label><select id="hq-meme-preset" onchange="clMarketing.memePreset(this.value)">'+
       [['8','Rule 8 — Small businesses'],['10','Rule 10 — Community festivals'],['14','Rule 14 — Misunderstandings'],['0','Write my own']].map(([k,v])=>'<option value="'+k+'" '+(d.preset===k?'selected':'')+'>'+v+'</option>').join('')+'</select>'+
+      '<button class="primary" type="button" style="min-height:48px" onclick="clMarketing.shareMeme()">Share Meme / Save Image</button>'+
+      '<button class="secondary" type="button" style="min-height:44px" onclick="clMarketing.copyMemeCaption()">Copy Post Caption</button>'+
+      '<details><summary>Customize wording (optional)</summary><div style="display:grid;gap:8px;margin-top:10px">'+
       '<label for="hq-meme-number">Rule number</label><input id="hq-meme-number" inputmode="numeric" maxlength="3" value="'+esc(d.number)+'" oninput="clMarketing.memeEdit(\'number\',this.value)">'+
       '<label for="hq-meme-title-text">Headline</label><textarea id="hq-meme-title-text" maxlength="95" rows="2" oninput="clMarketing.memeEdit(\'title\',this.value)">'+esc(d.title)+'</textarea>'+
       '<label for="hq-meme-line">Punchline</label><textarea id="hq-meme-line" maxlength="145" rows="3" oninput="clMarketing.memeEdit(\'line\',this.value)">'+esc(d.line)+'</textarea>'+
-      '<label for="hq-meme-art">Artwork</label><select id="hq-meme-art" onchange="clMarketing.memeEdit(\'art\',this.value)">'+
-      [['cafe','Empty café'],['fair','Community festival'],['window','Romantic window']].map(([k,v])=>'<option value="'+k+'" '+(d.art===k?'selected':'')+'>'+v+'</option>').join('')+'</select>'+
-      '<button class="primary" type="button" style="min-height:48px" onclick="clMarketing.shareMeme()">Share Meme / Save Image</button>'+
-      '<button class="secondary" type="button" style="min-height:44px" onclick="clMarketing.copyMemeCaption()">Copy Post Caption</button>'+
-      '<p id="hq-meme-status" class="subtle" role="status">Draft stays in this browser when storage is available. Rule numbers and wording are editable starters.</p></div>'+
-      '<div><canvas id="hq-meme-canvas" width="1080" height="1350" aria-label="Live meme preview" style="display:block;width:100%;height:auto;max-width:420px;margin:auto;border-radius:12px"></canvas></div></div></section>';
+      '</div></details><p id="hq-meme-status" class="subtle" role="status">Ready to share. Optional edits stay in this browser.</p></div></div></section>';
   }
   function drawMeme() {
     const c=document.getElementById('hq-meme-canvas'); if(!c)return;
-    const g=c.getContext('2d'), d=memeData(), [dark,mid,light]=memeThemes[d.art] || memeThemes.cafe;
+    const g=c.getContext('2d'), d=memeData();
+    const ink='#f8efdc', gold='#e7bd75', muted='#d5d9c8', bg='#193f35';
     const rect=(x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(x,y,w,h);};
-    const dot=(x,y,r,color)=>{g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();};
-    const poly=(pts,color)=>{g.fillStyle=color;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill();};
-    const text=(v,x,y,font,color='#fff1d3')=>{g.font=font;g.fillStyle=color;g.textAlign='center';g.fillText(v,x,y);};
-    function block(v,y,maxW,maxH,big,bold,color) {
-      let size=big,lines=[],lh;
-      while(size>=18){g.font=(bold?'bold ':'')+size+'px Georgia';lh=size*1.12;lines=[];let line='';
-        for(const word of String(v).trim().split(/\s+/u).filter(Boolean)){
-          if(g.measureText((line?line+' ':'')+word).width<=maxW){line=(line?line+' ':'')+word;continue;}
+    function label(v,x,y,font,color) {
+      g.font=font;g.fillStyle=color;g.textAlign='left';g.textBaseline='middle';g.fillText(v,x,y);
+    }
+    function fit(v,maxW,maxH,maxSize,fontFor,leading) {
+      for(let size=maxSize;size>=18;size--){
+        g.font=fontFor(size);const lines=[];let line='';
+        for(const word of String(v||'').trim().split(/\s+/u).filter(Boolean)){
+          const candidate=line?line+' '+word:word;
+          if(g.measureText(candidate).width<=maxW){line=candidate;continue;}
           if(line)lines.push(line);line='';
           for(const ch of word){if(line&&g.measureText(line+ch).width>maxW){lines.push(line);line='';}line+=ch;}
         }
-        if(line)lines.push(line);if(lines.length*lh<=maxH)break;size--;
+        if(line)lines.push(line);
+        const lh=size*leading;
+        if(lines.length*lh<=maxH || size===18)return {lines,lh,height:lines.length*lh,font:fontFor(size)};
       }
-      lines.forEach((l,i)=>text(l,540,y+i*lh,(bold?'bold ':'')+size+'px Georgia',color));
     }
-    rect(0,0,1080,1350,dark);g.strokeStyle='#d6a873';g.lineWidth=3;g.strokeRect(34,34,1012,1282);g.lineWidth=1;g.strokeRect(46,46,988,1258);
-    text('THE RULES OF THE ROMANTIVERSE',540,116,'bold 28px Georgia','#f1c18f');
-    rect(84,165,912,476,dark);g.save();g.beginPath();g.rect(84,165,912,476);g.clip();
-    dot(802,289,67,'#f2c67f');
-    poly([[84,499],[260,300],[455,490],[620,352],[865,492],[996,405],[996,641],[84,641]],mid);
-    poly([[84,549],[240,526],[470,560],[725,523],[996,554],[996,641],[84,641]],light);
-    if(d.art==='fair'){
-      rect(315,503,450,110,dark);poly([[275,508],[367,451],[716,451],[804,508]],'#e1a269');
-      for(let i=0;i<8;i++){const x=170+i*100,y=398+Math.sin(i/2)*35;poly([[x,y],[x+54,y],[x+27,y+46]],i%2?'#f0bd78':'#d7796b');}
-      text('COMMUNITY FAIR',540,565,'bold 30px Georgia');
-    }else{
-      rect(306,332,468,294,'#291a24');rect(338,359,404,225,'#f4be74');
-      if(d.art==='cafe'){rect(352,374,376,191,'#e0a462');rect(360,527,360,15,'#6c3c42');for(let i=0;i<2;i++){const x=421+i*213;poly([[x-49,441],[x+49,441],[x+28,404],[x-28,404]],'#fce0a6');}rect(481,451,118,51,'#532a3b');text('OPEN',540,486,'bold 29px Georgia');}
-      else{rect(526,359,28,225,'#291a24');rect(338,455,404,16,'#291a24');dot(631,514,20,'#513243');poly([[600,584],[605,551],[628,538],[656,551],[672,584]],'#513243');dot(433,539,13,'#513243');poly([[408,584],[410,564],[450,564],[456,584]],'#513243');}
-    }
-    for(let i=0;i<57;i++)dot(96+(i*227%890),179+(i*99%441),i%4===0?3.3:1.8,'#f3d4a2');
-    g.restore();rect(421,617,238,67,mid);text(d.number?'RULE '+d.number:'A NEW RULE',540,661,'bold 33px Georgia');
-    block(d.title,790,880,224,78,true,'#fff1d3');rect(405,1035,270,2,'#d6a873');block(d.line,1103,860,136,43,false,'#f2cbb0');
-    text('CHEESE LOUISE  •  THE ROMANTIVERSE',540,1274,'bold 23px Georgia','#e9bc92');
+    function write(block,y,color){block.lines.forEach((line,i)=>label(line,100,y+(i+.5)*block.lh,block.font,color));}
+    const main=fit(d.title,880,460,112,n=>'bold '+n+'px Georgia, serif',1.13);
+    const punch=fit(d.line,880,220,55,n=>n+'px Arial, sans-serif',1.28);
+    rect(0,0,1080,1350,bg);
+    rect(100,100,64,7,gold);
+    label('THE RULES OF THE',100,158,'bold 29px Arial, sans-serif',gold);
+    label('ROMANTIVERSE',100,200,'bold 29px Arial, sans-serif',gold);
+    label(d.number?'RULE '+String(d.number).padStart(2,'0'):'A NEW RULE',100,307,'bold 39px Arial, sans-serif',gold);
+    const gap=punch.lines.length?62:0;
+    const total=main.height+gap+punch.height;
+    const top=360+Math.max(0,(775-total)/2);
+    write(main,top,ink);
+    if(punch.lines.length){rect(100,top+main.height+29,85,3,gold);write(punch,top+main.height+gap,ink);}
+    rect(100,1180,880,2,'#648074');
+    label('CHEESE LOUISE',100,1230,'bold 31px Arial, sans-serif',ink);
+    label('cheeselouisepod.com',100,1280,'27px Arial, sans-serif',muted);
   }
   function memeStatus(message){const el=document.getElementById('hq-meme-status');if(el)el.textContent=message;}
   function persistMeme(){try{localStorage.setItem(memeKey(),JSON.stringify(memeData()));memeStatus('Draft saved in this browser.');}catch{memeStatus('Draft is available for this session only.');}}
@@ -175,7 +175,7 @@
       document.getElementById('hq-meme-number').value=memeDraft.number;
       document.getElementById('hq-meme-title-text').value=title;
       document.getElementById('hq-meme-line').value=line;
-      document.getElementById('hq-meme-art').value=art;
+      if(preset==='0')document.getElementById('hq-meme-title-text').closest('details').open=true;
       drawMeme();persistMeme();
     },
     memeEdit(key,value) {
