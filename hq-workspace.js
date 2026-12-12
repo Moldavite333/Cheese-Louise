@@ -117,6 +117,7 @@
    +'<article class="hq-next-item"><div class="kicker">'+(next?'Next unfinished episode':'Next episode')+'</div><h2>'+escape(next?.title||'Choose a movie')+'</h2>'
    +(next?'<p class="subtle">'+escape(next.status||'Planning')+(next.release_date?' · '+escape(fmtDate(next.release_date)):'')+'</p>':'')
    +(next?'<button type="button" class="primary" data-episode-id="'+escape(next.id)+'" onclick="hqWorkspace.resumeEpisode(this.dataset.episodeId)">Continue this episode</button>':'<button type="button" class="primary" onclick="hqWorkspace.search()">Find a movie</button>') + '<button type="button" class="secondary" onclick="clEpisodeWizard.start()">Episode setup wizard</button></article>'
+   +'<article class="hq-next-item"><h2>Make a social post</h2><p class="subtle">Create a branded Romantiverse meme right here in HQ.</p><button type="button" class="primary" onclick="hqWorkspace.open(\'marketing\')">Create a Meme</button></article>'
    +'<div class="hq-simple-heading"><h2>Episode workflow</h2></div><ol class="hq-workflow">'+steps+'</ol>'
    +transcriptSuggestions()+'</section>';
  }
