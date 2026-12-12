@@ -58,37 +58,92 @@
   const memeThemes = {cafe:['#391f30','#692e44','#a96260'],fair:['#203235','#375658','#65918a'],window:['#292344','#514666','#877092']};
 
   const movieMemeIdeas = {
-    'adventures in love and birding': [
-      ['Birdwatching is a perfectly reasonable dating strategy.','The field guide covers everything except catching feelings.'],
-      ['The rarest bird is an emotionally available romantic lead.','Keep your binoculars handy.'],
-      ['Love at first sight requires binoculars.','Some people swipe right. Some people check the life list.']
+  "adventures in love and birding": [
+    [
+      "A shared hobby is a legally binding form of courtship.",
+      "Two people cannot enjoy the same obscure activity without falling in love."
     ],
-    'pumpkin regatta romance':[
-      ['A pumpkin is a perfectly respectable mode of transportation.','In the Romantiverse, a vegetable can take you places.'],
-      ['Romance is a competitive sport.','Apparently the equipment list includes a giant pumpkin.'],
-      ['Never underestimate the romantic potential of produce.','Flowers are nice. A seaworthy pumpkin is commitment.']
+    [
+      "Every romantic lead must have a skill the other one lacks.",
+      "Lessons are just dates with plausible deniability."
     ],
-    'the nights before christmas':[
-      ['Christmas can be repeated until morale improves.','Apparently the calendar is only a suggestion.'],
-      ['If at first you do not find love, repeat the entire day.','A normal second date would have been too easy.'],
-      ['The holidays are a time for second chances.','And third chances. And fourth chances.']
-    ],
-    'hot frosty':[
-      ['A snowman is boyfriend material.','The dating pool has officially reached freezing temperatures.'],
-      ['A red scarf is a perfectly adequate origin story.','No further documentation required.'],
-      ['Love conquers all. Except room temperature.','Some relationships really do need to keep their cool.']
-    ],
-    'the nine lives of christmas':[
-      ['The cat is in charge of your love life.','You were under the impression that you had a choice.'],
-      ['Never underestimate a cat with an agenda.','Cupid has whiskers now.'],
-      ['The best dating advice comes with nine lives.','And absolutely no respect for personal boundaries.']
-    ],
-    'christmas at the catnip cafe':[
-      ['Never sell a small business before Christmas.','Especially if your business partner is a handsome veterinarian.'],
-      ['A cat café is a terrible place to make a purely financial decision.','The shareholders have paws.'],
-      ['The shortest route to a dream condo may involve a detour through a cat café.','Apparently the real estate market has feelings.']
+    [
+      "Outdoor activities are never just outdoor activities.",
+      "The scenery is lovely. The real objective is romantic tension."
     ]
-  };
+  ],
+  "pumpkin regatta romance": [
+    [
+      "Community competitions are never really about winning.",
+      "The trophy is optional. Catching feelings is mandatory."
+    ],
+    [
+      "Local traditions must take priority over all sensible plans.",
+      "Participation is compulsory for anyone with an unresolved love life."
+    ],
+    [
+      "The more ridiculous the town event, the more seriously everyone takes it.",
+      "No one is allowed to ask why this is happening."
+    ]
+  ],
+  "the nights before christmas": [
+    [
+      "The universe will interfere until the romantic leads learn their lesson.",
+      "Free will is available on a trial basis."
+    ],
+    [
+      "Personal growth must be completed before the holidays are over.",
+      "The deadline is firm. The laws of time are negotiable."
+    ],
+    [
+      "A happily ever after requires at least one major change of perspective.",
+      "The universe is prepared to repeat the lesson as necessary."
+    ]
+  ],
+  "hot frosty": [
+    [
+      "Medical professionals must accept the impossible immediately.",
+      "A medical degree is no match for Christmas magic."
+    ],
+    [
+      "A romantic lead may arrive with no identifiable source of income.",
+      "Financial stability is optional. Excellent cheekbones are not."
+    ],
+    [
+      "The laws of physics are suspended when love is involved.",
+      "Science may resume after the credits."
+    ]
+  ],
+  "the nine lives of christmas": [
+    [
+      "Pets are permitted to make major romantic decisions.",
+      "Their owners will be informed at the appropriate time."
+    ],
+    [
+      "A confirmed bachelor is merely a romantic lead in denial.",
+      "His objections have been noted and will be ignored."
+    ],
+    [
+      "An unexpected houseguest is a legitimate matchmaking strategy.",
+      "Personal space is a small price to pay for a happily ever after."
+    ]
+  ],
+  "christmas at the catnip cafe": [
+    [
+      "An inheritance must come with an attractive complication.",
+      "A simple transfer of assets would not support a ninety-minute movie."
+    ],
+    [
+      "Selling a small business is a morally questionable life choice.",
+      "The spreadsheet is wrong. The locals are right."
+    ],
+    [
+      "A successful career in the city is merely a temporary condition.",
+      "The cure is usually a small town and someone who refuses to sell."
+    ]
+  ]
+};
+  const legacyMovieMemeIdeas = [["Birdwatching is a perfectly reasonable dating strategy.","The field guide covers everything except catching feelings."],["The rarest bird is an emotionally available romantic lead.","Keep your binoculars handy."],["Love at first sight requires binoculars.","Some people swipe right. Some people check the life list."],["A pumpkin is a perfectly respectable mode of transportation.","In the Romantiverse, a vegetable can take you places."],["Romance is a competitive sport.","Apparently the equipment list includes a giant pumpkin."],["Never underestimate the romantic potential of produce.","Flowers are nice. A seaworthy pumpkin is commitment."],["Christmas can be repeated until morale improves.","Apparently the calendar is only a suggestion."],["If at first you do not find love, repeat the entire day.","A normal second date would have been too easy."],["The holidays are a time for second chances.","And third chances. And fourth chances."],["A snowman is boyfriend material.","The dating pool has officially reached freezing temperatures."],["A red scarf is a perfectly adequate origin story.","No further documentation required."],["Love conquers all. Except room temperature.","Some relationships really do need to keep their cool."],["The cat is in charge of your love life.","You were under the impression that you had a choice."],["Never underestimate a cat with an agenda.","Cupid has whiskers now."],["The best dating advice comes with nine lives.","And absolutely no respect for personal boundaries."],["Never sell a small business before Christmas.","Especially if your business partner is a handsome veterinarian."],["A cat café is a terrible place to make a purely financial decision.","The shareholders have paws."],["The shortest route to a dream condo may involve a detour through a cat café.","Apparently the real estate market has feelings."]];
   const normalizeMemeMovie = v => String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[^a-z0-9 ]/gi,' ').replace(/\s+/g,' ').trim().toLowerCase();
   function memeMovies(){return [...(state.movies||[])].filter(m=>m.id&&m.title).sort((a,b)=>String(a.title).localeCompare(String(b.title)));}
   function movieForMeme(id){return memeMovies().find(m=>String(m.id)===String(id));}
@@ -117,12 +172,12 @@
       [/\b(chef|cooking|baking|baker|food|restaurant)\b/i,'The way to the heart is suspiciously food-related.','The recipe never specifies how many feelings to add.']
     ];
     const options=candidates.filter(([re])=>re.test(context)).map(([,title,line])=>({title,line}));
-    const questions=[
-      {title:'How early did you call the happily ever after?',line:'No spoilers. Just a number of minutes.'},
-      {title:'What belongs on this movie’s Bingo card?',line:'Give us the one trope you would never leave off.'},
-      {title:'How much cheese would you give this movie?',line:'We are accepting nominations for the Romantiverse cheese grater.'}
+    const generalRules=[
+      {title:'The happily ever after is never allowed to be practical.',line:'Logic is a supporting character, not the romantic lead.'},
+      {title:'Romantic chemistry overrides all scheduling conflicts.',line:'Apparently everyone has unlimited personal time.'},
+      {title:'A ninety-minute romance must contain at least one unnecessary obstacle.',line:'A perfectly reasonable conversation would end the movie too early.'}
     ];
-    return [...options,...questions].slice(0,3);
+    return [...options,...generalRules].slice(0,3);
   }
   function movieIdeaButtons(movie,selected){
     return ideasForMovie(movie).map((idea,i)=>'<button type="button" class="'+(Number(selected)===i?'primary':'secondary')+'" aria-pressed="'+(Number(selected)===i)+'" style="width:100%;text-align:left;white-space:normal;min-height:48px" onclick="clMarketing.memeIdea('+i+')"><strong>Suggestion '+(i+1)+'</strong><br>'+esc(idea.title)+'</button>').join('');
@@ -132,7 +187,18 @@
   const memeKey = () => 'cheeseLouise:meme:v1:' + workspace.id;
   function memeData() {
     if (memeDraft) return memeDraft;
-    try { const d=JSON.parse(localStorage.getItem(memeKey())); if(d && Object.hasOwn(memePresets,d.preset) && Object.hasOwn(memeThemes,d.art)) return memeDraft=d; } catch {}
+    try { const d=JSON.parse(localStorage.getItem(memeKey())); if(d && Object.hasOwn(memePresets,d.preset) && Object.hasOwn(memeThemes,d.art)) {
+      if(d.movieId && !d.ruleStyleVersion){
+        const film=movieForMeme(d.movieId);
+        const legacyQuestions=['How early did you call the happily ever after?','What belongs on this movie’s Bingo card?','How much cheese would you give this movie?'];
+        if(film && (legacyMovieMemeIdeas.some(([title,line])=>d.title===title&&d.line===line)||legacyQuestions.includes(d.title))){
+          const idea=ideasForMovie(film)[Number(d.ideaIndex)||0];
+          if(idea)Object.assign(d,idea);
+        }
+        d.ruleStyleVersion=2;
+      }
+      return memeDraft=d;
+    } } catch {}
     return memeDraft={preset:'8',number:'8',title:memePresets[8][0],line:memePresets[8][1],art:'cafe'};
   }
   function memePanel() {
@@ -146,7 +212,7 @@
       '<div style="display:grid;gap:10px">'+
       '<label for="hq-meme-movie">Movie</label><select id="hq-meme-movie" onchange="clMarketing.memeMovie(this.value)"><option value="">General Romantiverse rules</option>'+
       memeMovies().map(m=>'<option value="'+esc(m.id)+'" '+(String(d.movieId||'')===String(m.id)?'selected':'')+'>'+esc(m.title)+(m.year?' ('+esc(m.year)+')':'')+'</option>').join('')+'</select>'+
-      (movie?'<label>Choose one of three suggestions</label><div id="hq-meme-ideas" style="display:grid;gap:8px">'+movieIdeaButtons(movie,d.ideaIndex)+'</div>':
+      (movie?'<label>Choose one of three Romantiverse rules</label><div id="hq-meme-ideas" style="display:grid;gap:8px">'+movieIdeaButtons(movie,d.ideaIndex)+'</div>':
       '<label for="hq-meme-preset">Choose a post</label><select id="hq-meme-preset" onchange="clMarketing.memePreset(this.value)">'+
       [['8','Rule 8 — Small businesses'],['10','Rule 10 — Community festivals'],['14','Rule 14 — Misunderstandings'],['0','Write my own']].map(([k,v])=>'<option value="'+k+'" '+(d.preset===k?'selected':'')+'>'+v+'</option>').join('')+'</select>')+
       '<button class="primary" type="button" style="min-height:48px" onclick="clMarketing.shareMeme()">Share Meme / Save Image</button>'+
@@ -184,29 +250,31 @@
       return {lines:[],lh:0,height:0,font:fontFor(1)};
     }
     function write(block,y,color){block.lines.forEach((line,i)=>label(line,100,y+(i+.5)*block.lh,block.font,color));}
-    const main=fit(d.title,880,460,112,n=>'bold '+n+'px Georgia, serif',1.13);
-    const punch=fit(d.line,880,220,55,n=>n+'px Arial, sans-serif',1.28);
+    const film=movieForMeme(d.movieId);
+    const main=fit(d.title,880,film?390:460,112,n=>'bold '+n+'px Georgia, serif',1.13);
+    const punch=fit(d.line,880,film?185:220,55,n=>n+'px Arial, sans-serif',1.28);
     rect(0,0,1080,1350,bg);
     rect(100,100,64,7,gold);
     label('THE RULES OF THE',100,158,'bold 29px Arial, sans-serif',gold);
     label('ROMANTIVERSE',100,200,'bold 29px Arial, sans-serif',gold);
-    const film=movieForMeme(d.movieId);
-    if(film){
-      label('INSPIRED BY',100,253,'bold 22px Arial, sans-serif',gold);
-      write(fit(film.title,880,74,35,n=>'bold '+n+'px Arial, sans-serif',1.12),272,gold);
-    } else label(d.number?'RULE '+String(d.number).padStart(2,'0'):'A NEW RULE',100,307,'bold 39px Arial, sans-serif',gold);
+    if(film)label('A ROMANTIVERSE RULE',100,307,'bold 29px Arial, sans-serif',gold);
+    else label(d.number?'RULE '+String(d.number).padStart(2,'0'):'A NEW RULE',100,307,'bold 39px Arial, sans-serif',gold);
     const gap=punch.lines.length?62:0;
     const total=main.height+gap+punch.height;
-    const top=360+Math.max(0,(775-total)/2);
+    const top=360+Math.max(0,((film?650:775)-total)/2);
     write(main,top,ink);
     if(punch.lines.length){rect(100,top+main.height+29,85,3,gold);write(punch,top+main.height+gap,ink);}
+    if(film){
+      label('INSPIRED BY',100,1061,'bold 19px Arial, sans-serif',gold);
+      write(fit(film.title,880,76,32,n=>'bold '+n+'px Arial, sans-serif',1.12),1081,muted);
+    }
     rect(100,1180,880,2,'#648074');
     label('CHEESE LOUISE',100,1230,'bold 31px Arial, sans-serif',ink);
     label('cheeselouisepod.com',100,1280,'27px Arial, sans-serif',muted);
   }
   function memeStatus(message){const el=document.getElementById('hq-meme-status');if(el)el.textContent=message;}
   function persistMeme(){try{localStorage.setItem(memeKey(),JSON.stringify(memeData()));memeStatus('Draft saved in this browser.');}catch{memeStatus('Draft is available for this session only.');}}
-  function memeCaption(){const d=memeData();return (d.movieId&&movieForMeme(d.movieId)?'Inspired by '+movieForMeme(d.movieId).title+'\n\n':(d.number?'Rule '+d.number+': ':''))+d.title+'\n\n'+d.line+'\n\nWhat rules would you add to the Romantiverse?\nhttps://cheeselouisepod.com\n#CheeseLouise #Romantiverse';}
+  function memeCaption(){const d=memeData();return (d.number?'Rule '+d.number+': ':'')+d.title+'\n\n'+d.line+(d.movieId&&movieForMeme(d.movieId)?'\n\nInspired by '+movieForMeme(d.movieId).title:'')+'\n\nWhat rules would you add to the Romantiverse?\nhttps://cheeselouisepod.com\n#CheeseLouise #Romantiverse';}
   function memeImage(){const c=document.getElementById('hq-meme-canvas');if(!c)throw Error('Preview unavailable');drawMeme();const data=c.toDataURL('image/png').split(',')[1];const bytes=Uint8Array.from(atob(data),v=>v.charCodeAt(0));return new File([bytes],'romantiverse-rule-'+(memeData().number||'custom')+'.png',{type:'image/png'});}
 
   function page() {
@@ -255,13 +323,13 @@
     memeMovie(id) {
       const movie=movieForMeme(id);
       if(!movie){const [title,line,art]=memePresets[8];memeDraft={preset:'8',number:'8',title,line,art};}
-      else {const idea=ideasForMovie(movie)[0];memeDraft={preset:'0',number:'',art:'cafe',movieId:String(movie.id),ideaIndex:0,...idea};}
+      else {const idea=ideasForMovie(movie)[0];memeDraft={preset:'0',number:'',art:'cafe',movieId:String(movie.id),ideaIndex:0,ruleStyleVersion:2,...idea};}
       persistMeme();render();document.getElementById('hq-meme-movie')?.focus();
     },
     memeIdea(index) {
       const movie=movieForMeme(memeData().movieId),idea=ideasForMovie(movie)[index];
       if(!idea)return;
-      Object.assign(memeData(),idea,{ideaIndex:index});
+      Object.assign(memeData(),idea,{ideaIndex:index,ruleStyleVersion:2});
       document.getElementById('hq-meme-title-text').value=idea.title;
       document.getElementById('hq-meme-line').value=idea.line;
       const host=document.getElementById('hq-meme-ideas');if(host)host.innerHTML=movieIdeaButtons(movie,index);
