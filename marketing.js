@@ -56,6 +56,78 @@
     0: ['', '', 'cafe']
   };
   const memeThemes = {cafe:['#391f30','#692e44','#a96260'],fair:['#203235','#375658','#65918a'],window:['#292344','#514666','#877092']};
+
+  const movieMemeIdeas = {
+    'adventures in love and birding': [
+      ['Birdwatching is a perfectly reasonable dating strategy.','The field guide covers everything except catching feelings.'],
+      ['The rarest bird is an emotionally available romantic lead.','Keep your binoculars handy.'],
+      ['Love at first sight requires binoculars.','Some people swipe right. Some people check the life list.']
+    ],
+    'pumpkin regatta romance':[
+      ['A pumpkin is a perfectly respectable mode of transportation.','In the Romantiverse, a vegetable can take you places.'],
+      ['Romance is a competitive sport.','Apparently the equipment list includes a giant pumpkin.'],
+      ['Never underestimate the romantic potential of produce.','Flowers are nice. A seaworthy pumpkin is commitment.']
+    ],
+    'the nights before christmas':[
+      ['Christmas can be repeated until morale improves.','Apparently the calendar is only a suggestion.'],
+      ['If at first you do not find love, repeat the entire day.','A normal second date would have been too easy.'],
+      ['The holidays are a time for second chances.','And third chances. And fourth chances.']
+    ],
+    'hot frosty':[
+      ['A snowman is boyfriend material.','The dating pool has officially reached freezing temperatures.'],
+      ['A red scarf is a perfectly adequate origin story.','No further documentation required.'],
+      ['Love conquers all. Except room temperature.','Some relationships really do need to keep their cool.']
+    ],
+    'the nine lives of christmas':[
+      ['The cat is in charge of your love life.','You were under the impression that you had a choice.'],
+      ['Never underestimate a cat with an agenda.','Cupid has whiskers now.'],
+      ['The best dating advice comes with nine lives.','And absolutely no respect for personal boundaries.']
+    ],
+    'christmas at the catnip cafe':[
+      ['Never sell a small business before Christmas.','Especially if your business partner is a handsome veterinarian.'],
+      ['A cat café is a terrible place to make a purely financial decision.','The shareholders have paws.'],
+      ['The shortest route to a dream condo may involve a detour through a cat café.','Apparently the real estate market has feelings.']
+    ]
+  };
+  const normalizeMemeMovie = v => String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[^a-z0-9 ]/gi,' ').replace(/\s+/g,' ').trim().toLowerCase();
+  function memeMovies(){return [...(state.movies||[])].filter(m=>m.id&&m.title).sort((a,b)=>String(a.title).localeCompare(String(b.title)));}
+  function movieForMeme(id){return memeMovies().find(m=>String(m.id)===String(id));}
+  function ideasForMovie(movie){
+    if(!movie)return [];
+    const known=movieMemeIdeas[normalizeMemeMovie(movie.title).replace(/ \d{4}$/,'')];
+    if(known)return known.map(([title,line])=>({title,line}));
+    const watch=window.clWatchDrafts?.get(movie.id)||{};
+    const ids=new Set([...(movie.selectedTraitIds||[]),...(watch.traitIds||[])]);
+    const traits=(state.traits||[]).filter(t=>ids.has(t.id)).map(t=>t.name||'');
+    const context=[movie.title,movie.summary,movie.notes,...(Array.isArray(movie.tags)?movie.tags:[]),...traits,watch.notes,watch.rules,...(Array.isArray(watch.outlineItems)?watch.outlineItems.map(x=>x.text):[])].filter(Boolean).join(' ').toLowerCase();
+    const candidates=[
+      [/\b(cat|cats|kitten|pet|dog|veterinarian)\b/i,'The pets are the real matchmakers.','Humans are simply supporting cast.'],
+      [/\b(snowman|magic|magical|miracle|wish)\b/i,'The Romantiverse has flexible rules of physics.','The heart wants what the heart wants. Science can wait.'],
+      [/\b(time loop|repeat the day|reliv|same day)\b/i,'In love, practice makes perfect.','Even if the calendar has to cooperate.'],
+      [/\b(cafe|café|bakery|coffee shop|bookstore|small business|inn|shop)\b/i,'Small businesses are also dating agencies.','The business plan did not mention catching feelings.'],
+      [/\b(festival|regatta|pageant|competition|contest|fair|parade)\b/i,'Nothing says romance like a community event.','The committee may be doing more than it realizes.'],
+      [/\b(ex|second chance|reunion|reconnect|old flame|high school sweetheart)\b/i,'The past is never really past in the Romantiverse.','Especially when the hometown has other plans.'],
+      [/\b(hometown|small town|home town|return home|small-town)\b/i,'A trip home is rarely just a trip home.','The Romantiverse has a very different itinerary.'],
+      [/\b(career|executive|promotion|corporate|business deal|workaholic)\b/i,'Career plans are subject to romantic revisions.','Please consult your heart before updating your calendar.'],
+      [/\b(misunderstand|miscommunication|overheard|secret identity|mistaken identity)\b/i,'Communication is apparently an optional life skill.','A conversation would ruin a perfectly good third act.'],
+      [/\b(fake dating|pretend|fake boyfriend|fake fiance|fake fiancé)\b/i,'Pretend dating is a dangerous business.','The terms and conditions never cover real feelings.'],
+      [/\b(christmas|holiday|mistletoe|santa)\b/i,'Christmas is not a season. It is a plot device.','The decorations are merely supporting evidence.'],
+      [/\b(wedding|bride|groom|engagement)\b/i,'Wedding plans are subject to change.','The Romantiverse reserves the right to rearrange the guest list.'],
+      [/\b(rival|competitor|enemies|competing)\b/i,'Romantic tension is a competitive advantage.','Apparently the real prize is feelings.'],
+      [/\b(chef|cooking|baking|baker|food|restaurant)\b/i,'The way to the heart is suspiciously food-related.','The recipe never specifies how many feelings to add.']
+    ];
+    const options=candidates.filter(([re])=>re.test(context)).map(([,title,line])=>({title,line}));
+    const questions=[
+      {title:'How early did you call the happily ever after?',line:'No spoilers. Just a number of minutes.'},
+      {title:'What belongs on this movie’s Bingo card?',line:'Give us the one trope you would never leave off.'},
+      {title:'How much cheese would you give this movie?',line:'We are accepting nominations for the Romantiverse cheese grater.'}
+    ];
+    return [...options,...questions].slice(0,3);
+  }
+  function movieIdeaButtons(movie,selected){
+    return ideasForMovie(movie).map((idea,i)=>'<button type="button" class="'+(Number(selected)===i?'primary':'secondary')+'" aria-pressed="'+(Number(selected)===i)+'" style="width:100%;text-align:left;white-space:normal;min-height:48px" onclick="clMarketing.memeIdea('+i+')"><strong>Suggestion '+(i+1)+'</strong><br>'+esc(idea.title)+'</button>').join('');
+  }
+
   let memeDraft = null;
   const memeKey = () => 'cheeseLouise:meme:v1:' + workspace.id;
   function memeData() {
@@ -65,14 +137,18 @@
   }
   function memePanel() {
     const d=memeData();
+    const movie=movieForMeme(d.movieId);
     requestAnimationFrame(drawMeme);
     return '<section class="section card card-pad" id="hq-meme-maker" aria-labelledby="hq-meme-title">'+
-      '<h2 id="hq-meme-title">Create a Meme</h2><p>Choose a ready-to-post rule. No editing required.</p>'+
+      '<h2 id="hq-meme-title">Create a Meme</h2><p>Choose a movie or a general Romantiverse rule. Pick a finished post and share it.</p>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;align-items:start">'+
       '<div><canvas id="hq-meme-canvas" width="1080" height="1350" aria-label="Live text meme preview" style="display:block;width:100%;height:auto;max-width:420px;margin:auto;border-radius:8px"></canvas></div>'+
       '<div style="display:grid;gap:10px">'+
+      '<label for="hq-meme-movie">Movie</label><select id="hq-meme-movie" onchange="clMarketing.memeMovie(this.value)"><option value="">General Romantiverse rules</option>'+
+      memeMovies().map(m=>'<option value="'+esc(m.id)+'" '+(String(d.movieId||'')===String(m.id)?'selected':'')+'>'+esc(m.title)+(m.year?' ('+esc(m.year)+')':'')+'</option>').join('')+'</select>'+
+      (movie?'<label>Choose one of three suggestions</label><div id="hq-meme-ideas" style="display:grid;gap:8px">'+movieIdeaButtons(movie,d.ideaIndex)+'</div>':
       '<label for="hq-meme-preset">Choose a post</label><select id="hq-meme-preset" onchange="clMarketing.memePreset(this.value)">'+
-      [['8','Rule 8 — Small businesses'],['10','Rule 10 — Community festivals'],['14','Rule 14 — Misunderstandings'],['0','Write my own']].map(([k,v])=>'<option value="'+k+'" '+(d.preset===k?'selected':'')+'>'+v+'</option>').join('')+'</select>'+
+      [['8','Rule 8 — Small businesses'],['10','Rule 10 — Community festivals'],['14','Rule 14 — Misunderstandings'],['0','Write my own']].map(([k,v])=>'<option value="'+k+'" '+(d.preset===k?'selected':'')+'>'+v+'</option>').join('')+'</select>')+
       '<button class="primary" type="button" style="min-height:48px" onclick="clMarketing.shareMeme()">Share Meme / Save Image</button>'+
       '<button class="secondary" type="button" style="min-height:44px" onclick="clMarketing.copyMemeCaption()">Copy Post Caption</button>'+
       '<details><summary>Customize wording (optional)</summary><div style="display:grid;gap:8px;margin-top:10px">'+
@@ -114,7 +190,11 @@
     rect(100,100,64,7,gold);
     label('THE RULES OF THE',100,158,'bold 29px Arial, sans-serif',gold);
     label('ROMANTIVERSE',100,200,'bold 29px Arial, sans-serif',gold);
-    label(d.number?'RULE '+String(d.number).padStart(2,'0'):'A NEW RULE',100,307,'bold 39px Arial, sans-serif',gold);
+    const film=movieForMeme(d.movieId);
+    if(film){
+      label('INSPIRED BY',100,253,'bold 22px Arial, sans-serif',gold);
+      write(fit(film.title,880,74,35,n=>'bold '+n+'px Arial, sans-serif',1.12),272,gold);
+    } else label(d.number?'RULE '+String(d.number).padStart(2,'0'):'A NEW RULE',100,307,'bold 39px Arial, sans-serif',gold);
     const gap=punch.lines.length?62:0;
     const total=main.height+gap+punch.height;
     const top=360+Math.max(0,(775-total)/2);
@@ -126,7 +206,7 @@
   }
   function memeStatus(message){const el=document.getElementById('hq-meme-status');if(el)el.textContent=message;}
   function persistMeme(){try{localStorage.setItem(memeKey(),JSON.stringify(memeData()));memeStatus('Draft saved in this browser.');}catch{memeStatus('Draft is available for this session only.');}}
-  function memeCaption(){const d=memeData();return (d.number?'Rule '+d.number+': ':'')+d.title+'\n\n'+d.line+'\n\nWhat rules would you add to the Romantiverse?\nhttps://cheeselouisepod.com\n#CheeseLouise #Romantiverse';}
+  function memeCaption(){const d=memeData();return (d.movieId&&movieForMeme(d.movieId)?'Inspired by '+movieForMeme(d.movieId).title+'\n\n':(d.number?'Rule '+d.number+': ':''))+d.title+'\n\n'+d.line+'\n\nWhat rules would you add to the Romantiverse?\nhttps://cheeselouisepod.com\n#CheeseLouise #Romantiverse';}
   function memeImage(){const c=document.getElementById('hq-meme-canvas');if(!c)throw Error('Preview unavailable');drawMeme();const data=c.toDataURL('image/png').split(',')[1];const bytes=Uint8Array.from(atob(data),v=>v.charCodeAt(0));return new File([bytes],'romantiverse-rule-'+(memeData().number||'custom')+'.png',{type:'image/png'});}
 
   function page() {
@@ -172,6 +252,21 @@
 
   window.clMarketing = {
     page,
+    memeMovie(id) {
+      const movie=movieForMeme(id);
+      if(!movie){const [title,line,art]=memePresets[8];memeDraft={preset:'8',number:'8',title,line,art};}
+      else {const idea=ideasForMovie(movie)[0];memeDraft={preset:'0',number:'',art:'cafe',movieId:String(movie.id),ideaIndex:0,...idea};}
+      persistMeme();render();document.getElementById('hq-meme-movie')?.focus();
+    },
+    memeIdea(index) {
+      const movie=movieForMeme(memeData().movieId),idea=ideasForMovie(movie)[index];
+      if(!idea)return;
+      Object.assign(memeData(),idea,{ideaIndex:index});
+      document.getElementById('hq-meme-title-text').value=idea.title;
+      document.getElementById('hq-meme-line').value=idea.line;
+      const host=document.getElementById('hq-meme-ideas');if(host)host.innerHTML=movieIdeaButtons(movie,index);
+      drawMeme();persistMeme();
+    },
     memePreset(preset) {
       if(!Object.hasOwn(memePresets,preset))return;
       const [title,line,art]=memePresets[preset];
