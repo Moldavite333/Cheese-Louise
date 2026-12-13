@@ -296,11 +296,161 @@
   function memeCaption(){const d=memeData();return (d.number?'Rule '+d.number+': ':'')+d.title+'\n\n'+d.line+(d.movieId&&movieForMeme(d.movieId)?'\n\nInspired by '+movieForMeme(d.movieId).title:'')+'\n\nWhat rules would you add to the Romantiverse?\nhttps://cheeselouisepod.com\n#CheeseLouise #Romantiverse';}
   function memeImage(){const c=document.getElementById('hq-meme-canvas');if(!c)throw Error('Preview unavailable');drawMeme();const data=c.toDataURL('image/png').split(',')[1];const bytes=Uint8Array.from(atob(data),v=>v.charCodeAt(0));return new File([bytes],'romantiverse-rule-'+(memeData().number||'custom')+'.png',{type:'image/png'});}
 
+
+  // Bingo-first weekly marketing kit. Independent of the existing release drafts.
+  const kitTasks = ['Share the movie-specific Bingo post','Publish a short Bingo or trope Reel','Share the Cheesy Concoction','Post a Rules of the Romantiverse meme','Share a weekend Bingo reminder','Review results in Metricool'];
+  let kitMovieId='', kitRevision=0, kitImageReady=false;
+  const kitMemory=new Map();
+  const kitSlug=v=>String(v||'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'');
+  function kitMovies(){
+    const movies=memeMovies(), episodes=state.episodes||[];
+    const ids=new Set(episodes.map(e=>String(e.movie_id)));
+    return [...movies].sort((a,b)=>Number(ids.has(String(b.id)))-Number(ids.has(String(a.id)))||String(a.title).localeCompare(String(b.title)));
+  }
+  function kitMovie(){
+    const movies=kitMovies(), episodes=state.episodes||[];
+    const upcoming=episodes.filter(e=>e.movie_id&&e.release_date&&String(e.release_date).slice(0,10)>=new Date().toISOString().slice(0,10)&&!/^(cancelled|canceled|retired)$/i.test(e.status||'')).sort((a,b)=>String(a.release_date).localeCompare(String(b.release_date)));
+    let remembered='';try{remembered=localStorage.getItem('clMarketingKit:movie:'+workspace.id)||'';}catch{}
+    const movie=movies.find(m=>String(m.id)===(kitMovieId||remembered))||movies.find(m=>String(m.id)===String(upcoming[0]?.movie_id))||movies[0];
+    if(movie)kitMovieId=String(movie.id);
+    return movie;
+  }
+  function kitKey(movie){return 'clMarketingKit:v1:'+workspace.id+':'+movie.id;}
+  function kitRead(movie){
+    const key=kitKey(movie);if(kitMemory.has(key))return kitMemory.get(key);
+    let data={};try{data=JSON.parse(localStorage.getItem(key))||{};}catch{}
+    kitMemory.set(key,data);return data;
+  }
+  function kitSave(movie,data){
+    kitMemory.set(kitKey(movie),data);
+    try{localStorage.setItem(kitKey(movie),JSON.stringify(data));kitStatus('Saved in this browser.');}catch{kitStatus('Saved for this session only.');}
+  }
+  function kitStatus(message){const el=document.getElementById('cl-kit-status');if(el)el.textContent=message;}
+  function kitContext(movie){
+    const e=(state.episodes||[]).find(x=>String(x.movie_id)===String(movie.id))||{};
+    const url=new URL('https://bingo.cheeselouisepod.com/');
+    url.searchParams.set('play',kitSlug(movie.title));
+    const year=Number(movie.year||movie.release_year);
+    if(Number.isInteger(year)&&year>=1900&&year<=2200)url.searchParams.set('year',String(year));
+    url.searchParams.set('utm_source','social');url.searchParams.set('utm_campaign',kitSlug(movie.title));
+    const stored=kitRead(movie);
+    return {drink:stored.drink??e.cocktail??'',link:stored.link??url.href,episode:stored.episode??'https://cheeselouisepod.com/#episodes'};
+  }
+  function kitTraits(movie){
+    const all=state.traits||[], watch=window.clWatchDrafts?.get(movie.id)||{};
+    const ids=new Set([...(movie.selectedTraitIds||[]),...(watch.traitIds||[])].map(String));
+    return all.filter(t=>ids.has(String(t.id))&&t.name);
+  }
+  function kitBoard(movie){
+    // Saved HQ boards have no movie_id; use only exact named matches or explicit selection.
+    const data=kitRead(movie), cards=(state.bingoCards||[]).filter(c=>Array.isArray(c.squares)&&c.squares.length===25&&c.squares.every((id,i)=>i===12||Boolean(id)));
+    const match=data.cardId==='preview'?null:cards.find(c=>String(c.id)===String(data.cardId))||cards.find(c=>kitSlug(c.name)===kitSlug(movie.title));
+    if(match){
+      const traits=new Map((state.traits||[]).map(t=>[String(t.id),t]));
+      const squares=match.squares.map((id,i)=>i===12?null:traits.get(String(id)));
+      if(squares.every((t,i)=>i===12||t?.name))return {full:true,squares};
+    }
+    return {full:false,squares:kitTraits(movie).slice(0,3)};
+  }
+  function kitDrafts(movie){
+    const ctx=kitContext(movie), data=kitRead(movie), title=movie.title, tag='#'+title.normalize('NFKD').replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]/gu,'');
+    const tags=tag+' #RomantiverseBingo #RomanceMovies #CheeseLouise';
+    const trait=kitTraits(movie)[0]?.name;
+    const hook=trait?'Will "'+trait+'" get you a Bingo in '+title+'?':'Think you can get a Bingo before the final kiss in '+title+'?';
+    const common='\n\nWatch it. Play it. Laugh with us.\n\n'+tags;
+    return {
+      bingo:'Watching '+title+'? Make a game of it!\n\nSpot the familiar romance-movie tropes, tap the illustrated squares, and see who gets Bingo first. Free to play — no downloads or account required.\n\nPlay the movie card: '+ctx.link+common,
+      instagram:'Watching '+title+'? Make a game of it!\n\nSpot the tropes, tap the squares, and see who gets Bingo first. Free to play — no downloads or account required.\n\nFind Romantiverse Bingo via the link in our bio.'+common,
+      reel:'0–2 sec: '+hook+'\n2–7 sec: Screen-record the actual '+title+' card; tap a square and let its sound play.\n7–12 sec: Show a second square or a genuine Bingo celebration.\n12–15 sec: On-screen text: FREE ROMANTIVERSE BINGO · Play tonight. Link in bio.\n\nCaption: '+hook+' Play free at '+ctx.link+'\n'+tags,
+      followup:'Watching '+title+' this weekend? Which Bingo square do you think will hit first?\n\nMake your movie night a little cheesier: '+ctx.link+common,
+      cocktail:ctx.drink?'This week’s Cheesy Concoction: '+ctx.drink+' — inspired by '+title+'.\n\nFind the recipe at https://cheeselouisepod.com/ and play along with Romantiverse Bingo.\n\n'+tags:'Add the cocktail name in Optional details to generate this caption.',
+      podcast:'We watched '+title+', played Romantiverse Bingo'+(ctx.drink?', and mixed up a '+ctx.drink:'')+'. Now Nick and Jenny have a few things to discuss.\n\nListen to Cheese Louise: '+ctx.episode+'\n\n'+tags
+    };
+  }
+  const kitLabels={bingo:'Bingo post · Facebook',instagram:'Bingo post · Instagram',reel:'15-second Reel plan',followup:'Weekend Bingo reminder',cocktail:'Cocktail caption',podcast:'Podcast follow-up'};
+  function kitPanel(){
+    const m=kitMovie();
+    if(!m)return '<section class="section card card-pad"><h2>Weekly Marketing Kit</h2><p>Add a movie to HQ to start.</p></section>';
+    const d=kitRead(m), ctx=kitContext(m), drafts=kitDrafts(m), type=Object.hasOwn(kitLabels,d.type)?d.type:'bingo';
+    const cards=(state.bingoCards||[]).filter(c=>Array.isArray(c.squares)&&c.squares.length===25&&c.squares.every((id,i)=>i===12||Boolean(id)));
+    requestAnimationFrame(()=>drawKit());
+    return '<section class="section card card-pad" id="cl-weekly-kit"><h2>Weekly Marketing Kit</h2><p>One movie. Ready-to-share posts. Bingo first.</p>'+
+      '<label for="cl-kit-movie">Choose movie</label><select id="cl-kit-movie" style="width:100%;min-height:48px" onchange="clMarketing.kitSelect(this.value)">'+kitMovies().map(x=>'<option value="'+esc(x.id)+'" '+(String(x.id)===String(m.id)?'selected':'')+'>'+esc(x.title)+(x.year?' ('+esc(x.year)+')':'')+'</option>').join('')+'</select>'+
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:16px;align-items:start">'+
+      '<div><canvas id="cl-kit-canvas" width="1080" height="1350" aria-label="Movie-specific Bingo promotion preview" style="width:100%;height:auto;max-width:420px;display:block;margin:auto;border-radius:8px"></canvas>'+
+      '<p id="cl-kit-art-note" class="subtle">Preparing graphic…</p><button class="primary" type="button" style="width:100%;min-height:48px" onclick="clMarketing.kitShare()">Share / Save Bingo Graphic</button>'+
+      '<details style="margin-top:8px"><summary>Use a saved Bingo card (optional)</summary><select aria-label="Saved Bingo card" style="width:100%" onchange="clMarketing.kitField(\'cardId\',this.value)"><option value="" '+(!d.cardId?'selected':'')+'>Auto-match movie by card name</option><option value="preview" '+(d.cardId==='preview'?'selected':'')+'>Movie promotion only</option>'+cards.map(c=>'<option value="'+esc(c.id)+'" '+(String(d.cardId)===String(c.id)?'selected':'')+'>'+esc(c.name||'Saved card')+'</option>').join('')+'</select></details></div>'+
+      '<div style="display:grid;gap:10px"><label for="cl-kit-type">Choose what to post</label><select id="cl-kit-type" style="min-height:48px" onchange="clMarketing.kitField(\'type\',this.value)">'+Object.entries(kitLabels).map(([key,label])=>'<option value="'+key+'" '+(key===type?'selected':'')+'>'+label+'</option>').join('')+'</select>'+
+      '<textarea id="cl-kit-copy" rows="11" aria-label="Editable post caption" oninput="clMarketing.kitEdit(this.value)" style="width:100%;resize:vertical">'+esc(d.drafts?.[type]??drafts[type])+'</textarea>'+
+      '<button class="primary" type="button" style="min-height:48px" onclick="clMarketing.kitCopy()">Copy Caption</button><button class="secondary" type="button" onclick="clMarketing.kitReset()">Regenerate this draft</button>'+
+      '<a class="secondary" href="'+esc(ctx.link)+'" target="_blank" rel="noopener" style="display:block;text-align:center;padding:12px">Test Movie Bingo Link</a>'+
+      '<button class="secondary" type="button" onclick="clMarketing.kitMeme()">Create Meme for This Movie</button>'+
+      '<a class="secondary" href="https://app.metricool.com/" target="_blank" rel="noopener" style="display:block;text-align:center;padding:12px">Open Metricool to Schedule</a>'+
+      '<details><summary>Optional details / links</summary><p class="subtle">Changes save here. Regenerate an edited draft to use updated details.</p>'+[['drink','Cocktail'],['link','Movie Bingo link'],['episode','Episode link']].map(([key,label])=>'<label style="display:block;margin-top:8px">'+label+'<input style="width:100%" value="'+esc(ctx[key])+'" onchange="clMarketing.kitField(\''+key+'\',this.value)"></label>').join('')+'</details>'+
+      '<p id="cl-kit-status" role="status" class="subtle">Ready. Drafts and checklist are saved in this browser.</p></div></div>'+
+      '<h3>Weekly checklist</h3><p class="subtle">Monday: Bingo · Tuesday: Reel · Wednesday: Cocktail · Thursday: Meme · Friday: Bingo reminder</p><div class="marketing-checklist">'+kitTasks.map((task,i)=>'<label><input type="checkbox" '+(d.checks?.[i]?'checked':'')+' onchange="clMarketing.kitCheck('+i+',this.checked)"> '+esc(task)+'</label>').join('')+'</div></section>';
+  }
+  function kitSafeLink(value,fallback){
+    try{const u=new URL(value);return u.protocol==='https:'?u.href:fallback;}catch{return fallback;}
+  }
+  async function drawKit(){
+    const canvas=document.getElementById('cl-kit-canvas'), m=kitMovie();if(!canvas||!m)return;
+    const rev=++kitRevision;kitImageReady=false;
+    const g=canvas.getContext('2d'), board=kitBoard(m), ink='#fff4db',gold='#e7bd75',green='#193f35';
+    const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
+    function center(t,x,y,size,color,bold=true){g.font=(bold?'bold ':'')+size+'px Arial,sans-serif';g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y);}
+    function fit(t,maxW,maxH,maxSize,serif=false){
+      const words=String(t||'').trim().split(/\s+/u);let result;
+      for(let size=maxSize;size>=12;size-=2){
+        const font='bold '+size+'px '+(serif?'Georgia,serif':'Arial,sans-serif');g.font=font;
+        if(words.some(w=>g.measureText(w).width>maxW))continue;
+        const lines=[];let line='';
+        for(const w of words){const next=line?line+' '+w:w;if(line&&g.measureText(next).width>maxW){lines.push(line);line=w;}else line=next;}
+        if(line)lines.push(line);if(lines.length*size*1.12<=maxH){result={lines,size,font};break;}
+      }
+      return result||{lines:[String(t).slice(0,35)+'…'],size:16,font:'bold 16px Arial'};
+    }
+    function block(t,x,y,w,h,max,serif,color){const b=fit(t,w,h,max,serif);g.font=b.font;g.textAlign='center';g.textBaseline='middle';g.fillStyle=color;b.lines.forEach((line,i)=>g.fillText(line,x,y+(i-(b.lines.length-1)/2)*b.size*1.12));}
+    rect(0,0,1080,1350,green);g.strokeStyle=gold;g.lineWidth=3;g.strokeRect(28,28,1024,1294);
+    center('CHEESE LOUISE PRESENTS',540,83,32,gold);
+    block('Romantiverse Bingo',540,154,950,100,74,true,ink);
+    center('TONIGHT’S MOVIE',540,227,28,gold);
+    block(m.title,540,315,940,130,65,true,ink);
+    const arts=await Promise.all(board.squares.map(async t=>{
+      if(!t)return null;
+      try{const uri=typeof traitArtUrl==='function'?traitArtUrl(t):'';if(uri&&typeof traitArtLoadImage==='function'){const img=await traitArtLoadImage(uri);if(img)return img;}
+        if(typeof traitArtDataUri==='function'&&typeof traitArtLoadImage==='function')return await traitArtLoadImage(traitArtDataUri(t.name,t.category,t.image_seed));}catch{}return null;
+    }));
+    if(rev!==kitRevision||canvas!==document.getElementById('cl-kit-canvas'))return;
+    if(board.full){
+      const cell=172,gap=8,left=94,top=397;
+      board.squares.forEach((t,i)=>{const x=left+(i%5)*(cell+gap),y=top+Math.floor(i/5)*126;rect(x,y,cell,118,'#f4ead1');
+        if(i===12){center('FREE',x+cell/2,y+42,29,green);center('SPACE',x+cell/2,y+79,26,green);return;}
+        if(arts[i])g.drawImage(arts[i],x+cell/2-31,y+4,62,62);
+        block(t.name,x+cell/2,y+90,cell-10,44,23,false,green);
+      });
+      center('Sample card • Your game may vary',540,1055,25,ink,false);
+    }else if(board.squares.length){
+      center('SPOT THE TROPES',540,434,33,gold);
+      const n=board.squares.length,w=Math.min(280,870/n),gap=18,left=(1080-(n*w+(n-1)*gap))/2;
+      board.squares.forEach((t,i)=>{const x=left+i*(w+gap);rect(x,494,w,340,'#f4ead1');if(arts[i])g.drawImage(arts[i],x+w/2-94,515,188,188);block(t.name,x+w/2,770,w-20,105,37,false,green);});
+      block('Think you can get a Bingo before the final kiss?',540,955,880,150,49,true,ink);
+    }else{
+      block('You know how it ends. Can you get a Bingo before it happens?',540,685,870,420,82,true,ink);
+    }
+    center('PLAY FREE • NO DOWNLOADS',540,1134,34,gold);
+    center('Watch it. Play it. Laugh with us.',540,1196,34,ink);
+    center('bingo.cheeselouisepod.com',540,1260,29,ink,false);
+    kitImageReady=true;
+    const note=document.getElementById('cl-kit-art-note');if(note)note.textContent=board.full?'Saved HQ card preview; public games may be randomized.':board.squares.length?'Movie-specific promotion using selected HQ trope artwork.':'Movie-specific text promotion; select a saved card to include its actual squares.';
+  }
+  function kitCurrentType(movie){const d=kitRead(movie);return Object.hasOwn(kitLabels,d.type)?d.type:'bingo';}
+
   function page() {
     const episodes = state.episodes;
     const heading = '<section class="section"><h1 class="page-title">Marketing</h1><p class="subtle">Promo copy and release checklist. Edits stay in this browser.</p></section>';
     if (!episodes.length) {
-      return heading + memePanel() + clWebsiteTraffic.panel() + '<section class="section card card-pad"><p>Add an episode to start preparing its release.</p><button class="primary" type="button" onclick="hqWorkspace.open(\'episodes\')">Open Episodes</button></section>';
+      return heading + kitPanel() + memePanel() + clWebsiteTraffic.panel() + '<section class="section card card-pad"><p>Add an episode to start preparing its release.</p><button class="primary" type="button" onclick="hqWorkspace.open(\'episodes\')">Open Episodes</button></section>';
     }
 
     const episode = episodes.find(item => item.id === selectedId) || episodes[0];
@@ -310,7 +460,7 @@
     const starter = starterCopy(episode, movie);
     const release = episode.release_date ? 'Release ' + fmtDate(episode.release_date) : 'Release date TBD';
     const done = tasks.filter(([key]) => saved.checks?.[key]).length;
-    return heading + memePanel() + clWebsiteTraffic.panel() + `
+    return heading + kitPanel() + memePanel() + clWebsiteTraffic.panel() + `
       <section class="section card card-pad marketing-context">
         <label for="marketing-episode">Episode</label>
         <select id="marketing-episode" onchange="clMarketing.select(this.value)">
@@ -339,6 +489,26 @@
 
   window.clMarketing = {
     page,
+    kitSelect(id){if(!movieForMeme(id))return;kitMovieId=String(id);try{localStorage.setItem('clMarketingKit:movie:'+workspace.id,kitMovieId);}catch{}render();document.getElementById('cl-kit-movie')?.focus();},
+    kitField(key,value){
+      const m=kitMovie();if(!m||!['type','drink','link','episode','cardId'].includes(key))return;
+      if(key==='type'&&!Object.hasOwn(kitLabels,value))return;
+      if(key==='link'||key==='episode'){const fallback=kitContext(m)[key];value=kitSafeLink(value,fallback);}
+      kitSave(m,{...kitRead(m),[key]:value});render();
+    },
+    kitEdit(value){const m=kitMovie();if(!m)return;const d=kitRead(m);kitSave(m,{...d,drafts:{...d.drafts,[kitCurrentType(m)]:value}});},
+    kitReset(){const m=kitMovie();if(!m)return;const d=kitRead(m),drafts={...d.drafts};delete drafts[kitCurrentType(m)];kitSave(m,{...d,drafts});render();},
+    kitCheck(i,value){const m=kitMovie();if(!m)return;const d=kitRead(m);kitSave(m,{...d,checks:{...d.checks,[i]:value}});},
+    kitMeme(){const m=kitMovie();if(!m)return;this.memeMovie(m.id);document.getElementById('hq-meme-maker')?.scrollIntoView({block:'start'});},
+    async kitCopy(){const field=document.getElementById('cl-kit-copy');if(!field)return;try{await navigator.clipboard.writeText(field.value);kitStatus('Caption copied.');}catch{field.focus();field.select();kitStatus('Caption selected. Use your device’s Copy command.');}},
+    async kitShare(){
+      const c=document.getElementById('cl-kit-canvas'),m=kitMovie();if(!c||!m||!kitImageReady){kitStatus('Graphic is still loading. Try again.');return;}
+      try{
+        const bytes=Uint8Array.from(atob(c.toDataURL('image/png').split(',')[1]),v=>v.charCodeAt(0)),file=new File([bytes],kitSlug(m.title)+'-bingo-promo.png',{type:'image/png'});
+        if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});kitStatus('Graphic shared.');return;}catch(e){if(e.name==='AbortError')return;}}
+        const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);kitStatus('Graphic download requested.');
+      }catch{kitStatus('Could not export graphic. Try movie promotion only or check artwork permissions.');}
+    },
     memeMovie(id) {
       const movie=movieForMeme(id);
       if(!movie){const [title,line,art]=memePresets[8];memeDraft={preset:'8',number:'8',title,line,art};}
