@@ -7,6 +7,23 @@ function clRecNorm(title){return String(title||'').toLowerCase().replace(/[’']
 function clRecStorageKey(){return 'cheeseLouise:recommendations:v3:'+(workspace?.id||'local');}
 function clRecHistory(){const key=clRecStorageKey();if(clRecMemoryHistory.has(key))return clRecMemoryHistory.get(key);try{const value=JSON.parse(localStorage.getItem(key)||'{}');return {ids:Array.isArray(value.ids)?value.ids:[],titles:Array.isArray(value.titles)?value.titles:[],batch:Number(value.batch)||0};}catch{return {ids:[],titles:[],batch:0};}}
 function clRecPreferences(){return clOurMovieTasteEngine.preferences(state.movies||[],state.episodes||[]);}
+// Automatic season is only a recommendation preference, never a catalog/search restriction.
+function clRecCurrentSeason(now=new Date()){
+ const month=now.getMonth()+1;
+ return month===12||month<=2?'Winter':month<=5?'Spring':month<=8?'Summer':'Fall';
+}
+function clRecAutoSeason(){return !movieFilters.holiday&&!movieFilters.season;}
+function clRecSeasonPriority(movie,now=new Date()){
+ const month=now.getMonth()+1,season=clSeasonOf(movie),holiday=clHolidayOf(movie);
+ if(month===12&&holiday==='Christmas')return 0;
+ if(month!==12&&holiday==='Christmas'&&month!==11)return 3;
+ if(season===clRecCurrentSeason(now))return 1;
+ return season?3:2;
+}
+function clRecSeasonVisible(movie,now=new Date()){
+ const release=clMovieTitleSearch.release(movie,now);
+ return !clRecAutoSeason()||release==='upcoming'||release==='today'||clRecSeasonPriority(movie,now)<3;
+}
 let clRecIncludeBroader=true,clRecProfileSignature='',clRecRefreshTimer=null;
 let clRecLastFetchAt=0;
 function clRecKnownIds(){return (state.movies||[]).map(m=>{
@@ -29,7 +46,21 @@ discoverCheeseMovies=async function(force=false){
    discoveryError='The catalog could not refresh. Showing the previous picks.';
    return;
   }
-  state.discoveryResults=data.results.filter(m=>m.source_type==='bingo_catalog'&&clRomantiverseFeedAllows(m));
+  let candidates=data.results;
+  // The unfiltered server page is capped; fetch a seasonal supplement if taste ranking crowds it out.
+  const now=new Date(),season=clRecCurrentSeason(now);
+  if(clRecAutoSeason()&&candidates.filter(m=>clRecSeasonPriority(m,now)<=1&&clMovieTitleSearch.release(m,now)==='released'&&clRomantiverseFeedAllows(m)).length<20){
+   try{
+    const {data:seasonal,error:seasonError}=await db.functions.invoke('recommend-romantiverse',{body:{...prefs,max_results:120,batch:0,include_broader:clRecIncludeBroader,exclude_ids:[],exclude_titles:[],filters:{holiday:null,season,studio:movieFilters.studio,yearMin:movieFilters.yearMin,yearMax:movieFilters.yearMax}}});
+    if(sequence!==clRecommendationSequence||workspace?.id!==workspaceId)return;
+    if(!seasonError&&!seasonal?.error&&Array.isArray(seasonal?.results)){
+     const seen=new Set(candidates.map(m=>String(m.tmdb_id)));
+     candidates=[...candidates,...seasonal.results.filter(m=>!seen.has(String(m.tmdb_id)))];
+    }
+   }catch{/* Keep the usable unfiltered response if the supplemental request fails. */}
+  }
+  if(sequence!==clRecommendationSequence||workspace?.id!==workspaceId)return;
+  state.discoveryResults=candidates.filter(m=>m.source_type==='bingo_catalog'&&clRomantiverseFeedAllows(m));
   clRecommendationMeta=data;clRecProfileSignature=profileSignature;discoveryLoaded=true;
   if(!data.catalog_stale)clRecLastFetchAt=Date.parse(data.catalog_checked_at)||Date.now();
   const next={ids:[...new Set([...history.ids,...state.discoveryResults.map(m=>Number(m.tmdb_id))])].slice(-2000),titles:[...new Set([...history.titles,...state.discoveryResults.map(m=>m.title)])].slice(-2000),batch:(history.batch+1)%10000};
@@ -61,12 +92,13 @@ discoveryPanel=function(){
  let rows=(state.discoveryResults||[]).filter(c=>{
   const saved=clRecSavedMovie(c);
   if(!clRomantiverseFeedAllows(c,saved)||clMovieTitleSearch.recorded(saved,state.episodes))return false;
-  return (saved||!discoveryHidden.has(Number(c.tmdb_id)))&&discoveryMatchesCurrentView(c);
+  return (saved||!discoveryHidden.has(Number(c.tmdb_id)))&&discoveryMatchesCurrentView(c)&&clRecSeasonVisible(clRecFeedIdentity(c,saved));
  });
  if(clTasteSort==='taste')rows=clTasteRank(rows);
  if(clTasteSort==='newest')rows=rows.slice().sort((a,b)=>String(b.premiere_date||'').localeCompare(String(a.premiere_date||'')));
  else if(clTasteSort==='relevance')rows=rows.slice().sort((a,b)=>Number(b.recommendation_score||0)-Number(a.recommendation_score||0));
  rows=rows.slice().sort((a,b)=>clRecYesCount(b)-clRecYesCount(a));
+ if(clRecAutoSeason())rows=rows.slice().sort((a,b)=>clRecSeasonPriority(clRecFeedIdentity(a,clRecSavedMovie(a)))-clRecSeasonPriority(clRecFeedIdentity(b,clRecSavedMovie(b))));
  const meta=clRecommendationMeta||{},matched=meta.matched_favorites||[],unmatched=meta.unmatched_favorites||[];
  const weekly=clRecWeeklyPick(rows,meta.weekly_editorial);
  const sections=clRecDiscoverySections(rows.filter(movie=>movie!==weekly));
@@ -75,6 +107,7 @@ discoveryPanel=function(){
   (discoveryError||meta.catalog_stale?'<p role="status" class="subtle">'+esc(discoveryError||'The live catalog did not respond. Showing the bundled catalog.')+'</p>':'')+
   (meta.partial?'<p class="subtle">Some movie sources did not respond. Showing the searches that completed.</p>':'')+
   (meta.history_warning?'<p class="subtle" role="status">'+esc(meta.history_warning)+'</p>':'')+
+  (clRecAutoSeason()?'<p class="subtle">Seasonal picks: '+(new Date().getMonth()===11?'Christmas &amp; winter':esc(clRecCurrentSeason()))+' · Other seasons are available using the Holiday or Season filters.</p>':'')+
   '<section class="cl-weekly-pick" aria-label="Pick of the Week"><h3>Pick of the Week</h3>'+
    (weekly?clRecFeedCard(weekly,false,true):'<p class="subtle">No eligible weekly pick in this view.</p>')+'</section>'+
   clRecShelf('coming-soon','Coming Soon',sections.soon,'No verified upcoming premieres in this view.',true)+
@@ -103,7 +136,11 @@ function clRecWeeklyPick(rows,editorial={},now=new Date()){
  const monday=new Date(now);
  monday.setUTCDate(monday.getUTCDate()-(monday.getUTCDay()+6)%7);
  const pick=editorial[monday.toISOString().slice(0,10)];
- const released=rows.filter(movie=>clMovieTitleSearch.release(clRecFeedIdentity(movie,clRecSavedMovie(movie)),now)==='released');
+ let released=rows.filter(movie=>clMovieTitleSearch.release(clRecFeedIdentity(movie,clRecSavedMovie(movie)),now)==='released'&&clRecSeasonVisible(clRecFeedIdentity(movie,clRecSavedMovie(movie)),now));
+ if(clRecAutoSeason()&&released.length){
+  const best=Math.min(...released.map(movie=>clRecSeasonPriority(clRecFeedIdentity(movie,clRecSavedMovie(movie)),now)));
+  released=released.filter(movie=>clRecSeasonPriority(clRecFeedIdentity(movie,clRecSavedMovie(movie)),now)===best);
+ }
  return (pick&&released.find(movie=>clMovieTitleSearch.normalize(movie.title)===clMovieTitleSearch.normalize(pick.title)&&
   clMovieTitleSearch.year(movie)===pick.year))||released.slice().sort((a,b)=>clRecYesCount(b)-clRecYesCount(a))[0]||null;
 }
