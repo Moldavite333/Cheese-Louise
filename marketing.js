@@ -52,7 +52,9 @@
   // Editorial benchmark: absurd situation + mandatory behavior + deadpan delivery.
   // Keep the rule understandable without the movie; attribution is separate.
   const approvedRule174 = {number:'174',title:"If your Christmas decoration comes to life, just date. Do not ask questions.",line:"Science can wait until after the kiss.",inspiredBy:"A Very Nutty Christmas"};
+  const rule175 = {number:'175',title:"If you wake up in an alternate reality, don't ask why. Just find the town's most eligible bachelors.",line:"Existential crises can wait until after Christmas.",inspiredBy:"A Christmas Movie Christmas"};
   const memePresets = {
+    175: [rule175.title,rule175.line,'cafe',rule175.inspiredBy],
     174: [approvedRule174.title,approvedRule174.line,'cafe',approvedRule174.inspiredBy],
     8: ['Small businesses do not require customers.', 'The sign says OPEN. The till says ON THE HOUSE.', 'cafe'],
     10: ['A community festival can resolve any crisis.', 'The bank said no. The gingerbread committee said yes.', 'fair'],
@@ -62,6 +64,12 @@
   const memeThemes = {cafe:['#391f30','#692e44','#a96260'],fair:['#203235','#375658','#65918a'],window:['#292344','#514666','#877092']};
 
   const movieMemeIdeas = {
+  "a christmas movie christmas": [
+    [rule175.title,rule175.line,rule175.number],
+    ["If you become trapped in a Christmas movie, do not attempt to escape until you have saved Christmas.","Getting home is a secondary objective."],
+    ["If two handsome men are interested in you, disregard all other emergencies.","Reality can wait."],
+    ["If Santa grants you a wish, never request clarification of the terms and conditions.","There is no customer service department at the North Pole."]
+  ],
   "a very nutty christmas": [
     [approvedRule174.title,approvedRule174.line,approvedRule174.number],
     ["If a stranger appears in your home at Christmas, offer him a job.","Background checks would interfere with the magic."],
@@ -160,7 +168,8 @@
   function movieForMeme(id){return memeMovies().find(m=>String(m.id)===String(id));}
   function ideasForMovie(movie){
     if(!movie)return [];
-    const known=movieMemeIdeas[normalizeMemeMovie(movie.title).replace(/ \d{4}$/,'')];
+    const movieKey=normalizeMemeMovie(movie.title).replace(/ \d{4}$/,'');
+    const known=movieMemeIdeas[movieKey]||movieMemeIdeas['a '+movieKey];
     if(known)return known.map(([title,line,number])=>({title,line,...(number?{number}: {})}));
     const watch=window.clWatchDrafts?.get(movie.id)||{};
     const ids=new Set([...(movie.selectedTraitIds||[]),...(watch.traitIds||[])]);
@@ -232,14 +241,14 @@
       '<div style="display:grid;gap:10px">'+
       '<label for="hq-meme-movie">Movie</label><select id="hq-meme-movie" onchange="clMarketing.memeMovie(this.value)"><option value="">General Romantiverse rules</option>'+
       memeMovies().map(m=>'<option value="'+esc(m.id)+'" '+(String(d.movieId||'')===String(m.id)?'selected':'')+'>'+esc(m.title)+(m.year?' ('+esc(m.year)+')':'')+'</option>').join('')+'</select>'+
-      (movie?'<label>Choose one of three laws of the Romantiverse</label><div id="hq-meme-ideas" style="display:grid;gap:8px">'+movieIdeaButtons(movie,d.ideaIndex)+'</div>':
+      (movie?'<label>Choose a law of the Romantiverse</label><div id="hq-meme-ideas" style="display:grid;gap:8px">'+movieIdeaButtons(movie,d.ideaIndex)+'</div>':
       '<label for="hq-meme-preset">Choose a post</label><select id="hq-meme-preset" onchange="clMarketing.memePreset(this.value)">'+
-      [['174','Rule 174 — Christmas decorations'],['8','Rule 8 — Small businesses'],['10','Rule 10 — Community festivals'],['14','Rule 14 — Misunderstandings'],['0','Write my own']].map(([k,v])=>'<option value="'+k+'" '+(d.preset===k?'selected':'')+'>'+v+'</option>').join('')+'</select>')+
+      [['175','Rule 175 — Alternate reality'],['174','Rule 174 — Christmas decorations'],['8','Rule 8 — Small businesses'],['10','Rule 10 — Community festivals'],['14','Rule 14 — Misunderstandings'],['0','Write my own']].map(([k,v])=>'<option value="'+k+'" '+(d.preset===k?'selected':'')+'>'+v+'</option>').join('')+'</select>')+
       '<button class="primary" type="button" style="min-height:48px" onclick="clMarketing.shareMeme()">Share Meme / Save Image</button>'+
       '<button class="secondary" type="button" style="min-height:44px" onclick="clMarketing.copyMemeCaption()">Copy Post Caption</button>'+
       '<details><summary>Customize wording (optional)</summary><div style="display:grid;gap:8px;margin-top:10px">'+
       '<label for="hq-meme-number">Rule number</label><input id="hq-meme-number" inputmode="numeric" maxlength="3" value="'+esc(d.number)+'">'+
-      '<label for="hq-meme-title-text">Headline</label><textarea id="hq-meme-title-text" maxlength="95" rows="2">'+esc(d.title)+'</textarea>'+
+      '<label for="hq-meme-title-text">Headline</label><textarea id="hq-meme-title-text" maxlength="120" rows="2">'+esc(d.title)+'</textarea>'+
       '<label for="hq-meme-line">Punchline</label><textarea id="hq-meme-line" maxlength="145" rows="3">'+esc(d.line)+'</textarea>'+
       '</div></details><p id="hq-meme-status" class="subtle" role="status">Ready to share. Optional edits stay in this browser.</p></div></div></section>';
   }
