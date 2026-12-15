@@ -60,90 +60,92 @@
   const movieMemeIdeas = {
   "adventures in love and birding": [
     [
-      "A shared hobby is a legally binding form of courtship.",
-      "Two people cannot enjoy the same obscure activity without falling in love."
+      "All first dates must be disguised as something other than a date.",
+      "Birdwatching counts. Dinner would be far too obvious."
     ],
     [
-      "Every romantic lead must have a skill the other one lacks.",
-      "Lessons are just dates with plausible deniability."
+      "A lesson from an attractive stranger must include unnecessary physical proximity.",
+      "Apparently binoculars require two operators."
     ],
     [
-      "Outdoor activities are never just outdoor activities.",
-      "The scenery is lovely. The real objective is romantic tension."
+      "A shared hobby eliminates the need for a sensible dating process.",
+      "Matching field guides are considered proof of compatibility."
     ]
   ],
   "pumpkin regatta romance": [
     [
-      "Community competitions are never really about winning.",
-      "The trophy is optional. Catching feelings is mandatory."
+      "Every small-town competition must be treated like a national championship.",
+      "Even when the competitors are sitting inside vegetables."
     ],
     [
-      "Local traditions must take priority over all sensible plans.",
-      "Participation is compulsory for anyone with an unresolved love life."
+      "No visiting professional may decline a ridiculous local tradition.",
+      "The town committee has jurisdiction over your calendar."
     ],
     [
-      "The more ridiculous the town event, the more seriously everyone takes it.",
-      "No one is allowed to ask why this is happening."
+      "A community event must solve at least one problem unrelated to the event.",
+      "The trophy committee is also the dating service."
     ]
   ],
   "the nights before christmas": [
     [
-      "The universe will interfere until the romantic leads learn their lesson.",
-      "Free will is available on a trial basis."
+      "Christmas magic must interfere until the correct couple falls in love.",
+      "The space-time continuum can wait."
     ],
     [
-      "Personal growth must be completed before the holidays are over.",
-      "The deadline is firm. The laws of time are negotiable."
+      "All major life decisions must be completed before Christmas morning.",
+      "Extensions are available only through supernatural intervention."
     ],
     [
-      "A happily ever after requires at least one major change of perspective.",
-      "The universe is prepared to repeat the lesson as necessary."
+      "A romantic lead may not escape a lesson by simply going home.",
+      "Even the calendar is in on it."
     ]
   ],
   "hot frosty": [
     [
-      "Medical professionals must accept the impossible immediately.",
-      "A medical degree is no match for Christmas magic."
+      "Medical professionals must accept Christmas magic without a second opinion.",
+      "A medical degree apparently comes with a holiday exemption."
     ],
     [
-      "A romantic lead may arrive with no identifiable source of income.",
-      "Financial stability is optional. Excellent cheekbones are not."
+      "A romantic lead is exempt from employment requirements if sufficiently handsome.",
+      "No job. No references. Excellent cheekbones."
     ],
     [
-      "The laws of physics are suspended when love is involved.",
-      "Science may resume after the credits."
+      "The laws of physics must yield to the laws of romance.",
+      "Science may file a complaint after the credits."
     ]
   ],
   "the nine lives of christmas": [
     [
-      "Pets are permitted to make major romantic decisions.",
-      "Their owners will be informed at the appropriate time."
+      "A pet may select its owner's spouse without prior consent.",
+      "The human will be notified once the decision is final."
     ],
     [
-      "A confirmed bachelor is merely a romantic lead in denial.",
-      "His objections have been noted and will be ignored."
+      "A sworn bachelor must be assigned a woman before Christmas.",
+      "His objection has been entered into the record and ignored."
     ],
     [
-      "An unexpected houseguest is a legitimate matchmaking strategy.",
-      "Personal space is a small price to pay for a happily ever after."
+      "An unexpected houseguest must be more attractive than inconvenient.",
+      "There is no separate application process."
     ]
   ],
   "christmas at the catnip cafe": [
     [
-      "An inheritance must come with an attractive complication.",
-      "A simple transfer of assets would not support a ninety-minute movie."
+      "No inherited business may be sold until its heir falls in love.",
+      "Probate apparently includes a mandatory courtship period."
     ],
     [
-      "Selling a small business is a morally questionable life choice.",
-      "The spreadsheet is wrong. The locals are right."
+      "Selling a failing small business is forbidden, regardless of the numbers.",
+      "The town accepts gingerbread in lieu of a business plan."
     ],
     [
-      "A successful career in the city is merely a temporary condition.",
-      "The cure is usually a small town and someone who refuses to sell."
+      "A successful city career must be abandoned in favor of a small-town business.",
+      "Retirement planning is not part of the happily ever after."
     ]
   ]
 };
+  const previousMovieMemeIdeas = {"adventures in love and birding":[["A shared hobby is a legally binding form of courtship.","Two people cannot enjoy the same obscure activity without falling in love."],["Every romantic lead must have a skill the other one lacks.","Lessons are just dates with plausible deniability."],["Outdoor activities are never just outdoor activities.","The scenery is lovely. The real objective is romantic tension."]],"pumpkin regatta romance":[["Community competitions are never really about winning.","The trophy is optional. Catching feelings is mandatory."],["Local traditions must take priority over all sensible plans.","Participation is compulsory for anyone with an unresolved love life."],["The more ridiculous the town event, the more seriously everyone takes it.","No one is allowed to ask why this is happening."]],"the nights before christmas":[["The universe will interfere until the romantic leads learn their lesson.","Free will is available on a trial basis."],["Personal growth must be completed before the holidays are over.","The deadline is firm. The laws of time are negotiable."],["A happily ever after requires at least one major change of perspective.","The universe is prepared to repeat the lesson as necessary."]],"hot frosty":[["Medical professionals must accept the impossible immediately.","A medical degree is no match for Christmas magic."],["A romantic lead may arrive with no identifiable source of income.","Financial stability is optional. Excellent cheekbones are not."],["The laws of physics are suspended when love is involved.","Science may resume after the credits."]],"the nine lives of christmas":[["Pets are permitted to make major romantic decisions.","Their owners will be informed at the appropriate time."],["A confirmed bachelor is merely a romantic lead in denial.","His objections have been noted and will be ignored."],["An unexpected houseguest is a legitimate matchmaking strategy.","Personal space is a small price to pay for a happily ever after."]],"christmas at the catnip cafe":[["An inheritance must come with an attractive complication.","A simple transfer of assets would not support a ninety-minute movie."],["Selling a small business is a morally questionable life choice.","The spreadsheet is wrong. The locals are right."],["A successful career in the city is merely a temporary condition.","The cure is usually a small town and someone who refuses to sell."]]};
   const legacyMovieMemeIdeas = [["Birdwatching is a perfectly reasonable dating strategy.","The field guide covers everything except catching feelings."],["The rarest bird is an emotionally available romantic lead.","Keep your binoculars handy."],["Love at first sight requires binoculars.","Some people swipe right. Some people check the life list."],["A pumpkin is a perfectly respectable mode of transportation.","In the Romantiverse, a vegetable can take you places."],["Romance is a competitive sport.","Apparently the equipment list includes a giant pumpkin."],["Never underestimate the romantic potential of produce.","Flowers are nice. A seaworthy pumpkin is commitment."],["Christmas can be repeated until morale improves.","Apparently the calendar is only a suggestion."],["If at first you do not find love, repeat the entire day.","A normal second date would have been too easy."],["The holidays are a time for second chances.","And third chances. And fourth chances."],["A snowman is boyfriend material.","The dating pool has officially reached freezing temperatures."],["A red scarf is a perfectly adequate origin story.","No further documentation required."],["Love conquers all. Except room temperature.","Some relationships really do need to keep their cool."],["The cat is in charge of your love life.","You were under the impression that you had a choice."],["Never underestimate a cat with an agenda.","Cupid has whiskers now."],["The best dating advice comes with nine lives.","And absolutely no respect for personal boundaries."],["Never sell a small business before Christmas.","Especially if your business partner is a handsome veterinarian."],["A cat café is a terrible place to make a purely financial decision.","The shareholders have paws."],["The shortest route to a dream condo may involve a detour through a cat café.","Apparently the real estate market has feelings."]];
+  const previousFallbackMemeIdeas = [["The pets are the real matchmakers.","Humans are simply supporting cast."],["The Romantiverse has flexible rules of physics.","The heart wants what the heart wants. Science can wait."],["In love, practice makes perfect.","Even if the calendar has to cooperate."],["Small businesses are also dating agencies.","The business plan did not mention catching feelings."],["Nothing says romance like a community event.","The committee may be doing more than it realizes."],["The past is never really past in the Romantiverse.","Especially when the hometown has other plans."],["A trip home is rarely just a trip home.","The Romantiverse has a very different itinerary."],["Career plans are subject to romantic revisions.","Please consult your heart before updating your calendar."],["Communication is apparently an optional life skill.","A conversation would ruin a perfectly good third act."],["Pretend dating is a dangerous business.","The terms and conditions never cover real feelings."],["Christmas is not a season. It is a plot device.","The decorations are merely supporting evidence."],["Wedding plans are subject to change.","The Romantiverse reserves the right to rearrange the guest list."],["Romantic tension is a competitive advantage.","Apparently the real prize is feelings."],["The way to the heart is suspiciously food-related.","The recipe never specifies how many feelings to add."],["The happily ever after is never allowed to be practical.","Logic is a supporting character, not the romantic lead."],["Romantic chemistry overrides all scheduling conflicts.","Apparently everyone has unlimited personal time."],["A ninety-minute romance must contain at least one unnecessary obstacle.","A perfectly reasonable conversation would end the movie too early."]];
   const normalizeMemeMovie = v => String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[^a-z0-9 ]/gi,' ').replace(/\s+/g,' ').trim().toLowerCase();
   function memeMovies(){return [...(state.movies||[])].filter(m=>m.id&&m.title).sort((a,b)=>String(a.title).localeCompare(String(b.title)));}
   function movieForMeme(id){return memeMovies().find(m=>String(m.id)===String(id));}
@@ -156,27 +158,36 @@
     const traits=(state.traits||[]).filter(t=>ids.has(t.id)).map(t=>t.name||'');
     const context=[movie.title,movie.summary,movie.notes,...(Array.isArray(movie.tags)?movie.tags:[]),...traits,watch.notes,watch.rules,...(Array.isArray(watch.outlineItems)?watch.outlineItems.map(x=>x.text):[])].filter(Boolean).join(' ').toLowerCase();
     const candidates=[
-      [/\b(cat|cats|kitten|pet|dog|veterinarian)\b/i,'The pets are the real matchmakers.','Humans are simply supporting cast.'],
-      [/\b(snowman|magic|magical|miracle|wish)\b/i,'The Romantiverse has flexible rules of physics.','The heart wants what the heart wants. Science can wait.'],
-      [/\b(time loop|repeat the day|reliv|same day)\b/i,'In love, practice makes perfect.','Even if the calendar has to cooperate.'],
-      [/\b(cafe|café|bakery|coffee shop|bookstore|small business|inn|shop)\b/i,'Small businesses are also dating agencies.','The business plan did not mention catching feelings.'],
-      [/\b(festival|regatta|pageant|competition|contest|fair|parade)\b/i,'Nothing says romance like a community event.','The committee may be doing more than it realizes.'],
-      [/\b(ex|second chance|reunion|reconnect|old flame|high school sweetheart)\b/i,'The past is never really past in the Romantiverse.','Especially when the hometown has other plans.'],
-      [/\b(hometown|small town|home town|return home|small-town)\b/i,'A trip home is rarely just a trip home.','The Romantiverse has a very different itinerary.'],
-      [/\b(career|executive|promotion|corporate|business deal|workaholic)\b/i,'Career plans are subject to romantic revisions.','Please consult your heart before updating your calendar.'],
-      [/\b(misunderstand|miscommunication|overheard|secret identity|mistaken identity)\b/i,'Communication is apparently an optional life skill.','A conversation would ruin a perfectly good third act.'],
-      [/\b(fake dating|pretend|fake boyfriend|fake fiance|fake fiancé)\b/i,'Pretend dating is a dangerous business.','The terms and conditions never cover real feelings.'],
-      [/\b(christmas|holiday|mistletoe|santa)\b/i,'Christmas is not a season. It is a plot device.','The decorations are merely supporting evidence.'],
-      [/\b(wedding|bride|groom|engagement)\b/i,'Wedding plans are subject to change.','The Romantiverse reserves the right to rearrange the guest list.'],
-      [/\b(rival|competitor|enemies|competing)\b/i,'Romantic tension is a competitive advantage.','Apparently the real prize is feelings.'],
-      [/\b(chef|cooking|baking|baker|food|restaurant)\b/i,'The way to the heart is suspiciously food-related.','The recipe never specifies how many feelings to add.']
+      [/\b(cat|cats|kitten|pet|dog|veterinarian)\b/i,"Every stray animal must be assigned a second job as a matchmaker.","Its human's consent is not required."],
+      [/\b(snowman|magic|magical|miracle|wish)\b/i,"The laws of physics must yield to the laws of romance.","Science may file a complaint after the credits."],
+      [/\b(time loop|repeat the day|reliv|same day)\b/i,"The calendar must repeat until the romantic leads get it right.","The universe does not offer refunds."],
+      [/\b(cafe|café|bakery|coffee shop|bookstore|small business|inn|shop)\b/i,"Small businesses may remain open indefinitely without paying customers.","The sign says OPEN. The till says ON THE HOUSE."],
+      [/\b(festival|regatta|pageant|competition|contest|fair|parade)\b/i,"Every community festival must save something other than the festival.","The bank said no. The gingerbread committee said yes."],
+      [/\b(ex|second chance|reunion|reconnect|old flame|high school sweetheart)\b/i,"A hometown ex must still be single, attractive and conveniently available.","Nobody is permitted to move on until the movie begins."],
+      [/\b(hometown|small town|home town|return home|small-town)\b/i,"A brief trip home must result in a permanent change of address.","Return tickets are a waste of money."],
+      [/\b(career|executive|promotion|corporate|business deal|workaholic)\b/i,"No city executive may finish a vacation without reconsidering their entire career.","A promotion cannot compete with a man in flannel."],
+      [/\b(misunderstand|miscommunication|overheard|secret identity|mistaken identity)\b/i,"A misunderstanding may not be resolved while there are twenty minutes left.","One text could fix this. That is strictly forbidden."],
+      [/\b(fake dating|pretend|fake boyfriend|fake fiance|fake fiancé)\b/i,"A fake relationship must become legally binding in the emotional sense.","The contract never covers actual feelings."],
+      [/\b(christmas|holiday|mistletoe|santa)\b/i,"All romantic deadlines must fall on Christmas Eve.","Apparently nothing important can happen on December 26."],
+      [/\b(wedding|bride|groom|engagement)\b/i,"A wedding may not proceed if a more suitable romantic lead is available.","The deposits are somebody else's problem."],
+      [/\b(rival|competitor|enemies|competing)\b/i,"Two attractive rivals must fall in love before either is allowed to win.","The trophy is merely an administrative detail."],
+      [/\b(chef|cooking|baking|baker|food|restaurant)\b/i,"A baking lesson must be conducted at unnecessarily close range.","The recipe calls for two cups of flour and zero personal space."]
     ];
     const options=candidates.filter(([re])=>re.test(context)).map(([,title,line])=>({title,line}));
     const generalRules=[
-      {title:'The happily ever after is never allowed to be practical.',line:'Logic is a supporting character, not the romantic lead.'},
-      {title:'Romantic chemistry overrides all scheduling conflicts.',line:'Apparently everyone has unlimited personal time.'},
-      {title:'A ninety-minute romance must contain at least one unnecessary obstacle.',line:'A perfectly reasonable conversation would end the movie too early.'}
-    ];
+  {
+    "title": "No romantic lead may leave town without one last public declaration.",
+    "line": "Private conversations are not accepted as proof of love."
+  },
+  {
+    "title": "All romantic leads must have unlimited time off work.",
+    "line": "Nobody has ever had to clock in during a montage."
+  },
+  {
+    "title": "A simple misunderstanding must consume the entire third act.",
+    "line": "One text could fix this. There are still twenty minutes left."
+  }
+];
     return [...options,...generalRules].slice(0,3);
   }
   function movieIdeaButtons(movie,selected){
@@ -188,14 +199,14 @@
   function memeData() {
     if (memeDraft) return memeDraft;
     try { const d=JSON.parse(localStorage.getItem(memeKey())); if(d && Object.hasOwn(memePresets,d.preset) && Object.hasOwn(memeThemes,d.art)) {
-      if(d.movieId && !d.ruleStyleVersion){
+      if(d.movieId && Number(d.ruleStyleVersion||0)<3){
         const film=movieForMeme(d.movieId);
         const legacyQuestions=['How early did you call the happily ever after?','What belongs on this movie’s Bingo card?','How much cheese would you give this movie?'];
-        if(film && (legacyMovieMemeIdeas.some(([title,line])=>d.title===title&&d.line===line)||legacyQuestions.includes(d.title))){
+        if(film && ([...legacyMovieMemeIdeas,...(previousMovieMemeIdeas[normalizeMemeMovie(film.title).replace(/ \d{4}$/,'')]||[]),...previousFallbackMemeIdeas].some(([title,line])=>d.title===title&&d.line===line)||legacyQuestions.includes(d.title))){
           const idea=ideasForMovie(film)[Number(d.ideaIndex)||0];
           if(idea)Object.assign(d,idea);
         }
-        d.ruleStyleVersion=2;
+        d.ruleStyleVersion=3;
       }
       return memeDraft=d;
     } } catch {}
@@ -206,13 +217,13 @@
     const movie=movieForMeme(d.movieId);
     requestAnimationFrame(drawMeme);
     return '<section class="section card card-pad" id="hq-meme-maker" aria-labelledby="hq-meme-title">'+
-      '<h2 id="hq-meme-title">Create a Meme</h2><p>Choose a movie or a general Romantiverse rule. Pick a finished post and share it.</p>'+
+      '<h2 id="hq-meme-title">Create a Meme</h2><p>Choose a movie to inspire a universal, absurd law of romantic movies, not a plot summary. Pick a finished post and share it.</p>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;align-items:start">'+
       '<div><canvas id="hq-meme-canvas" width="1080" height="1350" aria-label="Live text meme preview" style="display:block;width:100%;height:auto;max-width:420px;margin:auto;border-radius:8px"></canvas></div>'+
       '<div style="display:grid;gap:10px">'+
       '<label for="hq-meme-movie">Movie</label><select id="hq-meme-movie" onchange="clMarketing.memeMovie(this.value)"><option value="">General Romantiverse rules</option>'+
       memeMovies().map(m=>'<option value="'+esc(m.id)+'" '+(String(d.movieId||'')===String(m.id)?'selected':'')+'>'+esc(m.title)+(m.year?' ('+esc(m.year)+')':'')+'</option>').join('')+'</select>'+
-      (movie?'<label>Choose one of three Romantiverse rules</label><div id="hq-meme-ideas" style="display:grid;gap:8px">'+movieIdeaButtons(movie,d.ideaIndex)+'</div>':
+      (movie?'<label>Choose one of three laws of the Romantiverse</label><div id="hq-meme-ideas" style="display:grid;gap:8px">'+movieIdeaButtons(movie,d.ideaIndex)+'</div>':
       '<label for="hq-meme-preset">Choose a post</label><select id="hq-meme-preset" onchange="clMarketing.memePreset(this.value)">'+
       [['8','Rule 8 — Small businesses'],['10','Rule 10 — Community festivals'],['14','Rule 14 — Misunderstandings'],['0','Write my own']].map(([k,v])=>'<option value="'+k+'" '+(d.preset===k?'selected':'')+'>'+v+'</option>').join('')+'</select>')+
       '<button class="primary" type="button" style="min-height:48px" onclick="clMarketing.shareMeme()">Share Meme / Save Image</button>'+
@@ -512,13 +523,13 @@
     memeMovie(id) {
       const movie=movieForMeme(id);
       if(!movie){const [title,line,art]=memePresets[8];memeDraft={preset:'8',number:'8',title,line,art};}
-      else {const idea=ideasForMovie(movie)[0];memeDraft={preset:'0',number:'',art:'cafe',movieId:String(movie.id),ideaIndex:0,ruleStyleVersion:2,...idea};}
+      else {const idea=ideasForMovie(movie)[0];memeDraft={preset:'0',number:'',art:'cafe',movieId:String(movie.id),ideaIndex:0,ruleStyleVersion:3,...idea};}
       persistMeme();render();document.getElementById('hq-meme-movie')?.focus();
     },
     memeIdea(index) {
       const movie=movieForMeme(memeData().movieId),idea=ideasForMovie(movie)[index];
       if(!idea)return;
-      Object.assign(memeData(),idea,{ideaIndex:index,ruleStyleVersion:2});
+      Object.assign(memeData(),idea,{ideaIndex:index,ruleStyleVersion:3});
       document.getElementById('hq-meme-title-text').value=idea.title;
       document.getElementById('hq-meme-line').value=idea.line;
       const host=document.getElementById('hq-meme-ideas');if(host)host.innerHTML=movieIdeaButtons(movie,index);
