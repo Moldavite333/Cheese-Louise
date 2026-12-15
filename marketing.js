@@ -49,7 +49,11 @@
   }
 
 
+  // Editorial benchmark: absurd situation + mandatory behavior + deadpan delivery.
+  // Keep the rule understandable without the movie; attribution is separate.
+  const approvedRule174 = {number:'174',title:"If your Christmas decoration comes to life, just date. Do not ask questions.",line:"Science can wait until after the kiss.",inspiredBy:"A Very Nutty Christmas"};
   const memePresets = {
+    174: [approvedRule174.title,approvedRule174.line,'cafe',approvedRule174.inspiredBy],
     8: ['Small businesses do not require customers.', 'The sign says OPEN. The till says ON THE HOUSE.', 'cafe'],
     10: ['A community festival can resolve any crisis.', 'The bank said no. The gingerbread committee said yes.', 'fair'],
     14: ['Misunderstandings must not be resolved immediately.', 'One text could fix this. Unfortunately, there are 23 minutes left.', 'window'],
@@ -58,6 +62,11 @@
   const memeThemes = {cafe:['#391f30','#692e44','#a96260'],fair:['#203235','#375658','#65918a'],window:['#292344','#514666','#877092']};
 
   const movieMemeIdeas = {
+  "a very nutty christmas": [
+    [approvedRule174.title,approvedRule174.line,approvedRule174.number],
+    ["If a stranger appears in your home at Christmas, offer him a job.","Background checks would interfere with the magic."],
+    ["If Christmas magic solves your staffing problem, do not involve human resources.","The North Pole handles all employment disputes."]
+  ],
   "adventures in love and birding": [
     [
       "All first dates must be disguised as something other than a date.",
@@ -152,7 +161,7 @@
   function ideasForMovie(movie){
     if(!movie)return [];
     const known=movieMemeIdeas[normalizeMemeMovie(movie.title).replace(/ \d{4}$/,'')];
-    if(known)return known.map(([title,line])=>({title,line}));
+    if(known)return known.map(([title,line,number])=>({title,line,...(number?{number}: {})}));
     const watch=window.clWatchDrafts?.get(movie.id)||{};
     const ids=new Set([...(movie.selectedTraitIds||[]),...(watch.traitIds||[])]);
     const traits=(state.traits||[]).filter(t=>ids.has(t.id)).map(t=>t.name||'');
@@ -217,7 +226,7 @@
     const movie=movieForMeme(d.movieId);
     requestAnimationFrame(drawMeme);
     return '<section class="section card card-pad" id="hq-meme-maker" aria-labelledby="hq-meme-title">'+
-      '<h2 id="hq-meme-title">Create a Meme</h2><p>Choose a movie to inspire a universal, absurd law of romantic movies, not a plot summary. Pick a finished post and share it.</p>'+
+      '<h2 id="hq-meme-title">Create a Meme</h2><p>Choose a movie for inspiration. Write an absurd situation, a mandatory response and a deadpan punchline. The rule must work even if you have never seen the movie.</p>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;align-items:start">'+
       '<div><canvas id="hq-meme-canvas" width="1080" height="1350" aria-label="Live text meme preview" style="display:block;width:100%;height:auto;max-width:420px;margin:auto;border-radius:8px"></canvas></div>'+
       '<div style="display:grid;gap:10px">'+
@@ -225,7 +234,7 @@
       memeMovies().map(m=>'<option value="'+esc(m.id)+'" '+(String(d.movieId||'')===String(m.id)?'selected':'')+'>'+esc(m.title)+(m.year?' ('+esc(m.year)+')':'')+'</option>').join('')+'</select>'+
       (movie?'<label>Choose one of three laws of the Romantiverse</label><div id="hq-meme-ideas" style="display:grid;gap:8px">'+movieIdeaButtons(movie,d.ideaIndex)+'</div>':
       '<label for="hq-meme-preset">Choose a post</label><select id="hq-meme-preset" onchange="clMarketing.memePreset(this.value)">'+
-      [['8','Rule 8 — Small businesses'],['10','Rule 10 — Community festivals'],['14','Rule 14 — Misunderstandings'],['0','Write my own']].map(([k,v])=>'<option value="'+k+'" '+(d.preset===k?'selected':'')+'>'+v+'</option>').join('')+'</select>')+
+      [['174','Rule 174 — Christmas decorations'],['8','Rule 8 — Small businesses'],['10','Rule 10 — Community festivals'],['14','Rule 14 — Misunderstandings'],['0','Write my own']].map(([k,v])=>'<option value="'+k+'" '+(d.preset===k?'selected':'')+'>'+v+'</option>').join('')+'</select>')+
       '<button class="primary" type="button" style="min-height:48px" onclick="clMarketing.shareMeme()">Share Meme / Save Image</button>'+
       '<button class="secondary" type="button" style="min-height:44px" onclick="clMarketing.copyMemeCaption()">Copy Post Caption</button>'+
       '<details><summary>Customize wording (optional)</summary><div style="display:grid;gap:8px;margin-top:10px">'+
@@ -261,7 +270,7 @@
       return {lines:[],lh:0,height:0,font:fontFor(1)};
     }
     function write(block,y,color){block.lines.forEach((line,i)=>label(line,100,y+(i+.5)*block.lh,block.font,color));}
-    const film=movieForMeme(d.movieId);
+    const film=movieForMeme(d.movieId)||(d.inspiredBy?{title:d.inspiredBy}:null);
     const main=fit(d.title,880,film?390:460,112,n=>'bold '+n+'px Georgia, serif',1.13);
     const punch=fit(d.line,880,film?185:220,55,n=>n+'px Arial, sans-serif',1.28);
     rect(0,0,1080,1350,bg);
@@ -304,7 +313,7 @@
   document.addEventListener('compositionend',onMemeField,true);
   function memeStatus(message){const el=document.getElementById('hq-meme-status');if(el)el.textContent=message;}
   function persistMeme(){try{localStorage.setItem(memeKey(),JSON.stringify(memeData()));memeStatus('Draft saved in this browser.');}catch{memeStatus('Draft is available for this session only.');}}
-  function memeCaption(){const d=memeData();return (d.number?'Rule '+d.number+': ':'')+d.title+'\n\n'+d.line+(d.movieId&&movieForMeme(d.movieId)?'\n\nInspired by '+movieForMeme(d.movieId).title:'')+'\n\nWhat rules would you add to the Romantiverse?\nhttps://cheeselouisepod.com\n#CheeseLouise #Romantiverse';}
+  function memeCaption(){const d=memeData();return (d.number?'Rule '+d.number+': ':'')+d.title+'\n\n'+d.line+((movieForMeme(d.movieId)?.title||d.inspiredBy)?'\n\nInspired by '+(movieForMeme(d.movieId)?.title||d.inspiredBy):'')+'\n\nWhat rules would you add to the Romantiverse?\nhttps://cheeselouisepod.com\n#CheeseLouise #Romantiverse';}
   function memeImage(){const c=document.getElementById('hq-meme-canvas');if(!c)throw Error('Preview unavailable');drawMeme();const data=c.toDataURL('image/png').split(',')[1];const bytes=Uint8Array.from(atob(data),v=>v.charCodeAt(0));return new File([bytes],'romantiverse-rule-'+(memeData().number||'custom')+'.png',{type:'image/png'});}
 
 
@@ -529,7 +538,10 @@
     memeIdea(index) {
       const movie=movieForMeme(memeData().movieId),idea=ideasForMovie(movie)[index];
       if(!idea)return;
-      Object.assign(memeData(),idea,{ideaIndex:index,ruleStyleVersion:3});
+      const draft=memeData(),previous=ideasForMovie(movie)[draft.ideaIndex];
+      const number=(!draft.number||draft.number===previous?.number)?(idea.number||''):draft.number;
+      Object.assign(draft,idea,{number,ideaIndex:index,ruleStyleVersion:3});
+      document.getElementById('hq-meme-number').value=number;
       document.getElementById('hq-meme-title-text').value=idea.title;
       document.getElementById('hq-meme-line').value=idea.line;
       const host=document.getElementById('hq-meme-ideas');if(host)host.innerHTML=movieIdeaButtons(movie,index);
@@ -537,8 +549,8 @@
     },
     memePreset(preset) {
       if(!Object.hasOwn(memePresets,preset))return;
-      const [title,line,art]=memePresets[preset];
-      memeDraft={preset,number:preset==='0'?'':preset,title,line,art};
+      const [title,line,art,inspiredBy]=memePresets[preset];
+      memeDraft={preset,number:preset==='0'?'':preset,title,line,art,...(inspiredBy?{inspiredBy}:{})};
       document.getElementById('hq-meme-number').value=memeDraft.number;
       document.getElementById('hq-meme-title-text').value=title;
       document.getElementById('hq-meme-line').value=line;
