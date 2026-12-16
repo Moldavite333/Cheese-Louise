@@ -251,13 +251,18 @@
 
   function currentRundownText(movie = watchMovie(), draft = getDraft(movie)) {
     const saved = String(draft?.rundownText || '').trim();
-    return saved || watchRundownText(movie, draft);
+    return draft?.rundownManual ? draft.rundownText : saved || watchRundownText(movie, draft);
   }
 
-  window.watchAlongGenerateRundown = function() {
+  window.watchAlongGenerateRundown = function(automatic = false) {
     const movie = watchMovie();
     const draft = getDraft(movie);
     if (!movie || !draft) return;
+    if (draft.rundownManual || (draft.rundownText && !draft.rundownGenerated)) {
+      if (automatic || !confirm('Replace the saved rundown in Prep and Recording with the latest notes and talk order?')) return;
+    }
+    draft.rundownManual = false;
+    draft.rundownGenerated = true;
     draft.rundownText = watchRundownText(movie, draft);
     putDraft(draft);
     const preview = document.getElementById('watchRundownPreview');
@@ -268,8 +273,16 @@
     const movie = watchMovie();
     const draft = getDraft(movie);
     if (!movie || !draft) return;
+    draft.rundownManual = true;
+    draft.rundownGenerated = false;
     draft.rundownText = String(value || '');
-    putDraft(draft);
+    const status = document.getElementById('watchRundownStatus');
+    try {
+      putDraft(draft);
+      if(status) status.textContent = 'Saved on this device. Open Recording for this movie to see your rundown.';
+    } catch {
+      if(status) status.textContent = 'Save failed. Copy your rundown before leaving this page.';
+    }
   };
 
   window.watchAlongCopyRundown = async function() {
@@ -426,12 +439,13 @@
             <div class="watch-panel-head"><div><div class="kicker">Recording prep</div><h2>Episode Rundown</h2></div></div>
             <div class="subtle">A condensed guide using your existing talk order and Watch Notes.</div>
             <div class="watch-outline-tools">
-              <button class="primary" type="button" onclick="watchAlongGenerateRundown()">Rebuild from notes</button>
+              <button class="primary" type="button" onclick="watchAlongSaveRundown(document.getElementById('watchRundownPreview').value)">Save to Recording</button>
+              <button class="secondary" type="button" onclick="watchAlongGenerateRundown()">Rebuild from notes</button>
               <button class="secondary" type="button" onclick="watchAlongCopyRundown()">Copy to Samsung Notes</button>
               <button class="secondary" type="button" onclick="watchAlongShareRundown()">Share rundown</button>
             </div>
             <textarea id="watchRundownPreview" class="watch-rundown-preview" aria-label="Editable episode rundown" oninput="watchAlongSaveRundown(this.value)">${esc(currentRundownText(movie,draft))}</textarea>
-            <div class="subtle">Edit this version freely. Rebuild only when you want to replace it with the latest Watch Notes and talk order.</div>
+            <div class="subtle" role="status" id="watchRundownStatus">Edits save automatically to Recording. Use Save to Recording to keep the current version even if you haven’t edited it.</div>
             ${watchGratingSummaryHtml(draft,'rundown')}
           </div>
         </div>
@@ -498,7 +512,7 @@
     const body = document.getElementById('watchTraitBody');
     if (body && watchTraitQuery === '__selected__') body.innerHTML = watchAlongOrderedSelectedHtml(movie, draft);
     refreshWatchOutline(movie, draft);
-    watchAlongGenerateRundown();
+    watchAlongGenerateRundown(true);
   };
 
   window.watchAlongRefreshSharedTraits = function(movieId){
@@ -516,7 +530,7 @@
     const retry=document.querySelector('[data-watch-trait-retry]');if(retry)retry.hidden=!status?.error;
     refreshWatchOutline(movie,draft);
     const preview=document.getElementById('watchRundownPreview');
-    if(preview&&document.activeElement!==preview&&!String(draft.rundownText||'').trim()){
+    if(preview&&document.activeElement!==preview&&!draft.rundownManual&&!String(draft.rundownText||'').trim()){
       preview.value=watchRundownText(movie,draft);
     }
   };
@@ -527,7 +541,7 @@
     if (!draft || !['notes','rules'].includes(field)) return;
     draft[field] = value;
     putDraft(draft);
-    watchAlongGenerateRundown();
+    watchAlongGenerateRundown(true);
   };
 
   window.watchAlongQuickAdd = function() {
@@ -610,7 +624,7 @@
     putDraft(draft);
     const body=document.getElementById('watchTraitBody');
     if(body && watchTraitQuery==='__selected__') body.innerHTML=watchAlongOrderedSelectedHtml(movie,draft);
-    watchAlongGenerateRundown();
+    watchAlongGenerateRundown(true);
   };
 
   window.watchAlongAddCheckedTraitsToOutline = function() {
