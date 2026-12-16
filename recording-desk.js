@@ -68,7 +68,9 @@
   const outline=(draft.outlineItems||[]).filter(n=>n.type==='note'&&String(n.text||'').trim());
   return `<section class="cldesk-notes" aria-labelledby="cldesk-notes-title" style="--desk-note-size:${Number(read().size)||20}px">
   <header class="cldesk-section-head"><div><h2 id="cldesk-notes-title">${label(h)}’s recording notes</h2></div><div class="cldesk-note-tools"><button type="button" aria-label="Smaller notes" onclick="clRecordingDesk.size(-2)">A−</button><button type="button" aria-label="Larger notes" onclick="clRecordingDesk.size(2)">A+</button></div></header>
-  <div class="cldesk-note-scroll">${notebook('host-notebook',notebookText(draft,h),'Recording notes','editNotebook')}
+  <div class="cldesk-note-scroll">
+  ${String(draft.rundownText||'').trim()? `<details open data-clp-detail="episode-rundown" class="cldesk-shared"><summary>Episode rundown</summary><ol class="cldesk-note-list" aria-label="Episode rundown">${checklist(draft.rundownText,'episode-rundown')}</ol></details>`:''}
+  ${notebook('host-notebook',notebookText(draft,h),'Recording notes','editNotebook')}
   ${previous.length?`<details data-clp-detail="previous-recording-notes" ontoggle="if(this.open)clRecordingDesk.fitNotes()"><summary>Previous notes (${previous.length})</summary><ol class="cldesk-note-list">${previous.map((note,index)=>noteCard(note,index,note.kind)).join('')}</ol></details>`:''}
   ${shared||outline.length?`<section class="cldesk-shared"><h3>Shared Watch Along notes</h3>${notebook('shared-notebook',shared,'Watch Along notes','editShared')}${outline.length?'<details><summary>Shared talk order</summary><ol class="cldesk-note-list">'+outline.map((n,i)=>checkableNote(JSON.stringify(['talk-order',n.id??i]),n.text)).join('')+'</ol></details>':''}</section>`:''}</div>
   <p id="cldesk-status" role="status" class="cldesk-status">${esc(warning||'Notes ready · edits save automatically')}</p></section>`;}
