@@ -477,7 +477,7 @@
 
   function page() {
     const episodes = state.episodes;
-    const heading = '<section class="section"><h1 class="page-title">Marketing</h1><p class="subtle">Promo copy and release checklist. Edits stay in this browser.</p></section>';
+    const heading = '<section class="section"><h1 class="page-title">Marketing</h1><p class="subtle">Promo copy and release checklist. Edits stay in this browser.</p><a class="primary" href="clip-studio.html" style="display:inline-block;padding:12px 16px;margin-top:10px;text-decoration:none">Open Clip Studio</a></section>';
     if (!episodes.length) {
       return heading + kitPanel() + memePanel() + clWebsiteTraffic.panel() + '<section class="section card card-pad"><p>Add an episode to start preparing its release.</p><button class="primary" type="button" onclick="hqWorkspace.open(\'episodes\')">Open Episodes</button></section>';
     }
