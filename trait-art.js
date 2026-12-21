@@ -133,37 +133,86 @@ loadAll=async function(){
 };
 
 // --- Cheese Trait library ---------------------------------------------------
-const traitArtOriginalAddTrait=addTrait;
-addTrait=async function(){
-  const name=prompt('New Cheese Trait:'); if(!name) return;
-  const category=prompt('Category:','Cheese Traits')||'Other';
-  const raw=prompt('Point value (0–50):','5');
-  const points=Math.max(0,Math.min(50,Number(raw)||0));
-  const cleanName=name.trim();const cleanCategory=category.trim()||'Other';
-  const maxSort=Math.max(0,...state.traits.map(t=>Number(t.sort_order)||0));
-  const art=traitArtFields(cleanName,cleanCategory);
-  const {data,error}=await db.from('cheese_traits').insert({workspace_id:workspace.id,name:cleanName,category:cleanCategory,points,sort_order:maxSort+10,created_by:me(),...art}).select().single();
-  if(error) return alert(error.message);
-  await logActivity(`added Cheese Trait “${cleanName}” (+${points}) with Romantiverse art.`,'trait',data.id);
-  await loadAll(); render();
-};
-
-const traitArtOriginalEditTrait=editTrait;
+// Keep the shared library taxonomy stable. Name is the only free-text field.
+const CL_TROPE_CATEGORIES = Object.freeze([
+  'Romance Setup','Romantiverse Rules','Christmas Nonsense','Plot Devices',
+  'Family Tragedy','Jobs & Businesses','Career Conflict','Location','Royalty'
+]);
+const CL_TROPE_POINTS = Array.from({length:18},(_,i)=>i+3);
+function clTropeNameKey(name){
+  return String(name||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+}
+function clTropeEditor(trait=null){
+  if(!workspace) return Promise.resolve(null);
+  const existing=document.getElementById('clTropeEditorDialog');
+  if(existing){existing.querySelector('input')?.focus();return Promise.resolve(null);}
+  const dialog=document.createElement('dialog');
+  dialog.id='clTropeEditorDialog';
+  dialog.setAttribute('aria-labelledby','clTropeEditorTitle');
+  dialog.style.cssText='width:min(470px,calc(100% - 24px));max-height:90dvh;overflow:auto;border:1px solid var(--line);border-radius:16px;padding:20px;color:var(--text,#193f35);background:var(--panel,#fffaf0);box-shadow:0 12px 48px #0005';
+  const validCategory=CL_TROPE_CATEGORIES.includes(trait?.category)?trait.category:'';
+  const validPoints=CL_TROPE_POINTS.includes(Number(trait?.points))?Number(trait.points):trait?'':5;
+  dialog.innerHTML=`<form style="display:grid;gap:15px">
+    <h2 id="clTropeEditorTitle" style="margin:0">${trait?'Edit trope':'Add trope'}</h2>
+    <label style="display:grid;gap:5px">Trope name<input name="name" required maxlength="120" autocomplete="off" placeholder="e.g. Pet plays matchmaker" value="${esc(trait?.name||'')}" style="width:100%;min-height:44px"></label>
+    <label style="display:grid;gap:5px">Category<select name="category" required style="width:100%;min-height:44px"><option value="" disabled ${!validCategory?'selected':''}>Choose a category</option>${CL_TROPE_CATEGORIES.map(category=>`<option value="${esc(category)}" ${category===validCategory?'selected':''}>${esc(category)}</option>`).join('')}</select></label>
+    <label style="display:grid;gap:5px">Points<select name="points" required style="width:100%;min-height:44px">${validPoints===''?'<option value="" disabled selected>Choose 3–20 points</option>':''}${CL_TROPE_POINTS.map(points=>`<option value="${points}" ${points===validPoints?'selected':''}>${points} points</option>`).join('')}</select></label>
+    <p class="subtle" role="alert" data-trope-error style="margin:0" hidden></p>
+    <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap"><button class="secondary" type="button" data-trope-cancel>Cancel</button><button class="primary" type="submit">${trait?'Save changes':'Add trope'}</button></div>
+  </form>`;
+  const form=dialog.querySelector('form'), errorLabel=dialog.querySelector('[data-trope-error]');
+  const showError=message=>{errorLabel.hidden=false;errorLabel.textContent=message;};
+  const owner=workspace.id;
+  let saving=false, saved=null;
+  document.body.append(dialog);
+  return new Promise(resolve=>{
+    dialog.addEventListener('close',()=>{dialog.remove();resolve(saved);},{once:true});
+    dialog.addEventListener('cancel',event=>{if(saving)event.preventDefault();});
+    dialog.querySelector('[data-trope-cancel]').onclick=()=>{if(!saving)dialog.close();};
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();
+      if(saving)return;
+      const values=new FormData(form), name=String(values.get('name')||'').trim().replace(/\s+/g,' '),
+        category=String(values.get('category')||''),points=Number(values.get('points'));
+      if(!clTropeNameKey(name))return showError('Enter a trope name.');
+      if(!CL_TROPE_CATEGORIES.includes(category)||!CL_TROPE_POINTS.includes(points))return showError('Choose a category and a point value from 3 to 20.');
+      if(workspace?.id!==owner)return showError('The workspace changed. Close this form and try again.');
+      const duplicate=(state.traits||[]).find(t=>t.id!==trait?.id&&clTropeNameKey(t.name)===clTropeNameKey(name)&&(!trait||clTropeNameKey(trait.name)!==clTropeNameKey(name)));
+      if(duplicate)return showError(duplicate.is_active===false?'That trope is retired. Restore it in the Trait Library instead of creating a duplicate.':'That trope already exists in '+duplicate.category+'.');
+      saving=true;errorLabel.hidden=true;
+      for(const control of form.querySelectorAll('button,input,select'))control.disabled=true;
+      try{
+        if(trait){
+          const changed=name!==trait.name||category!==trait.category;
+          const payload={name,category,points,updated_at:new Date().toISOString(),image_prompt:traitArtPrompt(name,category)};
+          if(changed&&trait.image_source!=='custom')Object.assign(payload,traitArtFields(name,category));
+          const {data,error}=await db.from('cheese_traits').update(payload).eq('id',trait.id).eq('workspace_id',owner).select().single();
+          if(error)throw error;
+          saved=data;
+        }else{
+          const maxSort=Math.max(0,...(state.traits||[]).map(t=>Number(t.sort_order)||0));
+          const {data,error}=await db.from('cheese_traits').insert({workspace_id:owner,name,category,points,sort_order:maxSort+10,created_by:me(),...traitArtFields(name,category)}).select().single();
+          if(error)throw error;
+          saved=data;
+        }
+      }catch(error){
+        showError(error?.message||'The trope could not be saved. Try again.');
+        saving=false;
+        for(const control of form.querySelectorAll('button,input,select'))control.disabled=false;
+        return;
+      }
+      dialog.close();
+      try{await logActivity(`${trait?'updated':'added'} Cheese Trait “${name}” (+${points}).`,'trait',saved.id);}catch(error){console.warn('Trait activity log failed',error);}
+      try{await loadAll();render();}catch(error){console.warn('Trait saved; refresh needed',error);}
+    });
+    dialog.showModal();
+    form.querySelector('input').focus();
+  });
+}
+addTrait=async function(){return clTropeEditor();};
 editTrait=async function(id){
-  const t=(state.traits||[]).find(x=>x.id===id); if(!t) return;
-  const name=prompt('Trait name:',t.name); if(name===null) return;
-  const category=prompt('Category:',t.category); if(category===null) return;
-  const raw=prompt('Point value:',String(t.points)); if(raw===null) return;
-  const cleanName=name.trim()||t.name;const cleanCategory=category.trim()||'Other';
-  const points=Math.max(0,Math.min(50,Number(raw)||0));
-  const changed=cleanName!==t.name||cleanCategory!==t.category;
-  const regen=changed&&confirm('The trait name/category changed. Regenerate its Romantiverse art to match?\n\nOK = regenerate\nCancel = keep current art');
-  const payload={name:cleanName,category:cleanCategory,points,updated_at:new Date().toISOString(),image_prompt:traitArtPrompt(cleanName,cleanCategory)};
-  if(regen) Object.assign(payload,traitArtFields(cleanName,cleanCategory,traitArtSeed(cleanName,cleanCategory,Date.now())));
-  const {error}=await db.from('cheese_traits').update(payload).eq('id',id);
-  if(error) return alert(error.message);
-  await logActivity(`updated Cheese Trait “${cleanName}” to +${points}.`,'trait',id);
-  await loadAll(); render();
+  const trait=(state.traits||[]).find(t=>t.id===id);
+  if(trait)return clTropeEditor(trait);
 };
 
 async function traitArtRegenerate(id){
@@ -490,13 +539,7 @@ traitArtV2Observer.observe(document.body,{childList:true,subtree:true});
 window.addEventListener('resize',traitArtScheduleBoardMaintenance);
 window.addEventListener('orientationchange',traitArtScheduleBoardMaintenance);
 
-const traitArtV2OriginalAddTrait=addTrait;
-addTrait=async function(){
-  const before=new Set((state.traits||[]).map(t=>String(t.id)));
-  await traitArtV2OriginalAddTrait();
-  const created=(state.traits||[]).find(t=>!before.has(String(t.id)));
-  if(created) await traitArtEnsureTraitImage(created);
-};
+// The shared trope editor uses traitArtFieldsV2 directly at save time.
 
 setTimeout(async()=>{
   if(!workspace)return;
