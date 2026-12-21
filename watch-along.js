@@ -4,6 +4,7 @@
 (() => {
   const STORAGE_PREFIX = 'cheeseLouise:watchAlong';
   let watchTraitQuery = '';
+  let watchTraitCategory = '';
   let savePulseTimer = null;
 
   function workspaceKey(suffix='') {
@@ -100,7 +101,9 @@
     const selected = new Set(draft?.traitIds || []);
     const traits = (state.traits || [])
       .filter(t => t.is_active || selected.has(t.id))
-      .filter(t => !q || `${t.name} ${t.category}`.toLowerCase().includes(q));
+      .filter(t => !watchTraitCategory || t.category === watchTraitCategory)
+      .filter(t => !q || `${t.name} ${t.category}`.toLowerCase().includes(q))
+      .sort((a,b) => Number(a.is_active===false)-Number(b.is_active===false) || String(a.name).localeCompare(String(b.name)));
 
     return traits.reduce((acc, trait) => {
       const key = trait.category || 'Other';
@@ -114,7 +117,9 @@
     const selected = new Set(draft?.traitIds || []);
     const confirmed = new Set(movie?.selectedTraitIds || []);
     const groups = traitGroups(movie, draft);
-    const entries = Object.entries(groups);
+    const order = typeof CL_TROPE_CATEGORIES !== 'undefined' ? CL_TROPE_CATEGORIES : [];
+    const rank = category => order.includes(category) ? order.indexOf(category) : order.length;
+    const entries = Object.entries(groups).sort(([a],[b]) => rank(a)-rank(b)||a.localeCompare(b));
     if (!entries.length) return '<div class="empty watch-empty">No Cheese Traits match that search.</div>';
 
     return entries.map(([category, traits]) => `
@@ -132,7 +137,7 @@
               data-watch-trait="${esc(t.id)}"
               onclick="watchAlongToggleTrait('${esc(t.id)}', this)">
               <span class="watch-trait-check">${on ? '✓' : '○'}</span>
-              <span class="watch-trait-name">${esc(t.name)}</span>
+              <span class="watch-trait-name">${esc(t.name)}${t.is_active===false?' <small>(retired)</small>':''}</span>
               <span class="watch-trait-points">+${Number(t.points || 0)}</span>
             </button>`;
           }).join('')}
@@ -419,9 +424,13 @@
           </div>
           <div class="watch-trait-tools">
             <strong class="pill" data-watch-grating aria-live="polite" style="grid-column:1/-1">Cheese Grating: ${draft.traitIds.map(id=>(state.traits||[]).find(t=>t.id===id)).filter(Boolean).reduce((sum,t)=>sum+Number(t.points||0),0)} points</strong>
-            <input class="search" placeholder="Search traits…" value="${esc(watchTraitQuery)}" oninput="watchAlongSearchTraits(this.value)">
+            <input class="search" aria-label="Search tropes" placeholder="Search tropes…" value="${esc(watchTraitQuery==='__selected__'?'':watchTraitQuery)}" oninput="watchAlongSearchTraits(this.value)">
             <button class="secondary" type="button" onclick="watchAlongShowSelected()">Show checked</button>
             <button class="secondary" type="button" onclick="watchAlongShowAll()">Show all</button>
+            <div style="grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px">
+              <select id="watchTraitCategory" class="search" aria-label="Filter tropes by category" onchange="watchAlongFilterCategory(this.value)"><option value="">All categories</option>${(typeof CL_TROPE_CATEGORIES!=='undefined'?CL_TROPE_CATEGORIES:[...new Set((state.traits||[]).filter(t=>t.is_active).map(t=>t.category))]).map(cat=>`<option value="${esc(cat)}" ${watchTraitCategory===cat?'selected':''}>${esc(cat)}</option>`).join('')}</select>
+              <button class="primary" type="button" onclick="addTrait()">+ Add trope</button>
+            </div>
           </div>
           <div id="watchTraitBody" data-movie-id="${esc(movie.id)}" class="watch-trait-body">${traitGridHtml(movie, draft)}</div>
           ${watchGratingSummaryHtml(draft,'traits')}
@@ -481,6 +490,7 @@
   window.watchAlongChangeMovie = function(id) {
     setWatchMovieId(id);
     watchTraitQuery = '';
+    watchTraitCategory = '';
     render();
     window.scrollTo({top:0, behavior:'instant'});
   };
@@ -563,6 +573,14 @@
     watchAlongQuickAdd();
   };
 
+  window.watchAlongFilterCategory = function(value) {
+    watchTraitCategory=value||'';
+    if(watchTraitQuery==='__selected__')watchTraitQuery='';
+    const movie=watchMovie(), draft=getDraft(movie);
+    const body=document.getElementById('watchTraitBody');
+    if(body&&movie&&draft)body.innerHTML=traitGridHtml(movie,draft);
+  };
+
   window.watchAlongSearchTraits = function(value) {
     watchTraitQuery = value || '';
     const movie = watchMovie();
@@ -603,6 +621,11 @@
 
   window.watchAlongShowSelected = function() {
     watchTraitQuery = '__selected__';
+    watchTraitCategory = '';
+    const category=document.getElementById('watchTraitCategory');
+    if(category)category.value='';
+    const search=document.querySelector('.watch-trait-tools input.search');
+    if(search)search.value='';
     const movie = watchMovie();
     const draft = getDraft(movie);
     const body = document.getElementById('watchTraitBody');
@@ -769,6 +792,9 @@
 
   window.watchAlongShowAll = function() {
     watchTraitQuery = '';
+    watchTraitCategory = '';
+    const category=document.getElementById('watchTraitCategory');
+    if(category)category.value='';
     const search = document.querySelector('.watch-trait-tools input.search');
     if (search) search.value = '';
     const movie = watchMovie();
@@ -784,6 +810,7 @@
     localStorage.removeItem(draftKey(movie.id));
     putDraft(defaultDraft(movie));
     watchTraitQuery = '';
+    watchTraitCategory = '';
     render();
   };
 
