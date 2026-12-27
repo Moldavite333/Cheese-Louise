@@ -329,10 +329,80 @@
     }
   };
 
-  function watchGratingSummaryHtml(draft,location){
-    const selected=new Set(draft.traitIds||[]);
-    const traits=(state.traits||[]).filter(t=>selected.has(t.id));
+  function watchGratingSnapshot(draft){
+    const byId=new Map((state.traits||[]).map(t=>[t.id,t]));
+    const traits=[...new Set(draft?.traitIds||[])].map(id=>byId.get(id)).filter(Boolean);
     const total=traits.reduce((sum,t)=>sum+Number(t.points||0),0);
+    return {traits,total};
+  }
+
+  function watchGratingMemeBrief(movie,draft){
+    const {traits,total}=watchGratingSnapshot(draft);
+    return [
+      'Create a polished, shareable Cheese Grating scorecard meme for the Cheese Louise podcast using the current Watch Along tally below.',
+      '',
+      'MOVIE: '+(movie.title||'Untitled movie')+(movie.year?' ('+movie.year+')':''),
+      ...(movie.network?['NETWORK: '+movie.network]:[]),
+      ...(movie.season?['SEASON: '+movie.season]:[]),
+      'CHEESE GRATING: '+total+' points',
+      'CHECKED TROPES: '+traits.length,
+      '',
+      'CHECKED TROPE BREAKDOWN:',
+      ...traits.map(t=>'- '+t.name+': +'+Number(t.points||0)+' points'),
+      ...(!traits.length?['None checked yet. This is the current tally, not a confirmed final result.']:[]),
+      '',
+      'Make an original 1080 × 1350 (4:5) Instagram/Facebook post. Use “CHEESE GRATING” as the heading, the movie title, and the big exact points tally as the visual focus. Show the checked trope count and a few actual high-value trope highlights with their exact individual points; if you omit any, clearly label the list “Trope highlights” rather than implying it is the full breakdown.',
+      'Use the established Romantiverse visual style: sophisticated, cozy storybook-meets-realistic detail, warm cheese-gold accents, deep rich colors, clean legible typography and a season-appropriate background. No generic Christmas decorations unless the movie is actually Christmas-themed. Keep the hierarchy simple and avoid clutter.',
+      'Cheese Grating awards points for romance-movie tropes noticed by Nick and Jenny. It helps fuel Romantiverse Bingo, but it is not a quality rating or a Bingo score. Never invent tropes, points, a denominator, or a star rating. Use the exact spelling Cheese Louise, Cheese Grating and Romantiverse.',
+      'Generate the artwork as an image, not just a design description. Include subtle Cheese Louise branding and cheeselouisepod.com. Also give a concise caption with the score, a natural invitation to discuss the tropes, and the website; use Nick and Jenny if mentioning the hosts. Do not invent quotes or publish anything.'
+    ].join('\n');
+  }
+
+  window.watchAlongCreateGratingMeme = async function(){
+    const movie=watchMovie(),draft=getDraft(movie);
+    if(!movie||!draft)return;
+    const brief=watchGratingMemeBrief(movie,draft);
+    const status=document.getElementById('watchGratingMemeStatus');
+    // Start clipboard access and open ChatGPT during the same user gesture.
+    // The copied brief is also a fallback if ChatGPT does not accept the URL prompt.
+    let copyPromise;
+    try {
+      copyPromise=navigator.clipboard?.writeText(brief);
+    } catch {}
+    if(!copyPromise){
+      try {
+        const field=document.createElement('textarea');
+        field.value=brief;field.style.position='fixed';field.style.opacity='0';
+        document.body.appendChild(field);field.select();
+        try {copyPromise=Promise.resolve(document.execCommand('copy'));}
+        finally {field.remove();}
+      } catch {}
+    }
+    const url='https://chatgpt.com/?q='+encodeURIComponent(brief);
+    let tab=null;
+    try {
+      tab=window.open('about:blank','_blank');
+      if(tab){
+        tab.opener=null;
+        tab.location.replace(url.length<=7500?url:'https://chatgpt.com/');
+      }
+    } catch {tab=null;}
+    let copied=false;
+    try {if(copyPromise)copied=(await copyPromise)!==false;} catch {}
+    if(!status)return;
+    if(tab){
+      status.textContent=url.length>7500?(copied?'ChatGPT opened. Paste the full grading brief from your clipboard.':'ChatGPT opened. Copy the full grading brief from the prompt that follows.'):(copied?'ChatGPT opened. If the brief is not already in the chat, paste it from your clipboard.':'ChatGPT opened with the current grading brief.');
+    } else {
+      status.textContent=copied?'The brief is copied. Your browser blocked the new tab; open ChatGPT and paste it.':'Your browser blocked the new tab and clipboard. Allow pop-ups and try again.';
+    }
+    if((!tab||url.length>7500)&&!copied){
+      // Never silently lose a long brief when clipboard access is unavailable.
+      window.prompt('Copy the Cheese Grating brief, then paste it into ChatGPT:',brief);
+    }
+  };
+
+  function watchGratingSummaryHtml(draft,location){
+    const {traits,total}=watchGratingSnapshot(draft);
     return `<div class="watch-grating-subtotal" data-watch-grating-summary="${location}" ${location==='traits'?'role="status" aria-live="polite" aria-atomic="true"':''}>
       <div><span class="kicker">Cheese Grating</span><span class="watch-grating-count" data-watch-grating-count>${traits.length} trope${traits.length===1?'':'s'} checked</span></div>
       <strong><span data-watch-grating-value>${total}</span> <span class="watch-grating-unit">points</span></strong>
@@ -423,7 +493,9 @@
             <span class="pill" data-watch-trait-count>${selectedCount} checked</span>
           </div>
           <div class="watch-trait-tools">
-            <strong class="pill" data-watch-grating aria-live="polite" style="grid-column:1/-1">Cheese Grating: ${draft.traitIds.map(id=>(state.traits||[]).find(t=>t.id===id)).filter(Boolean).reduce((sum,t)=>sum+Number(t.points||0),0)} points</strong>
+            <strong class="pill" data-watch-grating aria-live="polite" style="grid-column:1/-1">Cheese Grating: ${watchGratingSnapshot(draft).total} points</strong>
+            <button class="primary" type="button" style="grid-column:1/-1;min-height:44px;white-space:normal" onclick="watchAlongCreateGratingMeme()">Create Cheese Grating Meme in ChatGPT</button>
+            <div id="watchGratingMemeStatus" class="subtle" role="status" style="grid-column:1/-1"></div>
             <input class="search" aria-label="Search tropes" placeholder="Search tropes…" value="${esc(watchTraitQuery==='__selected__'?'':watchTraitQuery)}" oninput="watchAlongSearchTraits(this.value)">
             <button class="secondary" type="button" onclick="watchAlongShowSelected()">Show checked</button>
             <button class="secondary" type="button" onclick="watchAlongShowAll()">Show all</button>
@@ -527,12 +599,11 @@
 
   window.watchAlongRefreshSharedTraits = function(movieId){
     const movie=watchMovie();if(!movie||movie.id!==movieId)return;
-    const draft=getDraft(movie),selected=new Set(draft.traitIds);
-    const total=(state.traits||[]).filter(t=>selected.has(t.id)).reduce((sum,t)=>sum+Number(t.points||0),0);
+    const draft=getDraft(movie),{traits,total}=watchGratingSnapshot(draft);
     for(const el of document.querySelectorAll?.('[data-watch-grating]')||[]) el.textContent=`Cheese Grating: ${total} points`;
     for(const el of document.querySelectorAll?.('[data-watch-grating-value]')||[]) el.textContent=String(total);
-    for(const el of document.querySelectorAll?.('[data-watch-grating-count]')||[]) el.textContent=`${selected.size} trope${selected.size===1?'':'s'} checked`;
-    const count=document.querySelector('[data-watch-trait-count]');if(count)count.textContent=`${selected.size} checked`;
+    for(const el of document.querySelectorAll?.('[data-watch-grating-count]')||[]) el.textContent=`${traits.length} trope${traits.length===1?'':'s'} checked`;
+    const count=document.querySelector('[data-watch-trait-count]');if(count)count.textContent=`${draft.traitIds.length} checked`;
     const body=document.getElementById('watchTraitBody');
     if(body)body.innerHTML=watchTraitQuery==='__selected__'?watchAlongOrderedSelectedHtml(movie,draft):traitGridHtml(movie,draft);
     const status=window.clMovieTraits?.status(movieId);
