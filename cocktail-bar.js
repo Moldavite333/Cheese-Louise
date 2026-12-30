@@ -334,7 +334,8 @@ function setCocktailMatchType(type){ cocktailMatchType=type==='cheese_louise'?'c
 
 const clOriginalEpisodes = episodes;
 episodes = function(){
-  return clBarHubNav() + (cocktailHubView==='bar' ? cocktailBarPage() : clOriginalEpisodes());
+  if (cocktailHubView==='bar') return clBarHubNav() + cocktailBarPage();
+  return window.clEpisodeList?.page() ?? clBarHubNav() + clOriginalEpisodes();
 };
 
 const clOriginalHome = home;
@@ -476,6 +477,7 @@ v16EpisodeModal = function(){
         <div class="cl-dual-buttons" style="margin-top:10px"><button type="button" class="secondary" onclick="showEpisodeCocktailMatches('original')">Original Cocktail</button><button type="button" class="secondary" onclick="showEpisodeCocktailMatches('cheese_louise')">Cheese Louise Cocktail</button></div>
         <div id="epCocktailMatches">${episodeCocktailMatchType?clEpisodeMatchHtml(e.movie_id,episodeCocktailMatchType):'<div class="subtle" style="margin-top:8px">Use either button to rank cocktails against the linked movie.</div>'}</div>
       </label>
+      ${window.clEpisodeList?.fields(e) || ''}
       <label class="wide">Episode outline<textarea id="epOutline" class="search" rows="12" placeholder="Welcome / intro\nCocktail of the week\nGame\nGuest intro\nRecap + discussion\nRomantiverse Bingo…">${esc(e.outline||'')}</textarea></label>
       <label class="wide">Working notes<textarea id="epNotes" class="search" rows="6" placeholder="Bits, callbacks, research, things to remember…">${esc(e.notes||'')}</textarea></label>
     </div>
@@ -504,6 +506,9 @@ window.openCocktailBarFromEpisode=function(){
 window.saveEpisode = async function(id){
   const cocktailId=document.getElementById('epCocktailId')?.value||null;
   const chosen=cocktailId?clCocktailById(cocktailId):null;
+  const previous=state.episodes.find(episode=>episode.id===id);
+  const details=window.clEpisodeList?.readFields(previous);
+  if(details===false) return;
   const payload={
     title:(document.getElementById('epTitle')?.value||'').trim(),
     status:document.getElementById('epStatus')?.value||'idea',
@@ -511,7 +516,8 @@ window.saveEpisode = async function(id){
     movie_id:document.getElementById('epMovie')?.value||null,
     guest:(document.getElementById('epGuest')?.value||'').trim()||null,
     cocktail_id:cocktailId,
-    cocktail:chosen?.name||null,
+    cocktail:chosen?.name||(!previous?.cocktail_id?previous?.cocktail:null)||null,
+    ...(details && {release_details:details}),
     outline:document.getElementById('epOutline')?.value||null,
     notes:document.getElementById('epNotes')?.value||null,
     updated_at:new Date().toISOString()

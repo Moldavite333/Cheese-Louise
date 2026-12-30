@@ -8,7 +8,7 @@ let profile = null;
 let members = [];
 let profiles = {};
 let state = { movies: [], episodes: [], schedule: [], ideas: [], activity: [], productionDocuments: {} };
-let currentTab = 'home';
+let currentTab = /(?:[?&])view=episodes(?:&|$)/.test(window.location?.search || '') ? 'episodes' : 'home';
 let searchText = '';
 let selectedMovie = null;
 let channel = null;
