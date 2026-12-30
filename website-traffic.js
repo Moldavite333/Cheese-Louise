@@ -23,7 +23,7 @@
       </details>
       <details>
         <summary><strong>Build a trackable social link</strong></summary>
-        <p class="subtle">Use a unique campaign name for each post, so HQ can distinguish the links you share.</p>
+        <p class="subtle">Use a unique campaign name for each post. For Reddit, include the subreddit in the campaign (for example: reddit_hallmarkfans_bingo_launch). HQ records source and campaign, not utm_content.</p>
         <label for="traffic-destination">Destination</label>
         <select id="traffic-destination" onchange="clWebsiteTraffic.campaign()">
           <option value="https://cheeselouisepod.com/">Cheese Louise website</option>
@@ -35,7 +35,7 @@
           <option>instagram</option><option>facebook</option><option>reddit</option><option>youtube</option><option>email</option><option>other</option>
         </select>
         <label for="traffic-campaign">Campaign / post name</label>
-        <input id="traffic-campaign" type="text" maxlength="100" placeholder="hot_frosty_bingo" oninput="clWebsiteTraffic.campaign()">
+        <input id="traffic-campaign" type="text" maxlength="100" placeholder="reddit_hallmarkfans_bingo_launch" oninput="clWebsiteTraffic.campaign()">
         <label for="traffic-campaign-url">Share this link</label>
         <input id="traffic-campaign-url" type="url" readonly value="">
         <button class="secondary" type="button" onclick="clWebsiteTraffic.copyCampaign()">Copy link</button>
@@ -79,6 +79,16 @@
         'Romantiverse Bingo · ' + number(data.hosts.bingo)
       ]);
       list(report,'Top traffic sources and campaigns',data.sources.map(row => [row.source,row.campaign,number(row.sessions) + ' sessions'].filter(Boolean).join(' · ')));
+      if (Array.isArray(data.reddit_campaigns)) {
+        list(report,'Reddit campaigns',data.reddit_campaigns.map(row => [
+          row.campaign, number(row.sessions) + ' sessions', number(row.pageviews) + ' pageviews',
+          number(row.cards) + ' Bingo cards started', number(row.clicks) + ' episode link clicks'
+        ].join(' · ')));
+        const note = document.createElement('p');
+        note.className = 'subtle';
+        note.textContent = 'Includes every Reddit-tagged campaign in the selected period, including test campaigns. Sessions count distinct browsers’ sessions with a tagged pageview; card starts and clicks count tagged events. A session can appear under more than one campaign.';
+        report.append(note);
+      }
       list(report,'Recent Bingo square suggestions',data.suggestions.map(row => [row.trope,row.movie].filter(Boolean).join(' · ')));
       list(report,'Recent cocktail ideas', (data.cocktail_suggestions || []).map(row => [row.name,row.movie,row.ingredients,row.method].filter(Boolean).join(' · ')));
     } catch {
@@ -100,6 +110,7 @@
     const normalized = name.value.trim().toLowerCase().replace(/[^a-z0-9_.-]+/g, '_').slice(0, 100);
     const url = new URL(destination.value);
     url.searchParams.set('utm_source', source.value);
+    url.searchParams.set('utm_medium', source.value === 'email' ? 'email' : 'organic_social');
     if (normalized) url.searchParams.set('utm_campaign', normalized);
     output.value = url.toString();
     document.getElementById('traffic-campaign-status').textContent = '';
